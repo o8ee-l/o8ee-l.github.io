@@ -103,7 +103,8 @@
     preset_apply: ["kind"],
     clear_all: [],
     mode_switch: ["mode"],
-    out_mode_switch: ["to"]
+    out_mode_switch: ["to"],
+    notice_x_click: []
   };
   function track(name, params){
     if(!GA_ID || !gaLoaded) return;                 /* ID未設定 or 未読込なら何もしない */
@@ -230,6 +231,7 @@
     if(N.xProfileUrl){
       xBtn.href = N.xProfileUrl;
       xBtn.classList.remove("hidden");
+      xBtn.onclick = function(){ track("notice_x_click"); };
     } else {
       xBtn.classList.add("hidden");
       xBtn.removeAttribute("href");
