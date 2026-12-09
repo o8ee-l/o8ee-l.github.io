@@ -684,14 +684,26 @@
 #panel-profile .about-sec p { line-height: 2.0; }
 #panel-profile .why-sec p { line-height: 2.0; }
 #panel-profile .about-body + .about-body { margin-top: 0; }
+.biz-stats { margin-top: 16px; border-top: 1px solid var(--line); padding-top: 14px; }
+.biz-stats-ttl { font-size: 13px; font-weight: 700; color: var(--ink); line-height: 1.7; }
+.biz-stats-period { display: block; font-size: 11px; font-weight: 400; color: var(--aux); letter-spacing: .04em; }
+.biz-stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+.biz-stat { background: rgba(169,155,239,.06); border: 1px solid var(--line); border-radius: 12px; padding: 12px 8px 10px; text-align: center; }
+.biz-num { display: block; font-size: 22px; font-weight: 800; color: var(--pale); letter-spacing: .02em; line-height: 1.2; }
+.biz-lbl { display: block; font-size: 10.5px; color: var(--sub); margin-top: 4px; letter-spacing: .03em; }
 #panel-profile .why-sec h2 { cursor: pointer; display: flex; align-items: center; }
 #panel-profile .why-sec .why-toggle {
-  margin-left: auto; flex: none;
+  margin-left: auto; flex: none; position: relative;
   width: 26px; height: 26px; border: 1px solid rgba(169,155,239,.4); border-radius: 50%;
-  display: inline-flex; align-items: center; justify-content: center;
-  font-size: 14px; line-height: 1; color: var(--lav);
   transition: transform .25s ease;
 }
+#panel-profile .why-sec .why-toggle::before,
+#panel-profile .why-sec .why-toggle::after {
+  content: ""; position: absolute; left: 50%; top: 50%;
+  background: var(--lav); border-radius: 2px;
+}
+#panel-profile .why-sec .why-toggle::before { width: 12px; height: 2px; transform: translate(-50%, -50%); }
+#panel-profile .why-sec .why-toggle::after { width: 2px; height: 12px; transform: translate(-50%, -50%); }
 #panel-profile .why-sec:not(.closed) .why-toggle { transform: rotate(45deg); }
 #panel-profile .why-sec.closed p { display: none; }
 #panel-profile .why-sec.closed { padding-bottom: 20px; }
@@ -741,7 +753,7 @@
     </section>
 
     <section class="why-sec closed" id="whySec">
-      <h2 id="whyHead" role="button" tabindex="0" aria-expanded="false" aria-controls="whySec">創作について<span class="en">WHY I CREATE</span><span class="why-toggle" aria-hidden="true">＋</span></h2>
+      <h2 id="whyHead" role="button" tabindex="0" aria-expanded="false" aria-controls="whySec">創作について<span class="en">WHY I CREATE</span><span class="why-toggle" aria-hidden="true"></span></h2>
       <p>私は、自分が生きた証を残したいと思っています。</p>
       <p>いつか私がこの世界からいなくなっても、私の作った作品が誰かの手に渡り、誰かの心に残り、まだ見ぬ時代の誰かに発見されてほしい。</p>
       <p>時代を超えて、作品と一緒に自分の名前も残っていてほしい。</p>
@@ -1040,6 +1052,15 @@
           <li>PixAI 様：エリートアンバサダープログラム（EAP）Social Creator に認定</li>
           <li>ZCC class にて動画編集の講師（AIなし）</li>
         </ul>
+        <div class="biz-stats">
+          <p class="biz-stats-ttl">自作ツール「オリキャラプロンプトメーカー」の実績<span class="biz-stats-period">2026年11月29日〜12月8日（10日間）</span></p>
+          <div class="biz-stats-grid">
+            <div class="biz-stat"><span class="biz-num">5,685</span><span class="biz-lbl">のべ利用者（人）</span></div>
+            <div class="biz-stat"><span class="biz-num">15,386</span><span class="biz-lbl">プロンプトのコピー（回）</span></div>
+            <div class="biz-stat"><span class="biz-num">10,455</span><span class="biz-lbl">プロンプト生成（回）</span></div>
+            <div class="biz-stat"><span class="biz-num">74%</span><span class="biz-lbl">リピーター率（直近3日間）</span></div>
+          </div>
+        </div>
       </div>
       <div class="card">
         <h3>媒体</h3>
