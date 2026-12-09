@@ -660,6 +660,48 @@
     .plan-fold > summary { min-height:40px; display:flex; align-items:center; padding-top:0; padding-bottom:0; }
   }
 </style>
+
+<style>
+/* ===== プロフィール文章ゾーン：静かなプレート＋「創作について」折り畳み（2026-12-10） ===== */
+#panel-profile section.about-sec,
+#panel-profile section.why-sec {
+  background: rgba(12, 8, 20, 0.84);
+  border: 1px solid rgba(169,155,239,.22);
+  padding: 24px 28px;
+}
+#panel-profile section.about-sec {
+  border-radius: 16px 16px 0 0;
+  border-bottom: none;
+  margin-bottom: 0;
+}
+#panel-profile section.why-sec {
+  border-radius: 0 0 16px 16px;
+  border-top: none;
+  margin-top: 0;
+  margin-bottom: 20px;
+  padding-top: 2px;
+}
+#panel-profile .about-sec p { line-height: 2.0; }
+#panel-profile .why-sec p { line-height: 2.0; }
+#panel-profile .about-body + .about-body { margin-top: 0; }
+#panel-profile .why-sec h2 { cursor: pointer; display: flex; align-items: center; }
+#panel-profile .why-sec .why-toggle {
+  margin-left: auto; flex: none;
+  width: 26px; height: 26px; border: 1px solid rgba(169,155,239,.4); border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 14px; line-height: 1; color: var(--lav);
+  transition: transform .25s ease;
+}
+#panel-profile .why-sec:not(.closed) .why-toggle { transform: rotate(45deg); }
+#panel-profile .why-sec.closed p { display: none; }
+#panel-profile .why-sec.closed { padding-bottom: 20px; }
+@media (max-width: 849px) {
+  #panel-profile section.about-sec,
+  #panel-profile section.why-sec { padding: 18px 16px; }
+  #panel-profile section.why-sec { padding-top: 0; }
+  #panel-profile .why-sec p { line-height: 1.95; }
+}
+</style>
 </head>
 <body data-tab="profile">
 <div class="bg-glow"></div>
@@ -698,8 +740,8 @@
       <p class="about-body"><span class="al">プロンプトメーカーなどのツール制作も含め、さまざまな分野にチャレンジしています。</span><span class="al">作ったものが、誰かの創作のきっかけや誰かの記憶に残れば嬉しいです。</span></p>
     </section>
 
-    <section class="why-sec">
-      <h2>創作について<span class="en">WHY I CREATE</span></h2>
+    <section class="why-sec closed" id="whySec">
+      <h2 id="whyHead" role="button" tabindex="0" aria-expanded="false" aria-controls="whySec">創作について<span class="en">WHY I CREATE</span><span class="why-toggle" aria-hidden="true">＋</span></h2>
       <p>私は、自分が生きた証を残したいと思っています。</p>
       <p>いつか私がこの世界からいなくなっても、私の作った作品が誰かの手に渡り、誰かの心に残り、まだ見ぬ時代の誰かに発見されてほしい。</p>
       <p>時代を超えて、作品と一緒に自分の名前も残っていてほしい。</p>
@@ -1198,6 +1240,22 @@
       '<a href="mailto:' + a + '@' + b + '" style="color:#D4C7F5;">' + a + '@' + b + '</a>';
     mr.style.display = 'none';
   });
+</script>
+
+<script>
+(function(){
+  var sec = document.getElementById('whySec');
+  var head = document.getElementById('whyHead');
+  if (!sec || !head) return;
+  function toggle(){
+    var closed = sec.classList.toggle('closed');
+    head.setAttribute('aria-expanded', String(!closed));
+  }
+  head.addEventListener('click', toggle);
+  head.addEventListener('keydown', function(e){
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
+  });
+})();
 </script>
 </body>
 </html>
