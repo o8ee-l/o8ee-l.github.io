@@ -6,7 +6,7 @@
 <title>蜂生える | ホームページ</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Shippori+Mincho:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
     --bg:#0B0812; --panel:#171021; --panel2:#211B2A;
@@ -190,6 +190,7 @@
   .swipe.uniform img { aspect-ratio:4/5; object-fit:cover; background:#0d0918; }
   .swipe.manga img { flex:0 0 auto; width:auto; height:min(540px, 68svh); aspect-ratio:707/1000; object-fit:cover; background:#fff; }
   .swipe.tarot img { flex:0 0 auto; width:auto; height:min(540px, 68svh); aspect-ratio:1168/2112; object-fit:cover; background:#0d0918; }
+  .swipe.tarot img.tarot-back { aspect-ratio:816/1456; }
   .manga-title { font-size:15.5px; letter-spacing:.05em; margin-bottom:6px; }
   .manga-title .sub { display:block; font-size:12.5px; color:var(--sub); margin-top:4px; letter-spacing:.03em; }
   .swipe-btn {
@@ -312,7 +313,7 @@
     .gallery { grid-template-columns:repeat(3, 1fr); }
     .gallery img.wide { grid-column:span 2; }
   }
-  /* タブレット〜小PC（1024〜1199px）: v1タブ型を維持 */
+  /* タブレット〜小PC（1024〜1199px）: タブ型を維持 */
   @media (min-width:1024px) and (max-width:1199px) {
     body { padding:40px 28px 90px; }
     .wrap { max-width:1240px; }
@@ -514,8 +515,8 @@
     #panel-profile section > .card p { font-size:12px; line-height:1.62; }
     #panel-profile section > .card h3 { font-size:14px; }
     #panel-profile section > div:nth-of-type(2) { grid-column:2 / 4; grid-row:2; }
-    #panel-profile section > div:nth-of-type(3) { grid-column:2; grid-row:3; }
-    #panel-profile section > div:nth-of-type(4) { grid-column:3; grid-row:3; }
+    #panel-profile section > div:nth-of-type(3) { grid-column:2; grid-row:3; align-self:stretch; }
+    #panel-profile section > div:nth-of-type(4) { grid-column:3; grid-row:3; align-self:stretch; }
     /* --- 必読：上下中央寄せ（プロフと同じ自動マージン方式） --- */
     #panel-must.active { display:flex; flex-direction:column; }
     #panel-must section { margin-top:auto; margin-bottom:auto; }
@@ -603,7 +604,7 @@
       transition-duration:.001s !important;
     }
   }
-  /* ===== モバイル調整 v10a（1199px以下／一部1023px・767px以下） ===== */
+  /* ===== モバイル調整（1199px以下／一部1023px・767px以下） ===== */
   .prof-dog { display:none; }
   @media (max-width:1199px) {
     /* 背景コラージュをスマホでも薄く表示（PCと同じ opacity .12） */
@@ -662,7 +663,7 @@
 </style>
 
 <style>
-/* ===== プロフィール文章ゾーン：静かなプレート＋「創作について」折り畳み（2026-12-10） ===== */
+/* ===== プロフィール文章ゾーン：静かなプレート＋「創作について」折り畳み ===== */
 #panel-profile section.about-sec,
 #panel-profile section.why-sec {
   background: rgba(12, 8, 20, 0.84);
@@ -714,6 +715,376 @@
   #panel-profile .why-sec p { line-height: 1.95; }
 }
 </style>
+<script>
+/* 開いた時のCRT電源ON判定。描画前に付け、入場画面にはしない（表示・操作は待たせない） */
+(function(){try{
+  if(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  document.documentElement.classList.add("crt-power-on");
+}catch(e){}})();
+</script>
+<style>
+/* ===== Behind the Glass / Modern Gothic Editorial ===== */
+:root{
+  --bg:#151318; --panel:#241C2C; --panel2:#241C2C;
+  --ink:#EEE8F2; --sub:#AAA0B4; --aux:#AAA0B4;
+  --lav:#AAA0B4; --pale:#EEE8F2; --pink:#AAA0B4; --silver:#AAA0B4;
+  --accent:#78628F; --accent-dim:#78628F;
+  --line:rgba(170,160,180,.28); --line2:rgba(170,160,180,.40);
+  --line-soft:rgba(170,160,180,.16);
+  --btg-serif:"Cormorant Garamond","Shippori Mincho","Hiragino Mincho ProN",serif;
+  --btg-jp:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;
+}
+html{background:#151318}
+body{background:#151318;color:#EEE8F2;font-family:var(--btg-jp)}
+.serif{font-family:var(--btg-serif)}
+body::after,.bg-glow{display:none!important}
+/* btg-collage-mobile: fixed z-index:-1 のコラージュを body 背景で隠さない（地色は html） */
+@media (max-width:1199px){body{background:transparent}}
+::selection{background:#78628F;color:#EEE8F2}
+:focus-visible{outline:1px solid #AAA0B4;outline-offset:2px}
+.panel.active{animation:none}
+.gallery img:hover{transform:none}
+.dog-small,.prof-dog,.dog{animation:none!important}
+/* 左メニューの風船犬だけ、ぷかぷか浮く（transformのみ・レイアウトの基準は不変） */
+.side-dog{animation:side-dog-float 6s ease-in-out infinite;transform-origin:50% 55%}
+@keyframes side-dog-float{0%,100%{transform:translateY(0) rotate(-.8deg)}50%{transform:translateY(-6px) rotate(1deg)}}
+/* メニュー：画像1枚のスワイプはどの幅でも中央寄せ */
+#panel-menu .swipe:has(> img:only-child){justify-content:center}
+/* KEEP OUT はゆっくり流れるマーキー（30秒/周・途切れなくループ） */
+.ko-track,.side-tape-track{display:flex;width:max-content;animation:koScroll 30s linear infinite}
+.ko-marquee,.side-tape{background:#78628F;border-top:0;border-bottom:0}
+.ko-marquee{height:26px}
+.ko-track span,.side-tape-track span{font-family:var(--btg-serif);font-size:12px;font-weight:600;letter-spacing:.24em;color:#151318;line-height:26px}
+.side-tape-track span{font-size:10.5px;letter-spacing:.15em;line-height:24px}
+
+/* 見出し・カード・本文 */
+.panel{counter-reset:btgsec}
+section{margin-bottom:36px}
+section h2{font-family:var(--btg-jp);font-size:18px;font-weight:600;letter-spacing:.10em;color:#EEE8F2;border-bottom:1px solid var(--line);padding:0 2px 12px;margin-bottom:18px}
+.panel section>h2::before{counter-increment:btgsec;content:counter(btgsec,decimal-leading-zero) "  /  ";font-family:var(--btg-serif);font-size:13px;font-weight:500;letter-spacing:.14em;color:#AAA0B4}
+section h2 .en{font-family:var(--btg-serif);font-size:10px;letter-spacing:.30em;color:#AAA0B4;margin-left:16px}
+.card{background:rgba(36,28,44,.42);border:1px solid var(--line-soft);border-radius:3px;padding:20px;margin-bottom:14px}
+.card h3{font-size:16px;font-weight:600;letter-spacing:.07em;color:#EEE8F2;margin-bottom:8px}
+.card p{font-size:13.5px;line-height:1.95;color:#AAA0B4}
+.card p span[style]{color:#AAA0B4!important;text-shadow:none!important}
+.price{color:#EEE8F2;font-weight:600;font-size:15px;letter-spacing:.05em;line-height:1.9;margin-top:12px;padding-top:10px;border-top:1px solid var(--line-soft)}
+.note{font-size:12px;color:#AAA0B4;line-height:1.85}
+ul.terms,ul.hearts{font-size:13.5px;line-height:2.1;color:#AAA0B4}
+ul.terms li,ul.hearts li{padding-left:16px;text-indent:-16px}
+ul.terms li::before,ul.hearts li::before{background:#78628F;width:5px;height:5px}
+ol.flow{font-size:13.5px;line-height:2.15;color:#AAA0B4}
+.mk{background:linear-gradient(transparent 64%,rgba(120,98,143,.60) 64%);color:#EEE8F2;font-weight:600}
+.ng,#panel-must .ng.warn,#panel-menu .ng.warn{background:rgba(36,28,44,.75);border:1px solid #78628F;border-radius:3px;color:#EEE8F2}
+.ng b{color:#AAA0B4;font-family:var(--btg-serif);letter-spacing:.30em}
+.ng.warn .ng-in{background:transparent;border-radius:0}
+table.tpl th{color:#EEE8F2;font-weight:600;border-bottom:1px solid var(--line-soft);padding:9px 10px 9px 0}
+table.tpl td{color:#AAA0B4;border-bottom:1px solid var(--line-soft);padding:9px 0;line-height:1.85}
+.plan-fold>summary{color:#AAA0B4;letter-spacing:.10em}
+.plan-fold>summary:hover{color:#EEE8F2}
+.biz-stats{border-top:1px solid var(--line-soft)}
+.biz-stat{background:rgba(36,28,44,.65);border:1px solid var(--line-soft);border-radius:3px}
+.biz-num{font-family:var(--btg-serif);font-size:26px;font-weight:600;color:#EEE8F2}
+.biz-lbl,.biz-stats-period{color:#AAA0B4}
+.manga-title{font-size:16px;letter-spacing:.06em;color:#EEE8F2;margin-bottom:12px}
+.manga-title .sub{color:#AAA0B4;font-size:12.5px;line-height:1.8}
+.swipe-hint{color:#AAA0B4;font-size:11px;letter-spacing:.14em;margin:8px 0 12px}
+.links{gap:10px}
+.links a{text-align:left;background:rgba(36,28,44,.38);border:1px solid var(--line);border-radius:2px;padding:16px 18px;font-size:14.5px;letter-spacing:.07em;color:#EEE8F2;transition:border-color .18s ease,background .18s ease}
+.links a::before{background:#78628F;width:5px;height:5px}
+.links a:hover{background:rgba(36,28,44,.75);border-color:#AAA0B4}
+.contact a{background:#78628F;color:#EEE8F2;border:1px solid #78628F;border-radius:2px;padding:16px;font-size:14.5px;font-weight:600;letter-spacing:.12em;transition:background .18s ease,border-color .18s ease}
+.contact a:hover{filter:none;background:#241C2C;border-color:#AAA0B4}
+#mailReveal{border:1px solid var(--line2)!important;color:#AAA0B4!important;border-radius:2px!important;font-family:var(--btg-jp);letter-spacing:.08em}
+audio{border-radius:2px}
+.site-footer{color:#AAA0B4;font-size:11px;letter-spacing:.08em}
+.site-footer::before{background:var(--line-soft)}
+
+/* 画像は切り取らない。同列は高さ統一 + contain */
+.swipe{gap:10px}
+.swipe img{border-radius:2px;border:1px solid var(--line-soft);background:#241C2C;object-fit:contain!important}
+#panel-menu .swipe img{height:300px}
+#panel-menu .ring-card .swipe img{height:190px}
+.swipe.uniform img{aspect-ratio:auto;background:#241C2C}
+.swipe.manga img,.swipe.tarot img{background:#241C2C}
+/* 矢印: ボタンは画像領域の縦中央、山形そのものもボタンの正確な中央（字形の余白に頼らない） */
+.swipe-btn{top:50%;transform:translateY(-50%);padding:0;display:grid;place-items:center;border-radius:2px;border:1px solid var(--line2);background:rgba(21,19,24,.88);color:#EEE8F2}
+.swipe-btn svg{display:block;width:18px;height:18px}
+.swipe-btn:hover{border-color:#AAA0B4}
+.gallery{gap:14px}
+.gallery img{border-radius:2px;border:1px solid var(--line-soft);background:#241C2C;object-fit:contain!important;transition:border-color .18s ease}
+.gallery img.cat{background:#241C2C}
+.gallery img:hover{border-color:#AAA0B4}
+.card img.sample-img{border-radius:2px;object-fit:contain}
+.icon-ring{border:1px solid var(--line2);box-shadow:none;padding:5px}
+.icon-ring img{object-fit:contain;border:1px solid var(--line-soft);background:#241C2C}
+.prof-hero .hero-lines p{color:#AAA0B4}
+.about-lead .dropcap{color:#AAA0B4;font-weight:600}
+.about-body{color:#AAA0B4}
+#panel-profile section.about-sec,#panel-profile section.why-sec{background:rgba(36,28,44,.38);border:1px solid var(--line-soft)}
+#panel-profile section.about-sec{border-radius:3px 3px 0 0;border-bottom:0}
+#panel-profile section.why-sec{border-radius:0 0 3px 3px;border-top:0}
+#panel-profile .why-sec .why-toggle{border:1px solid var(--line2);border-radius:2px}
+#panel-profile .why-sec .why-toggle::before,#panel-profile .why-sec .why-toggle::after{background:#AAA0B4;border-radius:0}
+.crt-tv{object-fit:contain}
+
+/* ---------- 最初の画面 ---------- */
+.btg-first{display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;row-gap:16px}
+.btg-meta{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:12px;border-bottom:1px solid var(--line);font-family:var(--btg-serif);font-size:12px;letter-spacing:.30em}
+.btg-meta .btg-right{color:#AAA0B4;font-size:10px}
+.btg-hero{min-height:0;display:grid;grid-template-columns:minmax(300px,.82fr) minmax(440px,1.18fr);gap:24px;align-items:center}
+.btg-copy{padding-left:8px;position:relative;z-index:3}
+.btg-eyebrow{font-size:12px;letter-spacing:.22em;color:#AAA0B4;margin-bottom:20px}
+.btg-copy h1{font-family:var(--btg-serif);font-size:clamp(72px,7.2vw,112px);font-weight:500;line-height:.86;letter-spacing:-.025em}
+.btg-copy h1 .btg-line{display:block;white-space:nowrap}
+.btg-catch{margin-top:28px;font-family:var(--btg-serif);font-size:18px;font-style:italic;line-height:1.45;letter-spacing:.025em;color:#EEE8F2}
+.btg-intro{margin-top:20px;padding-top:16px;border-top:1px solid var(--line-soft);font-size:13px;line-height:1.9;letter-spacing:.06em;color:#AAA0B4;max-width:330px}
+.btg-visual{position:relative;height:100%;min-height:340px;container-type:size}
+.btg-floor{position:absolute;left:4%;right:0;bottom:7%;height:1px;background:linear-gradient(90deg,transparent,rgba(170,160,180,.34) 18%,rgba(170,160,180,.34) 88%,transparent)}
+.btg-shadow{position:absolute;right:5%;bottom:4.5%;width:72%;height:34px;border-radius:50%;background:rgba(0,0,0,.52);filter:blur(14px)}
+.crt-wrap{position:absolute;right:1%;bottom:8%;width:min(84%,600px);width:min(84cqw,600px,96.4cqh);z-index:1}
+.crt-wrap .crt{position:relative;width:100%;height:auto;z-index:1;display:block}
+.btg-dog{position:absolute;left:-4%;bottom:4.5%;width:min(52%,360px);max-height:66%;object-fit:contain;object-position:bottom left;z-index:2}
+.btg-keepout{height:28px;background:#78628F;color:#151318;font-family:var(--btg-serif);font-size:13px;font-weight:600;letter-spacing:.24em;overflow:hidden;white-space:nowrap}
+.btg-keepout-track{display:flex;width:max-content;animation:koScroll 30s linear infinite}
+.btg-keepout-track span{white-space:nowrap;line-height:28px}
+.btg-routes,.btg-index{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.btg-index{margin-bottom:36px}
+.btg-route{height:86px;border:1px solid var(--line);border-radius:2px;padding:14px 16px;display:grid;grid-template-columns:minmax(0,1fr) 20px;grid-template-rows:auto 1fr auto;column-gap:8px;background:rgba(36,28,44,.34);color:#EEE8F2;font-family:var(--btg-jp);text-align:left;cursor:pointer;position:relative;transition:border-color .18s ease}
+.btg-route .btg-no{font-family:var(--btg-serif);font-size:12px;letter-spacing:.16em;color:#AAA0B4}
+.btg-route .btg-arrow{grid-row:1/4;grid-column:2;align-self:center;font-family:var(--btg-serif);font-size:20px;color:#AAA0B4;text-align:right;transition:transform .18s ease,color .18s ease}
+.btg-route .btg-jp{align-self:end;font-size:16px;font-weight:600;letter-spacing:.07em;white-space:nowrap}
+.btg-route .btg-en{margin-top:3px;font-family:var(--btg-serif);font-size:9px;letter-spacing:.26em;color:#AAA0B4}
+.btg-route::after{content:"";position:absolute;left:-1px;right:-1px;top:-1px;height:1px;background:#AAA0B4;transform:scaleX(0);transform-origin:left;transition:transform .2s ease}
+.btg-route:hover,.btg-route:focus-visible,.btg-route:active{border-color:rgba(170,160,180,.72)}
+.btg-route:hover::after,.btg-route:focus-visible::after,.btg-route:active::after{transform:scaleX(1)}
+.btg-route:hover .btg-arrow,.btg-route:focus-visible .btg-arrow,.btg-route:active .btg-arrow{transform:translate(2px,-2px);color:#EEE8F2}
+
+/* 小さい動きだけ: CRTの光の呼吸・砂嵐・触った時の小反応・初回点灯 */
+.crt-screen{position:absolute;left:10.59%;top:24.95%;width:66.15%;height:58.11%;z-index:2;pointer-events:none;border-radius:10% / 12.5%;overflow:hidden;background:#241C2C}
+.crt-glow{position:absolute;inset:-6%;border-radius:50%;mix-blend-mode:screen;
+  background:radial-gradient(52% 52% at 50% 46%,rgba(196,172,228,.85) 0%,rgba(140,112,180,.38) 55%,rgba(140,112,180,0) 78%);
+  filter:blur(10px);opacity:.10;animation:crt-breath-screen 10s ease-in-out infinite}
+@keyframes crt-breath-screen{0%,100%{opacity:.09}50%{opacity:.27}}
+.crt-noise{position:absolute;inset:0;width:100%;height:100%;display:block;transition:opacity .55s ease}
+/* たまに勝手に何か映る: 砂嵐の下の作品。晴れる時だけ砂嵐が薄くなる */
+.crt-ghost{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:contain;
+  opacity:0;transform:translateX(3px) scale(1.015);pointer-events:none;
+  filter:saturate(.84) contrast(1.05) brightness(.94);
+  transition:opacity .5s ease,transform .7s ease}
+.crt-screen.ghosting .crt-ghost{opacity:.94;transform:translateX(0) scale(1)}
+.crt-screen.ghosting .crt-noise{opacity:.24}
+.crt-scan{position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(180deg,rgba(10,8,14,.20) 0 1px,transparent 1px 3px)}
+.crt-glass{position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+  box-shadow:inset 0 0 34px 10px rgba(8,6,12,.62),inset 0 0 6px 2px rgba(8,6,12,.55);
+  background:radial-gradient(46% 34% at 72% 10%,rgba(238,232,242,.20),transparent 68%)}
+.crt-sheen{position:absolute;inset:-12% -30%;opacity:0;transform:translateX(-4%);
+  background:linear-gradient(112deg,transparent 34%,rgba(238,232,242,.30) 47%,rgba(238,232,242,.08) 56%,transparent 68%);
+  transition:opacity .25s ease,transform .25s ease}
+.crt-wrap:hover .crt-sheen,.crt-wrap:active .crt-sheen,.crt-wrap.touched .crt-sheen{opacity:1;transform:translateX(3%)}
+.btg-dog{transform-origin:50% 96%}
+.btg-dog.touched{animation:btg-dog-settle .9s ease-out}
+@keyframes btg-dog-settle{
+  0%{transform:rotate(0deg) translateY(0);filter:drop-shadow(0 0 0 rgba(196,172,228,0))}
+  22%{transform:rotate(.7deg) translateY(-2px);filter:drop-shadow(0 0 14px rgba(196,172,228,.45))}
+  52%{transform:rotate(-.45deg) translateY(0);filter:drop-shadow(0 0 10px rgba(196,172,228,.28))}
+  78%{transform:rotate(.18deg)}
+  100%{transform:rotate(0deg) translateY(0);filter:drop-shadow(0 0 0 rgba(196,172,228,0))}}
+.tabs button{position:relative}
+.tabs button::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:#AAA0B4;transform:scaleX(0);transform-origin:left;transition:transform .2s ease}
+.tabs button:hover::after,.tabs button:focus-visible::after,.tabs button:active::after{transform:scaleX(1)}
+/* 開いた時のCRT電源ON:
+   暗い画面 → 中央の横一線がパッと光る → 上下に開いて砂嵐。約1秒、画面の中だけ */
+.crt-ignite{position:absolute;left:3%;right:3%;top:50%;height:2px;margin-top:-1px;opacity:0;pointer-events:none;
+  background:linear-gradient(90deg,transparent,rgba(238,232,242,.92) 12%,#EEE8F2 50%,rgba(238,232,242,.92) 88%,transparent);
+  box-shadow:0 0 10px 3px rgba(196,172,228,.75),0 0 30px 8px rgba(140,112,180,.35)}
+html.crt-power-on .crt-screen{animation:crt-power-dark 1s ease-out both}
+html.crt-power-on .crt-noise,html.crt-power-on .crt-scan{animation:crt-power-reveal 1s cubic-bezier(.22,.75,.3,1) both}
+html.crt-power-on .crt-glow{animation:crt-power-reveal 1s cubic-bezier(.22,.75,.3,1) both,crt-breath-screen 10s ease-in-out infinite}
+html.crt-power-on .crt-ignite{animation:crt-power-line 1s ease-out both}
+@keyframes crt-power-dark{0%,58%{background:#0B0910}100%{background:#241C2C}}
+@keyframes crt-power-reveal{
+  0%,30%{clip-path:inset(50% 0 50% 0)}
+  40%{clip-path:inset(47.5% 0 47.5% 0)}
+  78%,100%{clip-path:inset(0 0 0 0)}}
+@keyframes crt-power-line{
+  0%,20%{opacity:0;transform:scaleX(.25)}
+  30%{opacity:1;transform:scaleX(1)}
+  46%{opacity:.85;transform:scaleX(1)}
+  74%,100%{opacity:0;transform:scaleX(1)}}
+
+/* ---------- PC ---------- */
+@media (min-width:1200px){
+  body{padding:0;overflow:hidden}
+  .wrap{max-width:none;height:100svh;grid-template-columns:232px minmax(0,1fr)}
+  .sidenav{height:100svh;padding:32px 24px 24px;background:linear-gradient(180deg,#19161E 0%,#151318 58%);border-right:1px solid var(--line)}
+  .side-title{padding:0 0 4px}
+  .side-title::before{display:none}
+  .side-title::after{display:none}
+  .st-name{font-family:var(--btg-serif);font-size:30px;font-weight:600;letter-spacing:.01em;line-height:1;white-space:nowrap}
+  .st-sub{margin-top:12px;font-family:var(--btg-serif);font-style:italic;font-size:12.5px;letter-spacing:.03em;line-height:1.5;color:#AAA0B4}
+  .sidenav .tabs{margin:36px 0 0}
+  .nav-label{font-family:var(--btg-serif);font-size:10px;letter-spacing:.34em;color:#AAA0B4;margin-bottom:14px}
+  .sidenav .tabs button{display:grid;grid-template-columns:28px 1fr;grid-template-rows:auto auto;column-gap:12px;row-gap:2px;align-items:center;min-height:58px;padding:8px 4px;border-top:1px solid var(--line-soft);color:#AAA0B4;font-family:var(--btg-jp);letter-spacing:.08em}
+  .sidenav .tabs button:last-child{border-bottom:1px solid var(--line-soft)}
+  .sidenav .tabs button .no{grid-row:1/3;font-family:var(--btg-serif);font-size:15px;letter-spacing:.08em;color:#AAA0B4}
+  .sidenav .tabs button .jp{font-size:15px;font-weight:600;line-height:1.25;color:#EEE8F2}
+  .sidenav .tabs button .en{margin:0;font-family:var(--btg-serif);font-size:9px;letter-spacing:.28em;color:#AAA0B4}
+  .sidenav .tabs button:hover{background:rgba(120,98,143,.10)}
+  .sidenav .tabs button.active{background:linear-gradient(90deg,rgba(120,98,143,.34),rgba(120,98,143,.10) 72%,transparent)}
+  .sidenav .tabs button.active::before{left:-24px;width:3px;background:#78628F}
+  .sidenav .tabs button.active .no,.sidenav .tabs button.active .en{color:#EEE8F2}
+  .side-tape{height:24px;margin-top:22px;flex:none}
+  .side-foot{padding:14px 0 6px;align-items:flex-end}
+  .side-dog{width:118px}
+  body[data-tab="profile"] .side-dog{visibility:hidden}
+  .site-footer{border-top:1px solid var(--line-soft);padding-top:14px;color:#AAA0B4}
+  .maincol{height:100svh;padding:28px 40px}
+  .panel.active{padding-right:10px;scrollbar-color:#78628F rgba(170,160,180,.08)}
+  .panel.active::-webkit-scrollbar-thumb{background:#78628F}
+  .panel.active::-webkit-scrollbar-track{background:rgba(170,160,180,.07)}
+  .btg-first{height:calc(100svh - 56px);min-height:560px}
+  #panel-profile.active{display:block;padding-top:0;padding-bottom:36px}
+  #panel-profile section.about-sec{margin:44px auto 0}
+  #panel-profile section.why-sec{margin:0 auto 22px}
+  #panel-profile .ko-marquee{max-width:1000px;margin:0 auto 30px}
+  #panel-profile .prof-center{max-width:1000px;margin:0 auto}
+  #panel-profile .prof-center>section{margin:0 auto}
+  #panel-profile section{margin-bottom:0}
+  #panel-must.active,#panel-links.active{display:flex;flex-direction:column}
+  #panel-must section{width:100%;max-width:920px;margin:auto}
+  .crt-tv{width:88px}
+}
+@media (min-width:1200px) and (max-height:760px){
+  .sidenav{padding-top:24px}.sidenav .tabs{margin-top:24px}.sidenav .tabs button{min-height:50px}
+  .btg-copy h1{font-size:clamp(64px,6.4vw,88px)}
+  .btg-catch{margin-top:20px;font-size:16px}
+  .btg-intro{margin-top:14px;padding-top:12px;line-height:1.7}
+  .btg-route{height:76px;padding:11px 14px}
+  .btg-visual{min-height:280px}
+}
+
+/* ---------- タブレット／モバイル ---------- */
+@media (max-width:1199px){
+  body{padding:0;overflow-x:hidden}
+  .wrap{max-width:840px;margin:0 auto;padding:0 20px 44px}
+  .sidenav .side-top{display:flex;order:0;height:64px;align-items:center;padding:0;border-bottom:1px solid var(--line)}
+  .side-title::before,.side-title::after{display:none}
+  .st-name{font-family:var(--btg-serif);font-size:27px;font-weight:600;line-height:1;white-space:nowrap}
+  .st-sub{display:none}
+  .sidenav .tabs{order:1;position:sticky;top:0;z-index:30;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;background:#151318;backdrop-filter:none;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:0;margin:0 0 20px}
+  .tabs button{min-height:48px;padding:8px 2px;border-radius:0;border-right:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft);color:#AAA0B4;font-family:var(--btg-jp);font-size:13px;letter-spacing:.06em;display:flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap}
+  .tabs button .no{display:inline;font-family:var(--btg-serif);font-size:11px;color:#AAA0B4}
+  .tabs button .jp{color:#EEE8F2;font-weight:600}
+  .tabs button:hover{background:rgba(120,98,143,.12)}
+  .tabs button.active{background:rgba(120,98,143,.34);box-shadow:none;font-weight:600}
+  .btg-first{min-height:600px}
+  #panel-menu .swipe img{height:260px}
+  #panel-menu .ring-card .swipe img{height:165px}
+  .crt-tv{width:96px}
+}
+@media (max-width:760px){
+  .wrap{padding:0 20px 40px}
+  .btg-first{min-height:0;display:block}
+  .btg-meta{font-size:10px;padding-bottom:10px}
+  .btg-meta .btg-right{font-size:9px;letter-spacing:.22em}
+  .btg-hero{display:block;padding-top:22px}
+  .btg-copy{padding:0 2px}
+  .btg-eyebrow{font-size:11px;margin-bottom:10px}
+  .btg-copy h1{font-size:56px;line-height:.92}
+  .btg-copy h1 .btg-line{display:inline}
+  .btg-catch{margin-top:12px;font-size:15px;line-height:1.4}
+  .btg-intro{display:none}
+  .btg-visual{height:278px;min-height:278px;margin-top:8px}
+  .crt-wrap{right:-1%;bottom:7%;width:86%;width:min(86cqw,103cqh)}
+  .btg-dog{left:-3%;bottom:3%;width:50%;max-height:70%}
+  .btg-floor{bottom:6%}.btg-shadow{bottom:3.5%}
+  .btg-keepout{height:27px;font-size:12px;margin-top:4px}
+  .btg-keepout-track span{line-height:27px}
+  .btg-routes,.btg-index{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+  .btg-index{margin:0 0 30px}
+  .btg-route{height:82px;padding:12px 13px}
+  .btg-route .btg-jp{font-size:14px;letter-spacing:.04em}
+  .btg-route .btg-en{font-size:8px;letter-spacing:.18em}
+  #panel-profile section.about-sec{margin-top:36px}
+  section h2{font-size:16px}
+  .card{padding:16px}
+  #panel-menu .swipe img{flex:0 0 68%;width:68%;height:242px}
+  #panel-menu .ring-card .swipe img{flex:0 0 150px;width:150px;height:165px}
+  .swipe.manga img,.swipe.tarot img{height:min(460px,62svh)}
+}
+@media (max-width:360px){
+  .btg-copy h1{font-size:50px}.btg-visual{height:256px;min-height:256px}
+  .btg-route .btg-jp{font-size:13px}.tabs button{font-size:12px;gap:5px}
+}
+@media (prefers-reduced-motion: reduce){
+  .crt-glow,.crt-ignite,.btg-dog.touched,html.crt-power-on .crt-screen,html.crt-power-on .crt-noise,html.crt-power-on .crt-scan{animation:none!important}
+  .ko-track,.side-tape-track,.btg-keepout-track{animation:none!important;transform:none!important}
+  .crt-glow{opacity:.10}.crt-ignite{opacity:0}
+  .crt-ghost{display:none!important}.crt-noise{opacity:1!important;transition:none!important}
+  .crt-sheen,.btg-route,.btg-route::after,.btg-route .btg-arrow,.tabs button::after{transition:none!important}
+  .btg-dog{transform:none!important;filter:none!important}
+  .side-dog{animation:none!important;transform:none!important}
+  .btg-route:hover .btg-arrow{transform:none}
+  .crt-wrap:hover .crt-sheen,.crt-wrap:active .crt-sheen,.crt-wrap.touched .crt-sheen{transform:none}
+}
+
+
+/* 必読・規約：要点は見せ、列挙の詳細だけ折りたたみへ */
+#panel-must section{display:block}
+#panel-must .card{margin-bottom:14px}
+@media (min-width:1200px){#panel-must section{margin:0 auto}}
+.card h4{font-size:13.5px;font-weight:600;letter-spacing:.07em;color:#EEE8F2;margin:16px 0 6px}
+.card .terms-gap{margin-top:12px}
+.card details.plan-fold{border-top:1px solid var(--line-soft);margin-top:14px;padding-top:6px}
+.card details.plan-fold>summary{padding:8px 2px}
+.card details.plan-fold[open]>summary{margin-bottom:6px}
+
+
+/* 左メニューの犬をはっきり浮かせ、プロフのタイトル重複を署名表示へ */
+.side-dog{animation:side-dog-float 4.6s ease-in-out infinite;transform-origin:50% 55%}
+@keyframes side-dog-float{
+  0%,100%{transform:translate(0,2px) rotate(-2.4deg)}
+  25%{transform:translate(3px,-6px) rotate(.4deg)}
+  50%{transform:translate(5px,-13px) rotate(2.6deg)}
+  75%{transform:translate(-3px,-6px) rotate(-.5deg)}
+}
+.side-title{display:grid}
+.side-brand{grid-area:1/1;min-width:0;transition:opacity .18s ease}
+.side-brand-profile{opacity:0;visibility:hidden}
+body[data-tab="profile"] .side-brand-default{opacity:0;visibility:hidden}
+body[data-tab="profile"] .side-brand-profile{opacity:1;visibility:visible}
+.st-signature{font-family:var(--btg-jp);font-size:25px;font-weight:600;letter-spacing:.14em;line-height:1.2;color:#EEE8F2;white-space:nowrap}
+.st-signature-sub{margin-top:11px;font-family:var(--btg-serif);font-size:11px;letter-spacing:.30em;line-height:1.9;color:#AAA0B4}
+.st-signature-sub span{font-size:9px;letter-spacing:.24em}
+@media (max-width:1199px){
+  .sidenav .side-top{display:grid;align-items:center}
+  .side-brand{display:flex;align-items:baseline;gap:16px}
+  .st-signature{font-size:21px}
+  .st-signature-sub{margin-top:0;line-height:1.4;white-space:nowrap}
+  .st-signature-sub br{display:none}
+  .st-signature-sub span{margin-left:12px}
+}
+@media (max-width:430px){.st-signature-sub span{display:none}}
+
+/* 企業向けの対応内容を4分類で見せる */
+.biz-strength{max-width:760px}
+.biz-service-grid{display:grid;grid-template-columns:1fr;gap:0 28px;margin-top:18px}
+.biz-service{border-top:1px solid var(--line-soft);padding:16px 2px 18px;min-width:0}
+.biz-service h4{display:flex;align-items:baseline;gap:12px;margin:0 0 10px;font-size:14.5px}
+.biz-service h4 span{font-family:var(--btg-serif);font-size:9px;font-weight:500;letter-spacing:.26em;color:#AAA0B4}
+.biz-service ul.hearts{line-height:1.95}
+.biz-service-notes{border-top:1px solid var(--line-soft);margin-top:2px;padding-top:14px}
+@media (min-width:768px){.biz-service-grid{grid-template-columns:1fr 1fr}}
+@media (min-width:1024px){
+  #panel-biz section:nth-of-type(1) > .biz-services,
+  #panel-biz section:nth-of-type(1) > .card:nth-of-type(2){grid-column:1 / -1}
+}
+@media (prefers-reduced-motion: reduce){
+  .side-dog{animation:none!important;transform:none!important}
+  .side-brand{transition:none!important}
+}
+
+</style>
 </head>
 <body data-tab="profile">
 <div class="bg-glow"></div>
@@ -721,8 +1092,14 @@
 
   <aside class="sidenav">
     <div class="side-top side-title">
-      <div class="st-name serif">L's World</div>
-      <p class="st-sub">Sick × Cute × Beautifully Melancholic,<br>Greedy for Everything.</p>
+      <div class="side-brand side-brand-default">
+        <div class="st-name serif">L's World</div>
+        <p class="st-sub">Sick × Cute × Beautifully Melancholic,<br>Greedy for Everything.</p>
+      </div>
+      <div class="side-brand side-brand-profile">
+        <div class="st-signature">蜂生える</div>
+        <p class="st-signature-sub">L HACHIO<br><span>PERSONAL ARCHIVE</span></p>
+      </div>
     </div>
     <nav class="tabs">
       <div class="nav-label">Archive Menu</div>
@@ -745,6 +1122,30 @@
 
   <!-- プロフ -->
   <div class="panel active" id="panel-profile">
+    <div class="btg-first">
+      <div class="btg-meta"><span>01 / PROFILE</span><span class="btg-right">ARCHIVE MENU</span></div>
+      <div class="btg-hero" aria-label="プロフィール">
+        <div class="btg-copy">
+          <p class="btg-eyebrow">蜂生える（L hachio）</p>
+          <h1><span class="btg-line">L's</span> <span class="btg-line">World.</span></h1>
+          <p class="btg-catch">Sick × Cute × Beautifully Melancholic,<br>Greedy for Everything.</p>
+          <p class="btg-intro">蜂生えるの個人サイトです。<br>ご利用・ご依頼の際は、こちらをご確認ください。</p>
+        </div>
+        <div class="btg-visual" aria-hidden="true">
+          <div class="btg-shadow"></div><div class="btg-floor"></div>
+          <div class="crt-wrap"><img class="crt" src="img/crt-tv-front.png" alt=""><div class="crt-screen"><img class="crt-ghost" alt="" aria-hidden="true"><canvas class="crt-noise" width="205" height="154"></canvas><div class="crt-scan"></div><div class="crt-glow"></div><div class="crt-glass"></div><div class="crt-ignite"></div><div class="crt-sheen"></div></div></div>
+          <img class="btg-dog" src="img/deco-dog-rainbow.png" alt="">
+        </div>
+      </div>
+      <div class="btg-keepout" aria-hidden="true"><div class="btg-keepout-track"><span>KEEP OUT ✦ KEEP OUT ✦ KEEP OUT ✦ KEEP OUT ✦ KEEP OUT ✦ KEEP OUT ✦ KEEP OUT ✦ KEEP OUT ✦ KEEP OUT ✦ KEEP OUT ✦ KEEP OUT ✦ KEEP OUT ✦ </span><span>KEEP OUT ✦ KEEP OUT ✦ KEEP OUT ✦ KEEP OUT ✦ KEEP OUT ✦ KEEP OUT ✦ KEEP OUT ✦ KEEP OUT ✦ KEEP OUT ✦ KEEP OUT ✦ KEEP OUT ✦ KEEP OUT ✦ </span></div></div>
+      <nav class="btg-routes" aria-label="主要導線">
+        <button type="button" class="btg-route" data-goto="menu"><span class="btg-no">01</span><span class="btg-arrow">↗</span><span class="btg-jp">ご依頼メニュー</span><span class="btg-en">COMMISSION</span></button>
+        <button type="button" class="btg-route" data-goto="gallery"><span class="btg-no">02</span><span class="btg-arrow">↗</span><span class="btg-jp">ギャラリー</span><span class="btg-en">GALLERY</span></button>
+        <button type="button" class="btg-route" data-goto="gallery" data-target="gallery-tools"><span class="btg-no">03</span><span class="btg-arrow">↗</span><span class="btg-jp">ツール・診断</span><span class="btg-en">TOOLS</span></button>
+        <button type="button" class="btg-route" data-goto="biz"><span class="btg-no">04</span><span class="btg-arrow">↗</span><span class="btg-jp">企業の方へ</span><span class="btg-en">WORKS</span></button>
+      </nav>
+    </div>
+
     <section class="about-sec">
       <h2>概要<span class="en">ABOUT</span></h2>
       <p class="about-lead"><span class="dropcap">蜂</span><span class="lead-text"><span class="ll">生えるの個人サイトです。</span><span class="ll">ご利用・ご依頼の際は、こちらをご確認ください。</span></span></p>
@@ -799,21 +1200,88 @@
     <section>
       <h2>必読<span class="en">IMPORTANT</span></h2>
       <div class="card">
-        <h3>フリーアイコン・フリーイラストについて</h3>
+        <h3>まず大事なこと</h3>
         <ul class="hearts">
-          <li><span class="mk">フォロワー様限定</span></li>
-          <li>いいね＆RP必須</li>
-          <li>配信でのご利用は、<br>フォロー＋<span class="mk">クレジット（名前とXのID）必須</span></li>
+          <li>作品の権利は蜂生えるにあります。</li>
+          <li><span class="mk">AIへの読み込みは、すべてお断りしています。</span></li>
+          <li>フリー素材は<span class="mk">フォロワー様限定</span>で、いいね＆RP必須です。</li>
+          <li>フリーなのは、ご本人がアイコンなどとして使うことです。</li>
+          <li>ご依頼の条件は、プランごとの記載が優先します。</li>
         </ul>
-        <div class="ng warn"><div class="ng-in"><b>NG</b><br>自作発言 / 二次配布 / 無断転載<br>商用利用 / AI読み込み / グッズ化<br>過度な加工 / トレス・模倣<br>誹謗中傷・公序良俗に反する使用<br>政治・宗教活動への使用</div></div>
+        <p class="terms-gap">このページの作品と配布物は、蜂生えるが制作したものです。<br>ご利用の前に、この必読をお読みください。<br>ご利用いただいた時点で、この内容にご同意いただいたものとして扱います。<br>分からないことがあれば、使う前にXのDMでご相談ください。</p>
       </div>
       <div class="card">
-        <h3>ご利用時のお願い</h3>
-        <p>反社会的な活動、他者を貶める行為、性的搾取、モラルに反する言動での利用はご遠慮ください。フリーアイコン・フリーイラストの商用利用及びグッズ化はできません。</p>
+        <h3>すべての作品に共通するお願い</h3>
+        <p>作品の著作権その他の権利は、蜂生えるにあります。<br>配布や納品によって、権利そのものをお渡しすることはありません。<br>許可しているのは、各項目に書かれた範囲でのご利用だけです。</p>
+        <p class="terms-gap">次の行為は、フリー素材でもご依頼の納品物でもお断りしています。</p>
+        <ul class="hearts">
+          <li>自作発言</li>
+          <li>無断転載、二次配布、再販</li>
+          <li>AIへの読み込み（下に詳しく書きます）</li>
+          <li>トレス、模倣、構図やデザインの流用</li>
+          <li>署名やクレジットの除去</li>
+          <li>誹謗中傷、公序良俗に反する使用</li>
+          <li>政治活動、宗教活動への使用</li>
+          <li>反社会的な活動、他者を貶める行為、性的搾取、モラルに反する言動での使用</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>AIへの読み込みについて</h3>
+        <p><span class="mk">作品をAIに入力する行為は、すべてお断りしています。</span><br>「自分で楽しむためだけ」「売っていないから」という場合も同じです。<br>生成した派生絵を、投稿したり、贈ったり、配ったりすることもできません。</p>
+        <details class="plan-fold">
+        <summary>具体的に含まれる行為を見る</summary>
+        <p>具体的には、次のような行為を含みます。</p>
+        <ul class="hearts">
+          <li>学習データとしての利用</li>
+          <li>i2i（画像から画像への変換）の元画像としての利用</li>
+          <li>参照画像、スタイル参照、キャラクター参照としての入力</li>
+          <li>色替え、派生絵、バリエーションの生成</li>
+          <li>LoRAやモデルの作成</li>
+          <li>画風やプロンプトの抽出を目的とした解析</li>
+        </ul>
+        </details>
+      </div>
+      <div class="card">
+        <h3>フリーアイコン・フリーイラストについて</h3>
+        <ul class="hearts">
+          <li><span class="mk">フォロワー様限定</span>の配布です。</li>
+          <li>配布ポストへの<span class="mk">いいね＆RP必須</span>です。</li>
+          <li>配信でのご利用は、フォロー＋<span class="mk">クレジット必須</span>です。</li>
+        </ul>
+        <p class="terms-gap">フリーなのは、ご本人がアイコンなどとして使うことです。<br>作品そのものの権利や、作り替える権利をお渡ししているわけではありません。</p>
+        <h4>できること</h4>
+        <ul class="hearts">
+          <li>ご本人のSNSアイコン、ヘッダー、プロフィールでの使用</li>
+          <li>ご本人の配信や動画での使用（クレジット必須）</li>
+          <li>表示に合わせたトリミングとサイズ変更</li>
+        </ul>
+        <p class="terms-gap">配信でご利用の場合は、フォローとクレジット表記が必須です。<br>クレジットは「イラスト：蜂生える @o8ee_l」の形で、概要欄など分かりやすい場所にお願いします。</p>
+        <div class="ng warn"><div class="ng-in"><b>NG</b><br>商用利用、グッズ化、販売<br>第三者への贈与、プレゼント企画や景品への使用<br>二次配布、素材としての再配布、無断転載<br>自作発言<br>AIへの読み込み（色替えや派生絵の生成を含みます）<br>色替え、パーツの付け替えなどの加工<br>トレス、模倣<br>誹謗中傷、公序良俗に反する使用<br>政治活動、宗教活動への使用</div></div>
+        <p class="terms-gap">フォローを外された場合は、ご利用もお控えください。<br>規約に反するご利用を見つけた場合は、使用の停止をお願いすることがあります。<br>その場合、今後の配布物のご利用とご依頼もお断りすることがあります。</p>
+      </div>
+      <div class="card">
+        <h3>ツールについて</h3>
+        <p>プロンプトメーカーなどのツールは、蜂生えるが制作し、公開しているものです。<br>ツールで作ったプロンプトは、ご自身の創作に使っていただけます。<br><span class="mk">プロンプト自体の販売と、有料記事などへの転載はできません。</span></p>
+        <details class="plan-fold">
+        <summary>ツールの詳しいお願いを見る</summary>
+        <p>次の行為はお断りしています。</p>
+        <ul class="hearts">
+          <li>プロンプト自体の販売、有料記事などへの転載</li>
+          <li>ツール自体の複製、再配布、販売</li>
+          <li>ツールの画面、説明文、告知文の、出典のない転載</li>
+          <li>自作発言</li>
+          <li>ツールへの過度な負荷をかける行為</li>
+        </ul>
+        <p class="terms-gap">ツールの紹介は歓迎しています。<br>紹介の際は、作者名（蜂生える）と、ツールへのリンクを付けてください。<br>説明文や告知文を丸ごとコピーするのではなく、ご自身の言葉でご紹介ください。<br>ツールの内容は、予告なく変更したり、公開を終了したりすることがあります。<br>生成した作品の扱いは、ご利用の生成サービスの規約にも従ってください。</p>
+        </details>
+      </div>
+      <div class="card">
+        <h3>規約の変更について</h3>
+        <p>この内容は、必要に応じて変更することがあります。<br>変更した場合は、このページに掲載した時点から適用します。<br>すでに納品が終わったご依頼の条件は、ご依頼のときの内容のままです。</p>
       </div>
       <div class="card">
         <h3>DMについて</h3>
-        <p>DMがたまに通知が来ません。12時間経っても未読の場合は通知が来ていない可能性が高いので、お手数ですがポストにてコメントを添えてお知らせください。</p>
+        <p>DMは、たまに通知が来ないことがあります。<br>12時間経っても未読の場合は、通知が来ていない可能性が高いです。<br>お手数ですが、ポストにコメントを添えてお知らせください。</p>
       </div>
     </section>
   </div>
@@ -833,14 +1301,14 @@
           <img src="img/sample-bg-6.jpg" alt="アイコンサンプル6">
           <img src="img/sample-bg-7.jpg" alt="アイコンサンプル7">
         </div>
-        <button type="button" class="swipe-btn prev" aria-label="前へ">‹</button>
-        <button type="button" class="swipe-btn next" aria-label="次へ">›</button>
+        <button type="button" class="swipe-btn prev" aria-label="前へ"><svg viewBox="0 0 18 18" aria-hidden="true"><polyline points="11.5,3 6.5,9 11.5,15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button type="button" class="swipe-btn next" aria-label="次へ"><svg viewBox="0 0 18 18" aria-hidden="true"><polyline points="6.5,3 11.5,9 6.5,15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         </div>
         <p class="swipe-hint">← 横にスワイプで見れるよ →</p>
         <h3>アイコン / 配信背景</h3>
         <p>各プランあり</p>
         <div class="price">1,500円 / 1枚（1人）</div>
-        <p class="note">2人目以降：+500円 / 1人</p>
+        <p class="note">2人目以降：+500円 / 1人<br>最初に複数案をご提案します。<br>気に入った案を追加で引き取る場合は、1枚につき+500円です。</p>
       </div>
       <div class="card">
         <div class="swipe-wrap">
@@ -850,14 +1318,14 @@
           <img src="img/sample-tachie-3.jpg" alt="立ち絵サンプル3">
           <img src="img/sample-tachie-1.jpg" alt="立ち絵サンプル4">
         </div>
-        <button type="button" class="swipe-btn prev" aria-label="前へ">‹</button>
-        <button type="button" class="swipe-btn next" aria-label="次へ">›</button>
+        <button type="button" class="swipe-btn prev" aria-label="前へ"><svg viewBox="0 0 18 18" aria-hidden="true"><polyline points="11.5,3 6.5,9 11.5,15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button type="button" class="swipe-btn next" aria-label="次へ"><svg viewBox="0 0 18 18" aria-hidden="true"><polyline points="6.5,3 11.5,9 6.5,15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         </div>
         <p class="swipe-hint">← 横にスワイプで見れるよ →</p>
         <h3>立ち絵（透過PNG）</h3>
         <p>TRPG・IRIAM向け / SDキャラ付き</p>
-        <div class="price">3,500円 / 1体</div>
-        <p class="note">商用利用権：+5,000円<br>※SDキャラのデザイン指定はできません。※装飾の指定はできません。</p>
+        <div class="price">4,000円 / 1体</div>
+        <p class="note">商用利用権：+2,000円<br>表情差分：1つにつき+500円<br>※SDキャラのデザイン指定はできません。<br>※装飾の指定はできません。</p>
       </div>
       <div class="card">
         <div class="swipe-wrap">
@@ -868,25 +1336,25 @@
           <img src="img/sample-mass-4.jpg" alt="量産依頼サンプル4">
           <img src="img/sample-mass-5.jpg" alt="量産依頼サンプル5">
         </div>
-        <button type="button" class="swipe-btn prev" aria-label="前へ">‹</button>
-        <button type="button" class="swipe-btn next" aria-label="次へ">›</button>
+        <button type="button" class="swipe-btn prev" aria-label="前へ"><svg viewBox="0 0 18 18" aria-hidden="true"><polyline points="11.5,3 6.5,9 11.5,15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button type="button" class="swipe-btn next" aria-label="次へ"><svg viewBox="0 0 18 18" aria-hidden="true"><polyline points="6.5,3 11.5,9 6.5,15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         </div>
         <p class="swipe-hint">← 横にスワイプで見れるよ →</p>
         <h3>量産依頼</h3>
         <p>同じモチーフで、色違い・柄違い・バリエーション違いを量産します</p>
         <div class="price">内容によりお見積り</div>
-        <p class="note">気になる方はDMでご相談ください</p>
+        <p class="note">気になる方はDMでご相談ください<br>お渡ししたイラスト自体は、その方だけのものです（他の方へお渡しすることはありません）<br>※ただし、同じモチーフの色違いは、他の方からのご依頼で制作する場合があります</p>
       </div>
       <div class="card">
         <div class="swipe-wrap">
         <div class="swipe uniform">
-          <img src="img/sample-sub-new.jpg" alt="サブスクサンプル">
+          <img src="img/sample-sub-new.jpg?v=20261212" alt="サブスクサンプル">
         </div>
         </div>
         <h3>サブスク</h3>
         <p>配信者（Spoonなど）向け</p>
-        <div class="price">3,000円 / 月3回<br>5,000円 / 月5回<br>10,000円 / 月無制限</div>
-        <p class="note">異なるデザイン・構図・ポーズ・服装など幅広く対応<br>リテイク1回まで / 商用利用・グッズ化できます。</p>
+        <div class="price">3,000円 / 月3回<br>5,000円 / 月5回<br>10,000円 / 月10回まで</div>
+        <p class="note">異なるデザイン・構図・ポーズ・服装など幅広く対応<br>リテイク1回まで / 商用利用・グッズ化できます。<br>※10,000円プランの月10回までは、2027年から適用します。<br>すでにご加入の方も対象です。</p>
       </div>
       <div class="card">
         <div class="swipe-wrap">
@@ -894,15 +1362,15 @@
           <img src="img/sample-senzoku-1.jpg" alt="専属ちゃんサンプル1">
           <img src="img/sample-senzoku-2.jpg" alt="専属ちゃんサンプル2">
         </div>
-        <button type="button" class="swipe-btn prev" aria-label="前へ">‹</button>
-        <button type="button" class="swipe-btn next" aria-label="次へ">›</button>
+        <button type="button" class="swipe-btn prev" aria-label="前へ"><svg viewBox="0 0 18 18" aria-hidden="true"><polyline points="11.5,3 6.5,9 11.5,15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button type="button" class="swipe-btn next" aria-label="次へ"><svg viewBox="0 0 18 18" aria-hidden="true"><polyline points="6.5,3 11.5,9 6.5,15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         </div>
         <p class="swipe-hint">← 横にスワイプで見れるよ →</p>
         <h3>専属ちゃんコース</h3>
-        <p>月額制（加入日から1ヶ月・先払い）／ 全体で10名まで</p>
+        <p>月額制（加入日から1ヶ月・先払い）／ 全体で7名まで</p>
         <details class="plan-fold">
         <summary>プラン一覧を開く</summary>
-        <div class="price">500円プラン（3名まで）… 月2枚<br>　例）専用新デザイン1枚 ＋ ご依頼1枚<br>1,000円プラン（3名まで）… 月3枚<br>　例）専用新デザイン1枚 ＋ ご依頼2枚<br>2,500円プラン（2名まで）… 月5枚<br>　例）専用新デザイン1枚 ＋ ご依頼4枚<br>5,000円プラン（1名まで）… 月10枚<br>　例）専用新デザイン1枚 ＋ ご依頼9枚<br>10,000円プラン（1名まで）… 月20枚<br>　例）専用新デザイン1枚 ＋ ご依頼19枚</div>
+        <div class="price">1,000円プラン（3名まで）… 月2枚<br>　例）専用新デザイン1枚 ＋ ご依頼1枚<br>2,500円プラン（2名まで）… 月4枚<br>　例）専用新デザイン1枚 ＋ ご依頼3枚<br>5,000円プラン（1名まで）… 月9枚<br>　例）専用新デザイン1枚 ＋ ご依頼8枚<br>10,000円プラン（1名まで）… 月19枚<br>　例）専用新デザイン1枚 ＋ ご依頼18枚</div>
         <p class="note">必ず1枚は、その月の専属ちゃん専用の新デザインのイラストをお渡しします<br>お渡ししたイラスト自体は、その方だけのものです（他の方へお渡しすることはありません）<br>※ただし、同じモチーフの色違い・量産バリエーションは、他の方からのご依頼で制作する場合があります<br>量産依頼のサンプルはお渡しします<br>気まぐれにお渡しするものは、枚数にカウントしません<br>ペア画も可能です</p>
         <p class="note">【条件】<br>1. Xでイラスト付きポストでの宣伝を、月に1回以上お願いします<br>2. 長く仲良くしてくださる方</p>
         <p class="note">⚠ AIイラスト＋加筆を扱っています。ご理解いただける方のみお願いします<br>⚠ 版権ものは取り扱いできません<br>⚠ 商用利用・配信での使用・グッズ化は原則NGです<br>⚠ リテイクはお受けしていません<br>⚠ イラストを大切にしてくださる方<br>⚠ AIによる読み込み・二次加工はご遠慮ください<br>⚠ お互いの信頼関係を大切に、長く仲良くしてくださる方</p>
@@ -919,8 +1387,8 @@
           <img src="img/sample-back-2.jpg" alt="背景サンプル6">
           <img src="img/sample-back-1.jpg" alt="背景サンプル7">
         </div>
-        <button type="button" class="swipe-btn prev" aria-label="前へ">‹</button>
-        <button type="button" class="swipe-btn next" aria-label="次へ">›</button>
+        <button type="button" class="swipe-btn prev" aria-label="前へ"><svg viewBox="0 0 18 18" aria-hidden="true"><polyline points="11.5,3 6.5,9 11.5,15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button type="button" class="swipe-btn next" aria-label="次へ"><svg viewBox="0 0 18 18" aria-hidden="true"><polyline points="6.5,3 11.5,9 6.5,15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         </div>
         <p class="swipe-hint">← 横にスワイプで見れるよ →</p>
         <h3>背景</h3>
@@ -934,13 +1402,13 @@
           <img src="img/sample-ring-2.png" alt="アイコンリングサンプル2">
           <img src="img/sample-ring-3.png" alt="アイコンリングサンプル3">
         </div>
-        <button type="button" class="swipe-btn prev" aria-label="前へ">‹</button>
-        <button type="button" class="swipe-btn next" aria-label="次へ">›</button>
+        <button type="button" class="swipe-btn prev" aria-label="前へ"><svg viewBox="0 0 18 18" aria-hidden="true"><polyline points="11.5,3 6.5,9 11.5,15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button type="button" class="swipe-btn next" aria-label="次へ"><svg viewBox="0 0 18 18" aria-hidden="true"><polyline points="6.5,3 11.5,9 6.5,15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         </div>
         <p class="swipe-hint">← 横にスワイプで見れるよ →</p>
         <h3>アイコンリング</h3>
         <p>透過済み / 商用利用可</p>
-        <div class="price">500円 / 1種</div>
+        <div class="price">1,000円 / 1種</div>
       </div>
       <div class="card card-wide">
         <h3>🎵 MUSIC</h3>
@@ -957,6 +1425,7 @@
     <section>
       <h2>ご依頼テンプレート<span class="en">TEMPLATE</span></h2>
       <div class="card">
+        <p class="note">ご依頼に慣れていない方や、テンプレートへの記入が難しい場合は、無理にすべて埋めなくて大丈夫です。<br>会話形式で一つずつヒアリングいたします。<br>その際に、譲れない点も一緒に確認いたします。</p>
         <table class="tpl">
           <tr><th>ご依頼内容</th><td>背景 / アイコン / アイコンリング / 立ち絵 / その他</td></tr>
           <tr><th>使用用途</th><td>SNS・配信・個人利用・商用利用 など</td></tr>
@@ -968,7 +1437,7 @@
           <tr><th>髪型・髪色</th><td>―</td></tr>
           <tr><th>目の色</th><td>―</td></tr>
           <tr><th>雰囲気・イメージ</th><td>かわいい / かっこいい / ゆめかわ / ゴシック など</td></tr>
-          <tr><th>背景・色味</th><td>※ 背景依頼以外は単色</td></tr>
+          <tr><th>背景・色味</th><td>希望する背景や色味があれば、ご依頼時にお伝えください。<br>事前にお伝えいただかない場合、背景は単色のみとなります。</td></tr>
           <tr><th>比率</th><td>1:1 / 3:4 など</td></tr>
         </table>
         <p class="note">※ 参考画像がある場合は、ギャラリーに掲載しています。</p>
@@ -1002,26 +1471,67 @@
       <h2>ご依頼時の注意事項<span class="en">NOTES</span></h2>
       <div class="card">
         <ul class="hearts">
-          <li>ご依頼はXのDMからお願いします</li>
-          <li>内容に応じてお見積りいたします（メニューの金額は目安です）</li>
-          <li><span class="mk">お支払い確認後</span>に制作を開始します</li>
-          <li><span class="mk">リテイク（修正）は1回まで</span>対応いたします</li>
-          <li>AI生成＋加筆で制作しています。AIイラストへのご理解をお願いします</li>
-          <li>版権キャラクターのご依頼はお受けできません</li>
-          <li>ラフ・完成後は複数枚ご提示いたします。</li>
-          <li>追加でご希望の場合は +500円 / 1枚となります。</li>
-          <li>異なるデザイン・構図・ポーズの追加は新たなご依頼扱いとなります。</li>
+          <li>ご依頼はXのDMからお願いします。</li>
+          <li>ご依頼は、<span class="mk">フォロワー様のみ</span>お受けしています。</li>
+          <li>内容に応じてお見積りいたします。</li>
+          <li>メニューの金額は目安です。</li>
+          <li>AI生成に加筆して制作しています。</li>
+          <li>AIイラストへのご理解をいただける方のみお願いします。</li>
+          <li>版権キャラクターのご依頼はお受けできません。</li>
+          <li>性的表現や流血表現など、その他の内容についてはご相談ください。</li>
+          <li>未成年の方は、保護者の同意がある場合のみお受けします。</li>
+          <li>資料としてお渡しいただく画像は、ご自身のキャラクターなど、使う権利のあるものに限ります。</li>
+          <li>第三者の作品をそのまま再現するご依頼はお受けできません。</li>
+        </ul>
+        <h4>お支払いとキャンセルについて</h4>
+        <ul class="hearts">
+          <li><span class="mk">ベースをご確認いただいたあとに、お支払いをお願いしています。</span></li>
+          <li>お支払いの確認後に、修正・調節へ進みます。</li>
+          <li><span class="mk">お支払い後のキャンセルはできません。</span></li>
+          <li>返金もいたしません。</li>
+          <li>ご連絡が7日間途絶えた場合は、そのご依頼は終了したものとして扱います。</li>
           <li>お支払いがない場合や、無断でご連絡が途絶えた場合は、<span class="mk">今後のご依頼をお断りいたします</span>。</li>
           <li>お互いに気持ちよくお取引を進めるため、ご理解とご協力をお願いいたします。</li>
         </ul>
-        <h3 style="margin-top:14px;">イラストの取り扱いについて</h3>
+        <details class="plan-fold">
+        <summary>修正・追加について見る</summary>
         <ul class="hearts">
+          <li>背景や色味など、譲れない点はご依頼時に明確にお伝えください。</li>
+          <li>事前にお伝えいただかない場合、背景は単色のみとなります。</li>
+          <li>その他の指定がない部分は、お任せとして制作いたします。</li>
+          <li><span class="mk">リテイク（修正）は1回まで</span>対応いたします。</li>
+          <li>修正は、確定した内容の中での調整を指します。</li>
+          <li>事前にお伝えいただいていない希望の追加・変更は、通常のリテイクの対象外です。</li>
+          <li>内容により、追加料金または新たなご依頼として扱います。</li>
+          <li>確定後のデザイン、構図、ポーズの変更は、新たなご依頼として扱います。</li>
+          <li>ラフと完成後は、複数枚をご提示いたします。</li>
+          <li>追加でご希望の場合は、1枚につき+500円となります。</li>
+          <li>異なるデザイン、構図、ポーズの追加は、新たなご依頼として扱います。</li>
+          <li>専属ちゃんコースなど、プランに別の記載がある場合は、プランの記載が優先します。</li>
+        </ul>
+        </details>
+        <h4>実績公開と納品データについて</h4>
+        <ul class="hearts">
+          <li>原則として、納品物をこのサイトやXに実績として掲載します。</li>
+          <li>掲載を希望されない場合や、掲載時期の指定がある場合は、ご依頼のときに先にお知らせください。</li>
+          <li>納品データは、納品から1か月以内であれば再送できます。</li>
+          <li>それ以降の保管は保証いたしません。</li>
+        </ul>
+        <h3 style="margin-top:18px;">納品物の取り扱いについて</h3>
+        <p>納品物の著作権その他の権利は、蜂生えるにあります。<br>ご依頼者様のキャラクターそのものの権利は、ご依頼者様のものです。<br>お渡しするのは、下記の範囲で納品物を使う許可です。</p>
+        <ul class="hearts terms-gap">
           <li><span class="mk">商用利用OK</span>（配信・動画・グッズ・収益化などに使えます）</li>
+          <li><span class="mk">プランの記載とこのページの記載が異なる場合は、プランの記載が優先します。</span></li>
+          <li>迷う用途は、ご依頼のときにご相談ください。</li>
           <li>SNSアイコン・配信サムネイル等での使用OK</li>
           <li>トリミングや文字入れなどの軽い加工OK</li>
-          <li><span class="mk">配信でご利用の場合はクレジット表記必須</span>です（名前とXのID）。<br>それ以外は任意です</li>
+          <li>色替え、パーツの付け替え、他の方やAIによる加筆は、事前にご相談ください。</li>
+          <li><span class="mk">配信でご利用の場合はクレジット表記必須</span>です。</li>
+          <li>クレジットは「イラスト：蜂生える @o8ee_l」の形でお願いします。</li>
+          <li>それ以外のご利用では、クレジットは任意です。</li>
         </ul>
-        <div class="ng warn"><div class="ng-in"><b>NG</b><br>自作発言 / 二次配布・再販 / 無断転載<br>AI読み込み（学習利用） / トレス・模倣<br>誹謗中傷・公序良俗に反する使用<br>政治・宗教活動への使用</div></div>
+        <div class="ng warn"><div class="ng-in"><b>NG</b><br>自作発言<br>二次配布、再販、素材としての販売<br>無断転載<br>AIへの読み込み（学習、i2i、参照画像、LoRA化、派生絵の生成を含みます）<br>トレス、模倣<br>誹謗中傷、公序良俗に反する使用<br>政治活動、宗教活動への使用<br>許可された範囲を超えた第三者への譲渡</div></div>
+        <p class="terms-gap">ご依頼の内容や、制作中にお預かりした未公開の情報は、外に出しません。<br>DMでのやり取りの公開も、お互いに控えるようお願いします。<br>規約に反するご利用を見つけた場合は、使用の停止をお願いすることがあります。<br>その場合、今後のご依頼もお断りすることがあります。</p>
       </div>
     </section>
   
@@ -1031,17 +1541,56 @@
   <div class="panel" id="panel-biz">
     <section>
       <h2>企業様向け<span class="en">FOR BUSINESS</span></h2>
-      <div class="card">
+      <div class="card biz-services">
         <h3>対応可能な内容</h3>
-        <ul class="hearts">
-          <li>PR投稿（X / TikTok）</li>
-          <li>アプリ・サービスの体験レビュー投稿</li>
-          <li>AIイラスト制作</li>
-          <li>AI動画制作</li>
-          <li>AIなしの動画制作・編集も可</li>
-          <li>キャラクター・作品コラボ</li>
-        </ul>
-        <p class="note">投稿前の下書き確認、PR表記（#PR）に対応いたします。</p>
+        <p class="biz-strength">アナリスト、マーケティング、QA、動画クリエイターの実務経験があります。<br>制作だけでなく、分析から企画、発信までつなげてご相談いただけます。</p>
+        <div class="biz-service-grid">
+          <div class="biz-service">
+            <h4>制作<span>CREATE</span></h4>
+            <ul class="hearts">
+              <li>AIイラスト</li>
+              <li>キャラクターデザイン</li>
+              <li>立ち絵・表情差分</li>
+              <li>漫画</li>
+              <li>AI動画</li>
+              <li>AIなしの動画制作・編集</li>
+              <li>音楽</li>
+              <li>プロンプト設計</li>
+              <li>AI活用ツールの企画・制作</li>
+            </ul>
+          </div>
+          <div class="biz-service">
+            <h4>発信・コラボ<span>PROMOTE</span></h4>
+            <ul class="hearts">
+              <li>X / TikTok PR投稿</li>
+              <li>アプリ・サービスの体験レビュー投稿</li>
+              <li>キャラクター・作品コラボ</li>
+              <li>投稿企画</li>
+            </ul>
+          </div>
+          <div class="biz-service">
+            <h4>分析・マーケティング<span>ANALYZE</span></h4>
+            <ul class="hearts">
+              <li>利用者・クリエイター動向の分析</li>
+              <li>競合比較</li>
+              <li>参加しにくい要因の整理</li>
+              <li>クリエイターや利用者を呼び込む企画案</li>
+              <li>ファーストビューや導線の改善案</li>
+            </ul>
+          </div>
+          <div class="biz-service">
+            <h4>QA・改善<span>IMPROVE</span></h4>
+            <ul class="hearts">
+              <li>サービスの動作確認</li>
+              <li>不具合や使いにくさの洗い出し</li>
+              <li>利用者目線のフィードバック</li>
+            </ul>
+          </div>
+        </div>
+        <div class="biz-service-notes">
+          <p class="note">投稿前の下書き確認、PR表記（#PR）に対応いたします。</p>
+          <p class="note terms-gap">権利の譲渡と独占利用は、通常の料金には含まれていません。<br>必要な場合は、内容と期間を伺ったうえで、別途お見積りいたします。<br>AIの学習利用は、完全にお断りしています。</p>
+        </div>
       </div>
       <div class="card">
         <h3>実績</h3>
@@ -1102,8 +1651,14 @@
 
   <!-- ギャラリー -->
   <div class="panel" id="panel-gallery">
-    <section>
-      <img class="crt-tv" src="img/crt-tv.png?v=20261128" alt="">
+    <div class="btg-index" aria-label="ギャラリー">
+      <button type="button" class="btg-route" data-scroll="gallery-tools"><span class="btg-no">01</span><span class="btg-arrow">↓</span><span class="btg-jp">ツール・診断</span><span class="btg-en">TOOLS</span></button>
+      <button type="button" class="btg-route" data-scroll="gallery-sera"><span class="btg-no">02</span><span class="btg-arrow">↓</span><span class="btg-jp">世良くんと多腕</span><span class="btg-en">SERA &amp; TAUDE</span></button>
+      <button type="button" class="btg-route" data-scroll="gallery-tarot"><span class="btg-no">03</span><span class="btg-arrow">↓</span><span class="btg-jp">タロット</span><span class="btg-en">TAROT</span></button>
+      <button type="button" class="btg-route" data-scroll="gallery-works"><span class="btg-no">04</span><span class="btg-arrow">↓</span><span class="btg-jp">ギャラリー</span><span class="btg-en">GALLERY</span></button>
+    </div>
+
+    <section id="gallery-tools">
       <h2>ツール・診断<span class="en">TOOLS</span></h2>
       <div class="links">
         <a href="https://o8ee-l.github.io/prompt-maker/" target="_blank" rel="noopener">オリキャラプロンプトメーカー</a>
@@ -1111,12 +1666,12 @@
         <a href="https://muse.ai/s/space-mxy6txhxvhxhxfbi/9J1Ubzs6wuPoGbpF5-NvkdsFt_oTKCQG1V07Kwbj4v0" target="_blank" rel="noopener">ヤンデレチェック診断</a>
       </div>
     </section>
-    <section>
+    <section id="gallery-sera">
       <h2>世良くんと多腕<span class="en">SERA &amp; TAUDE</span></h2>
       <p class="manga-title">『世良くんは笑わない ―多腕はそれでも君を笑顔にしたい―』<span class="sub">PixAI漫画コンテスト応募作品。全20ページ（表紙・あとがき含む）。</span></p>
       <div class="swipe-wrap">
         <div class="swipe manga">
-          <img src="img/sera-p-01.jpg" alt="世良くんは笑わない 表紙">
+          <img src="img/sera-p-01.jpg" data-crt-ghost alt="世良くんは笑わない 表紙">
           <img src="img/sera-p-02.jpg" alt="世良くんは笑わない 2ページ">
           <img src="img/sera-p-03.jpg" alt="世良くんは笑わない 3ページ" loading="lazy">
           <img src="img/sera-p-04.jpg" alt="世良くんは笑わない 4ページ" loading="lazy">
@@ -1137,48 +1692,49 @@
           <img src="img/sera-p-19.jpg" alt="世良くんは笑わない 19ページ" loading="lazy">
           <img src="img/sera-p-20.jpg" alt="世良くんは笑わない あとがき" loading="lazy">
         </div>
-        <button type="button" class="swipe-btn prev" aria-label="前へ">‹</button>
-        <button type="button" class="swipe-btn next" aria-label="次へ">›</button>
+        <button type="button" class="swipe-btn prev" aria-label="前へ"><svg viewBox="0 0 18 18" aria-hidden="true"><polyline points="11.5,3 6.5,9 11.5,15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button type="button" class="swipe-btn next" aria-label="次へ"><svg viewBox="0 0 18 18" aria-hidden="true"><polyline points="6.5,3 11.5,9 6.5,15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       </div>
       <p class="swipe-hint">← 横にスワイプで読めるよ →</p>
     </section>
-    <section>
+    <section id="gallery-tarot">
       <h2>タロット<span class="en">TAROT</span></h2>
-      <p class="manga-title">大アルカナ全22枚<span class="sub">L Hachio の世界でデザインをしたタロットカードシリーズ。</span></p>
+      <p class="manga-title">大アルカナ全22枚＋裏表紙<span class="sub">L Hachio の世界でデザインをしたタロットカードシリーズ。</span></p>
       <div class="swipe-wrap">
         <div class="swipe tarot">
-          <img src="img/tarot-00-fool.jpg" alt="タロット 0 愚者">
-          <img src="img/tarot-01-magician.jpg" alt="タロット I 魔術師">
-          <img src="img/tarot-02-priestess.jpg" alt="タロット II 女教皇" loading="lazy">
-          <img src="img/tarot-03-empress.jpg" alt="タロット III 女帝" loading="lazy">
-          <img src="img/tarot-04-emperor.jpg" alt="タロット IV 皇帝" loading="lazy">
-          <img src="img/tarot-05-hierophant.jpg" alt="タロット V 教皇" loading="lazy">
-          <img src="img/tarot-06-lovers.jpg" alt="タロット VI 恋人" loading="lazy">
-          <img src="img/tarot-07-chariot.jpg" alt="タロット VII 戦車" loading="lazy">
-          <img src="img/tarot-08-strength.jpg" alt="タロット VIII 力" loading="lazy">
-          <img src="img/tarot-09-hermit.jpg" alt="タロット IX 隠者" loading="lazy">
-          <img src="img/tarot-10-wheel.jpg" alt="タロット X 運命の輪" loading="lazy">
-          <img src="img/tarot-11-justice.jpg" alt="タロット XI 正義" loading="lazy">
-          <img src="img/tarot-12-hanged.jpg" alt="タロット XII 吊るされた男" loading="lazy">
-          <img src="img/tarot-13-death.jpg" alt="タロット XIII 死神" loading="lazy">
-          <img src="img/tarot-14-temperance.jpg" alt="タロット XIV 節制" loading="lazy">
-          <img src="img/tarot-15-devil.jpg" alt="タロット XV 悪魔" loading="lazy">
-          <img src="img/tarot-16-tower.jpg" alt="タロット XVI 塔" loading="lazy">
-          <img src="img/tarot-17-star.jpg" alt="タロット XVII 星" loading="lazy">
-          <img src="img/tarot-18-moon.jpg" alt="タロット XVIII 月" loading="lazy">
-          <img src="img/tarot-19-sun.jpg" alt="タロット XIX 太陽" loading="lazy">
-          <img src="img/tarot-20-judgement.jpg" alt="タロット XX 審判" loading="lazy">
-          <img src="img/tarot-21-world.jpg" alt="タロット XXI 世界" loading="lazy">
+          <img src="img/tarot2-00-fool.jpg" alt="タロット 0 愚者">
+          <img src="img/tarot2-01-magician.jpg" alt="タロット I 魔術師">
+          <img src="img/tarot2-02-priestess.jpg" alt="タロット II 女教皇" loading="lazy">
+          <img src="img/tarot2-03-empress.jpg" alt="タロット III 女帝" loading="lazy">
+          <img src="img/tarot2-04-emperor.jpg" alt="タロット IV 皇帝" loading="lazy">
+          <img src="img/tarot2-05-hierophant.jpg" alt="タロット V 教皇" loading="lazy">
+          <img src="img/tarot2-06-lovers.jpg" alt="タロット VI 恋人" loading="lazy">
+          <img src="img/tarot2-07-chariot.jpg" alt="タロット VII 戦車" loading="lazy">
+          <img src="img/tarot2-08-strength.jpg" alt="タロット VIII 力" loading="lazy">
+          <img src="img/tarot2-09-hermit.jpg" alt="タロット IX 隠者" loading="lazy">
+          <img src="img/tarot2-10-wheel.jpg" alt="タロット X 運命の輪" loading="lazy">
+          <img src="img/tarot2-11-justice.jpg" alt="タロット XI 正義" loading="lazy">
+          <img src="img/tarot2-12-hanged.jpg" alt="タロット XII 吊るされた男" loading="lazy">
+          <img src="img/tarot2-13-death.jpg" alt="タロット XIII 死神" loading="lazy">
+          <img src="img/tarot2-14-temperance.jpg" alt="タロット XIV 節制" loading="lazy">
+          <img src="img/tarot2-15-devil.jpg" alt="タロット XV 悪魔" loading="lazy">
+          <img src="img/tarot2-16-tower.jpg" alt="タロット XVI 塔" loading="lazy">
+          <img src="img/tarot2-17-star.jpg" alt="タロット XVII 星" loading="lazy">
+          <img src="img/tarot2-18-moon.jpg" data-crt-ghost alt="タロット XVIII 月" loading="lazy">
+          <img src="img/tarot2-19-sun.jpg" alt="タロット XIX 太陽" loading="lazy">
+          <img src="img/tarot2-20-judgement.jpg" alt="タロット XX 審判" loading="lazy">
+          <img src="img/tarot2-21-world.jpg" alt="タロット XXI 世界" loading="lazy">
+          <img class="tarot-back" src="img/tarot2-back.jpg" alt="タロット 裏表紙" loading="lazy">
         </div>
-        <button type="button" class="swipe-btn prev" aria-label="前へ">‹</button>
-        <button type="button" class="swipe-btn next" aria-label="次へ">›</button>
+        <button type="button" class="swipe-btn prev" aria-label="前へ"><svg viewBox="0 0 18 18" aria-hidden="true"><polyline points="11.5,3 6.5,9 11.5,15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button type="button" class="swipe-btn next" aria-label="次へ"><svg viewBox="0 0 18 18" aria-hidden="true"><polyline points="6.5,3 11.5,9 6.5,15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       </div>
       <p class="swipe-hint">← 横にスワイプで見れるよ →</p>
     </section>
-    <section>
+    <section id="gallery-works">
       <h2>ギャラリー<span class="en">GALLERY</span></h2>
       <div class="gallery">
-        <img src="img/gallery-02.jpg" alt="ギャラリー作品2">
+        <img src="img/gallery-02.jpg" data-crt-ghost alt="ギャラリー作品2">
         <img src="img/gallery-03.jpg" alt="ギャラリー作品3">
         <img src="img/gallery-04.jpg" alt="ギャラリー作品4">
         <img src="img/gallery-05.jpg" alt="ギャラリー作品5">
@@ -1190,11 +1746,11 @@
         <img src="img/gallery-14.jpg" alt="ギャラリー作品14">
         <img src="img/gallery-15.jpg" alt="ギャラリー作品15">
         <img src="img/gallery-01.jpg" alt="ギャラリー作品1" style="object-position:50% 25%">
-        <img class="wide" src="img/gallery-08.jpg" alt="ギャラリー作品8">
+        <img class="wide" src="img/gallery-08.jpg" data-crt-ghost alt="ギャラリー作品8">
         <img class="wide" src="img/gallery-09.jpg" alt="ギャラリー作品9">
         <img class="wide" src="img/gallery-10.jpg" alt="ギャラリー作品10">
-        <img class="wide" src="img/gallery-16.jpg" alt="世良くんと多腕 集合イラスト">
-        <img class="wide" src="img/gallery-17.jpg" alt="ERROR MENAGERIE 集合イラスト">
+        <img class="wide" src="img/gallery-16.jpg" data-crt-ghost alt="世良くんと多腕 集合イラスト">
+        <img class="wide" src="img/gallery-17.jpg" data-crt-ghost alt="ERROR MENAGERIE 集合イラスト">
       </div>
     </section>
   </div>
@@ -1222,12 +1778,14 @@
 
 <script>
   const buttons = document.querySelectorAll('.tabs button');
+  let updateSwipeButtons = () => {};
   function activateTab(name) {
     buttons.forEach(b => b.classList.toggle('active', b.dataset.tab === name));
     document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === 'panel-' + name));
     document.body.dataset.tab = name;
     const panel = document.getElementById('panel-' + name);
     if (panel) panel.scrollTop = 0;
+    window.requestAnimationFrame(updateSwipeButtons);
     if (window.matchMedia('(max-width:1199px)').matches) {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -1236,12 +1794,45 @@
     btn.addEventListener('click', () => activateTab(btn.dataset.tab));
   });
 
+  const swipeUpdaters = [];
+  updateSwipeButtons = () => swipeUpdaters.forEach(fn => fn());
   document.querySelectorAll('.swipe-wrap').forEach(wrap => {
     const track = wrap.querySelector('.swipe');
-    const step = () => (track.querySelector('img') ? track.querySelector('img').offsetWidth + 8 : 200);
     const prevB = wrap.querySelector('.prev'), nextB = wrap.querySelector('.next');
-    if (prevB) prevB.addEventListener('click', () => track.scrollBy({ left: -step(), behavior: 'smooth' }));
-    if (nextB) nextB.addEventListener('click', () => track.scrollBy({ left: step(), behavior: 'smooth' }));
+    /* 各画像を中央に置くスクロール位置。端で中央に届かない画像は端の位置に
+       丸められ、重なる位置は1つにまとめるので、矢印は常に隣の停止位置へ進む。 */
+    const snapStops = () => {
+      const max = Math.max(0, track.scrollWidth - track.clientWidth);
+      const trackLeft = track.getBoundingClientRect().left;
+      const stops = [];
+      track.querySelectorAll('img').forEach(img => {
+        const r = img.getBoundingClientRect();
+        const center = r.left - trackLeft + track.scrollLeft + r.width / 2;
+        const stop = Math.min(max, Math.max(0, center - track.clientWidth / 2));
+        if (!stops.length || stop - stops[stops.length - 1] > 2) stops.push(stop);
+      });
+      return stops;
+    };
+    const move = dir => {
+      const stops = snapStops();
+      const here = track.scrollLeft;
+      const target = dir > 0
+        ? stops.find(s => s > here + 2)
+        : stops.slice().reverse().find(s => s < here - 2);
+      if (target !== undefined) track.scrollTo({ left: target, behavior: 'smooth' });
+    };
+    if (prevB) prevB.addEventListener('click', () => move(-1));
+    if (nextB) nextB.addEventListener('click', () => move(1));
+    /* スクロールできない幅では矢印を出さない */
+    const updateButtons = () => {
+      if (!track.clientWidth) return;
+      const show = track.scrollWidth > track.clientWidth + 1 ? '' : 'none';
+      if (prevB) prevB.style.display = show;
+      if (nextB) nextB.style.display = show;
+    };
+    swipeUpdaters.push(updateButtons);
+    if (window.ResizeObserver) new ResizeObserver(updateButtons).observe(track);
+    updateButtons();
     let down = false, startX = 0, startL = 0;
     track.addEventListener('pointerdown', e => {
       down = true; startX = e.clientX; startL = track.scrollLeft;
@@ -1253,6 +1844,8 @@
     });
     window.addEventListener('pointerup', () => { down = false; track.classList.remove('dragging'); });
   });
+  window.addEventListener('resize', updateSwipeButtons);
+  window.addEventListener('load', updateSwipeButtons);
 
   const mr = document.getElementById('mailReveal');
   if (mr) mr.addEventListener('click', () => {
@@ -1277,6 +1870,170 @@
     if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
   });
 })();
+</script>
+<script>
+(function(){
+  var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)");
+  function still(){ return reduced && reduced.matches; }
+
+  /* 導線とギャラリー索引: 既存の activateTab をそのまま使う */
+  function scrollToSection(tab, id){
+    var el = document.getElementById(id), panel = document.getElementById("panel-" + tab);
+    if(!el || !panel) return;
+    var behavior = still() ? "auto" : "smooth";
+    if(window.matchMedia("(min-width:1200px)").matches){
+      panel.scrollTo({ top: Math.max(0, el.offsetTop - 14), behavior: behavior });
+    }else{
+      var y = el.getBoundingClientRect().top + window.scrollY - 112;
+      window.scrollTo({ top: Math.max(0, y), behavior: behavior });
+    }
+  }
+  document.querySelectorAll("[data-goto]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      activateTab(btn.dataset.goto);
+      if(btn.dataset.target){
+        window.requestAnimationFrame(function(){
+          window.requestAnimationFrame(function(){ scrollToSection(btn.dataset.goto, btn.dataset.target); });
+        });
+      }
+    });
+  });
+  document.querySelectorAll("[data-scroll]").forEach(function(btn){
+    btn.addEventListener("click", function(){ scrollToSection("gallery", btn.dataset.scroll); });
+  });
+
+  var dog = document.querySelector(".btg-dog");
+  var crt = document.querySelector(".crt-wrap");
+  if(dog){
+    var sway = function(){
+      if(still() || dog.classList.contains("touched")) return;
+      dog.classList.add("touched");
+    };
+    dog.addEventListener("pointerenter", function(e){ if(e.pointerType === "mouse") sway(); });
+    dog.addEventListener("pointerdown", sway);
+    dog.addEventListener("animationend", function(){ dog.classList.remove("touched"); });
+  }
+  if(crt){
+    var timer = null;
+    crt.addEventListener("pointerdown", function(){
+      if(still()) return;
+      crt.classList.add("touched");
+      window.clearTimeout(timer);
+      timer = window.setTimeout(function(){ crt.classList.remove("touched"); }, 450);
+    });
+  }
+  /* CRTの砂嵐: 画面内だけ。粒は高速に変わるが、明るさの平均は毎フレームほぼ一定 */
+  var noise = document.querySelector(".crt-noise");
+  if(noise && noise.getContext){
+    var ctx = noise.getContext("2d"), W = noise.width, H = noise.height;
+    var img = ctx.createImageData(W,H), d = img.data, frame = 0;
+    var drawNoise = function(){
+      frame++;
+      var band = (frame * 1.7) % (H + 70) - 35;
+      for(var y=0;y<H;y++){
+        var row = (Math.random()-.5) * 14;
+        var bandGlow = Math.max(0, 1 - Math.abs(y-band)/30) * 16;
+        for(var x=0;x<W;x++){
+          var i = (y*W+x)*4;
+          var v = 24 + Math.random()*182 + row + bandGlow;
+          if(Math.random() < .012) v += 55;
+          if(v<18) v=18; if(v>222) v=222;
+          d[i]   = v*.90 + 20;
+          d[i+1] = v*.83 + 12;
+          d[i+2] = v + 26;
+          d[i+3] = 255;
+        }
+      }
+      ctx.putImageData(img,0,0);
+    };
+    drawNoise();
+    var running=false, visible=true, last=0;
+    var loop=function(t){
+      if(!running) return;
+      if(t-last >= 1000/28){ last=t; drawNoise(); }
+      window.requestAnimationFrame(loop);
+    };
+    var update=function(){
+      var should = visible && !document.hidden && !still();
+      if(should && !running){ running=true; last=0; window.requestAnimationFrame(loop); }
+      if(!should) running=false;
+    };
+    if(window.IntersectionObserver){
+      new IntersectionObserver(function(es){ visible=es[0].isIntersecting; update(); }).observe(noise);
+    }
+    document.addEventListener("visibilitychange", update);
+    if(reduced && reduced.addEventListener) reduced.addEventListener("change", update);
+    update();
+
+    /* たまに勝手に何か映る: 普段は砂嵐。開いて数秒後に一度、その後は20〜40秒に一度くらい、
+       砂嵐が少し晴れてギャラリーの既存作品がちらっと映り、また砂嵐に飲まれて戻る。
+       画像はギャラリーの <img data-crt-ghost> の src をそのまま再利用する（新規素材なし）。 */
+    var screen = noise.parentNode;
+    var ghost = screen.querySelector(".crt-ghost");
+    var sources = Array.prototype.map.call(
+      document.querySelectorAll("img[data-crt-ghost]"),
+      function(el){ return el.getAttribute("src"); }
+    ).filter(Boolean);
+    if(ghost && sources.length){
+      var deck = [], ghostTimer = null, hideTimer = null;
+      var eligible = function(){
+        return visible && !document.hidden && !still() && document.body.dataset.tab === "profile";
+      };
+      var nextSource = function(){
+        if(!deck.length){
+          deck = sources.slice();
+          for(var i=deck.length-1;i>0;i--){
+            var j = Math.floor(Math.random()*(i+1)), t = deck[i]; deck[i]=deck[j]; deck[j]=t;
+          }
+        }
+        return deck.pop();
+      };
+      var schedule = function(ms){
+        window.clearTimeout(ghostTimer);
+        if(still()) return;
+        ghostTimer = window.setTimeout(showGhost, ms);
+      };
+      var showGhost = function(){
+        if(!eligible()){ schedule(4000); return; }
+        var src = nextSource();
+        var done = false;
+        var reveal = function(){
+          if(done) return; done = true;
+          if(!eligible()){ schedule(4000); return; }
+          ghost.src = src;
+          /* 読み込み済みを一拍置いてから晴らす（差し替えの瞬間を見せない） */
+          window.requestAnimationFrame(function(){
+            window.requestAnimationFrame(function(){
+              if(!eligible()){ schedule(4000); return; }
+              screen.classList.add("ghosting");
+              window.clearTimeout(hideTimer);
+              hideTimer = window.setTimeout(function(){
+                screen.classList.remove("ghosting");
+                schedule(20000 + Math.random()*20000);
+              }, 1750);
+            });
+          });
+        };
+        var pre = new Image();
+        pre.onload = reveal;
+        pre.onerror = function(){ if(!done){ done=true; schedule(20000 + Math.random()*20000); } };
+        pre.src = src;
+        if(pre.complete && pre.naturalWidth) reveal();
+      };
+      var stopGhost = function(){
+        window.clearTimeout(ghostTimer); window.clearTimeout(hideTimer);
+        screen.classList.remove("ghosting");
+      };
+      if(reduced && reduced.addEventListener){
+        reduced.addEventListener("change", function(){
+          if(still()) stopGhost(); else schedule(20000 + Math.random()*20000);
+        });
+      }
+      schedule(4500 + Math.random()*3000);
+    }
+  }
+})();
+
 </script>
 </body>
 </html>
