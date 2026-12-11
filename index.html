@@ -936,7 +936,6 @@ html.crt-power-on .crt-ignite{animation:crt-power-line 1s ease-out both}
   .side-tape{height:24px;margin-top:22px;flex:none}
   .side-foot{padding:14px 0 6px;align-items:flex-end}
   .side-dog{width:118px}
-  body[data-tab="profile"] .side-dog{visibility:hidden}
   .site-footer{border-top:1px solid var(--line-soft);padding-top:14px;color:#AAA0B4}
   .maincol{height:100svh;padding:28px 40px}
   .panel.active{padding-right:10px;scrollbar-color:#78628F rgba(170,160,180,.08)}
@@ -1082,6 +1081,40 @@ body[data-tab="profile"] .side-brand-profile{opacity:1;visibility:visible}
 @media (prefers-reduced-motion: reduce){
   .side-dog{animation:none!important;transform:none!important}
   .side-brand{transition:none!important}
+}
+
+
+/* 大画面: 左メニューの犬は常時表示し、本文と最初の画面を画面幅へ追随させる */
+@media (min-width:1200px){
+  #panel-profile section,
+  #panel-profile section.about-sec,
+  #panel-profile section.why-sec,
+  #panel-profile .ko-marquee,
+  #panel-profile .prof-center,
+  #panel-must section,
+  #panel-links section{max-width:clamp(1000px,86vw,1880px)}
+  /* CRTと風船犬は同じ量だけ左へ。画面内の砂嵐等はCRTと一緒に動く */
+  .crt-wrap,.btg-dog{translate:calc(-1 * clamp(32px,12vw - 100px,190px)) 0}
+}
+@media (min-width:1400px){
+  #panel-must section{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:stretch}
+  #panel-must section>h2,#panel-must section>.card:first-of-type{grid-column:1 / -1}
+  #panel-must .card{margin-bottom:0}
+  #panel-links .links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+}
+@media (min-width:1600px){
+  .btg-copy h1{font-size:clamp(112px,6.8vw,148px)}
+  .btg-intro{max-width:380px}
+  .crt-wrap{width:min(88cqw,clamp(600px,38vw,920px),98cqh)}
+  .btg-dog{width:min(50%,clamp(360px,22vw,500px))}
+  .btg-route{height:94px}
+}
+@media (min-width:1800px){
+  #panel-links .links{grid-template-columns:repeat(4,minmax(0,1fr))}
+  #panel-links section.contact a{max-width:920px;margin:0 auto}
+}
+@media (min-width:2200px){
+  #panel-must section{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 
 </style>
