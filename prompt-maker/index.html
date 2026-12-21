@@ -107,7 +107,8 @@ html[data-theme="dark"] #themeBtn .ic-moon{ display:none; }
 .ch-title h1{ font-size:30px; font-weight:800; margin:0; }
 .ch-en{ font-size:12px; letter-spacing:.18em; color:var(--sub); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 .ch-actions{ display:flex; gap:8px; }
-.tabrow{ display:flex; gap:22px; border-bottom:1px solid var(--line); margin:16px 0 2px; overflow-x:auto; scrollbar-width:none; }
+.tabrow{ display:flex; gap:22px; border-bottom:1px solid var(--line); margin:16px 0 2px; overflow-x:auto; scrollbar-width:none; overscroll-behavior-x:contain; touch-action:pan-y; scroll-snap-type:x proximity; }
+.tabrow > *{ scroll-snap-align:start; }
 .tabrow::-webkit-scrollbar{ display:none; }
 .tabbtn{ background:none; border:0; border-bottom:2px solid transparent; margin-bottom:-1px; padding:8px 2px; font-size:15px; color:var(--sub); cursor:pointer; white-space:nowrap; min-height:44px; }
 .tabbtn.on{ color:var(--accent); border-bottom-color:var(--accent); font-weight:700; }
@@ -280,8 +281,8 @@ body.sheet-open #sheetBackdrop{ display:block; }
   .hgroup-engine label{ display:none; }
   .hgroup-engine select{ width:100%; min-width:0; }
   .layout{ grid-template-columns:minmax(0,1fr); padding:16px 54px 110px 14px; gap:0; }
-  #sideTabs{ display:flex; flex-direction:column; gap:4px; position:fixed; right:0; top:50%; transform:translateY(-50%); max-height:calc(100vh - 210px); max-height:calc(100dvh - 210px); z-index:60; }
-  .sidetab{ flex:1 1 auto; min-height:44px; width:38px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; background:var(--field); border:1px solid var(--line); border-right:0; border-radius:9px 0 0 9px; color:var(--text); cursor:pointer; padding:7px 0; font-size:13px; line-height:1.25; }
+  #sideTabs{ display:flex; flex-direction:column; gap:2px; position:fixed; right:8px; top:172px; bottom:126px; justify-content:center; z-index:72; pointer-events:none; }
+  .sidetab{ flex:0 0 auto; min-height:44px; width:38px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; background:var(--field); border:1px solid var(--line); border-radius:9px; color:var(--text); cursor:pointer; padding:6px 0; font-size:13px; line-height:1.25; pointer-events:auto; }
   .sidetab .nav-name{ writing-mode:vertical-rl; letter-spacing:.08em; }
   .sidetab .nav-count{ font-size:11px; }
   .sidetab.on{ background:var(--selbg); border-color:var(--selfr); font-weight:700; box-shadow:inset 3px 0 0 var(--accent); }
@@ -2611,5 +2612,50 @@ renderCats();
 </script>
 <script src="notice-config.js?v=1"></script>
 <script src="extras.js?v=2"></script>
+
+<script>
+/* Horizontal tab strips (.tabrow): vertical page scroll has priority.
+   touch-action:pan-y lets the browser take vertical gestures; horizontal
+   drags are delivered as pointer events and scrolled here, 1:1, with no
+   synthetic fling, so the strip moves only while the finger moves and
+   stops on release (scroll-snap then settles it). Where pan-y is not
+   honoured, the browser scrolls natively, fires pointercancel, and this
+   disengages. Mouse input is left to native behaviour. */
+(function(){
+  var drag = null;
+  document.addEventListener("pointerdown", function(e){
+    if(e.pointerType !== "touch" && e.pointerType !== "pen") return;
+    var row = e.target && e.target.closest ? e.target.closest(".tabrow") : null;
+    if(!row || row.scrollWidth <= row.clientWidth) return;
+    drag = { row: row, id: e.pointerId, x0: e.clientX, y0: e.clientY, sl: row.scrollLeft, mode: null, moved: false };
+  }, true);
+  document.addEventListener("pointermove", function(e){
+    if(!drag || e.pointerId !== drag.id) return;
+    var dx = e.clientX - drag.x0, dy = e.clientY - drag.y0;
+    if(!drag.mode){
+      if(Math.abs(dx) < 7 && Math.abs(dy) < 7) return;
+      drag.mode = Math.abs(dx) >= Math.abs(dy) ? "h" : "v";
+      if(drag.mode === "h"){ try{ drag.row.setPointerCapture(e.pointerId); }catch(_){ } }
+    }
+    if(drag.mode === "h"){
+      drag.row.scrollLeft = drag.sl - dx;
+      if(Math.abs(dx) > 7) drag.moved = true;
+      if(e.cancelable) e.preventDefault();
+    }
+  }, { passive: false, capture: true });
+  function endDrag(e){
+    if(!drag || e.pointerId !== drag.id) return;
+    if(drag.moved){
+      var row = drag.row;
+      var kill = function(ev){ ev.stopPropagation(); ev.preventDefault(); };
+      row.addEventListener("click", kill, { capture: true, once: true });
+      setTimeout(function(){ row.removeEventListener("click", kill, { capture: true }); }, 400);
+    }
+    drag = null;
+  }
+  document.addEventListener("pointerup", endDrag, true);
+  document.addEventListener("pointercancel", function(){ drag = null; }, true);
+})();
+</script>
 </body>
 </html>
