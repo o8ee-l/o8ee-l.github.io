@@ -1,4 +1,4 @@
-const CACHE = "eru-maker-v46";
+const CACHE = "eru-maker-v47";
 self.addEventListener("install", e => { self.skipWaiting(); });
 self.addEventListener("activate", e => {
   e.waitUntil(
