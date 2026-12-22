@@ -272,7 +272,7 @@ dialog::backdrop{background:#090510cc;backdrop-filter:blur(6px)}
 .hbox small{display:block;margin-top:2px;font-size:13px;color:#e9d7f2}
 .bin.guideGlow{animation:guidePulse .9s ease-in-out infinite;border-color:#ffd968;box-shadow:0 0 16px #ffd96899}
 @keyframes guidePulse{50%{transform:scale(1.06)}}
-#letter.gold{background:radial-gradient(ellipse at 52% 42%,#fff6d8,#f3d98b 55%,#d9ab4a 85%,#b8862f);box-shadow:0 0 26px #ffd96880,0 4px 19px #1a0e2277}
+#letter.gold:not(.custom){background:radial-gradient(ellipse at 52% 42%,#fff6d8,#f3d98b 55%,#d9ab4a 85%,#b8862f);box-shadow:0 0 26px #ffd96880,0 4px 19px #1a0e2277}
 .wax[data-color="金"]{--light:#ffe98a;--mid:#d9a83f;--dark:#7a5410}
 #dogPeek{position:fixed;left:0;top:54%;height:98px;z-index:1;pointer-events:none;transform:translateX(-115%);transition:transform .45s cubic-bezier(.34,1.56,.64,1);will-change:transform}
 #dogPeek img{height:100%;display:block}
@@ -980,13 +980,15 @@ function pop(){
    gainNode=actx.createGain();gainNode.gain.value=bgmVol;
    srcNode.connect(gainNode);gainNode.connect(actx.destination);
    window.__gainNode=gainNode;
+   if(actx.state!=="running")actx.resume();
   }catch(e){gainNode=null}
  }
  window.__setBgmVol=v=>{bgmVol=v;bgm.volume=v;if(gainNode)gainNode.gain.value=v};
  const btn=document.getElementById("bgmBtn");
  let started=false,muted=false;
  document.addEventListener("pointerdown",()=>{
-  if(!started&&!muted){started=true;ensureGraph();bgm.play().catch(()=>{started=false})}
+  ensureGraph();
+  if(!started&&!muted){started=true;bgm.play().catch(()=>{started=false})}
  },{passive:true});
  btn.addEventListener("pointerdown",e=>e.stopPropagation());
  btn.addEventListener("click",()=>{
@@ -994,7 +996,7 @@ function pop(){
   if(muted){bgm.pause()}else{started=true;ensureGraph();bgm.play().catch(()=>{})}
  });
  document.addEventListener("visibilitychange",()=>{
-  if(document.hidden){bgm.pause()}else if(started&&!muted){bgm.play().catch(()=>{})}
+  if(document.hidden){bgm.pause()}else if(started&&!muted){ensureGraph();bgm.play().catch(()=>{})}
  });
 })();
 </script>
