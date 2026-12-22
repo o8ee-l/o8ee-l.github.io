@@ -390,7 +390,7 @@ dialog::backdrop{background:#090510cc;backdrop-filter:blur(6px)}
 </dialog>
 <dialog id="book" aria-labelledby="bookTitle"><button class="close" aria-label="閉じる">×</button><div class="panel"><h2 id="bookTitle">手紙帳</h2><div class="ornament">✧<b></b>✧</div><p id="bookInfo"></p><div id="log"></div><button class="textBtn" id="bookClose">帳面を閉じる</button></div></dialog>
 <dialog id="tonight" aria-labelledby="tonightTitle"><button class="close" aria-label="閉じる">×</button><div class="panel"><h2 id="tonightTitle">今夜届いた手紙</h2><div class="ornament">✧<b></b>✧</div><div id="tonightList"></div><button class="textBtn" id="tonightClose">閉じる</button></div></dialog>
-<dialog id="lview" aria-labelledby="lviewTo"><button class="close" aria-label="閉じる">×</button><div class="panel"><div class="limg"><img class="env" id="lvEnv" alt=""><img class="lseal" id="lvSeal" alt=""></div><p class="lmeta" id="lvMeta"></p><p class="lto" id="lviewTo"></p><p class="ltext" id="lvText"></p><div class="ornament">✧<b></b>✧</div><p class="lnote" id="lvNote"></p><div class="lchips"><span id="lvWax"></span><span id="lvState"></span></div><button class="textBtn" id="lvBack">手紙手帳に戻る</button></div></dialog>
+<dialog id="lview" aria-labelledby="lviewTo"><button class="close" aria-label="閉じる">×</button><div class="panel"><div class="limg"><img class="env" id="lvEnv" alt=""><img class="lseal" id="lvSeal" alt=""></div><p class="lmeta" id="lvMeta"></p><p class="lto" id="lviewTo"></p><p class="ltext" id="lvText"></p><div class="ornament">✧<b></b>✧</div><p class="lnote" id="lvNote"></p><div class="lchips"><span id="lvWax"></span><span id="lvState"></span></div><p class="lnote" id="lvPairHint" style="text-align:center" hidden></p><button class="textBtn" id="lvPairBtn" hidden>文通相手の手紙を見る</button><button class="textBtn" id="lvBack">手紙手帳に戻る</button></div></dialog>
 <dialog id="credits" aria-labelledby="creditsTitle"><button class="close" aria-label="閉じる">×</button><div class="panel"><h2 id="creditsTitle">クレジットと注意</h2><div class="ornament">✧<b></b>✧</div><h3>クレジット</h3><div class="cbody"><ul><li>制作・文章：蜂生える</li><li>素材イラスト：蜂生える</li><li>音楽：「Moonlit Waltz」蜂生える</li></ul></div><h3>制作者</h3><div class="cbody profile"><p>蜂生 える ｜ L Hachio 🎨</p><p>【Art/Video/Music】+AI+加筆編集🖌</p><p>niji・journey / PixAI〔EAP〕/ Renoise〔CPP〕</p><p><a href="https://o8ee-l.github.io/" target="_blank" rel="noopener">有償依頼・利用はリンクから🔗</a></p><p>ファンマ 🔌 ｜ サブ垢 <a href="https://x.com/fecoix" target="_blank" rel="noopener">@fecoix</a> ｜ #HoneyLoom</p><p>X：<a href="https://x.com/o8ee_L" target="_blank" rel="noopener">@o8ee_L</a></p></div><h3>注意</h3><div class="cbody"><ul><li>このゲームはフィクションです。登場する手紙や人物は、すべて創作です。</li><li>音が出るゲームです。周りの環境と音量にご注意ください。</li><li>集めた手紙の記録は、このブラウザの中に保存されます。ブラウザのデータを消去すると、記録も消えます。</li><li>本作の文章・画像・音楽の無断転載、再配布、AI学習への無断利用を禁じます。</li></ul></div><button class="textBtn" id="creditsClose">閉じる</button></div></dialog>
 <dialog id="pausePanel" aria-labelledby="pauseTitle"><div class="panel"><h2 id="pauseTitle">勤務を一時停止中</h2><div class="ornament">✧<b></b>✧</div><p id="pauseInfo">手紙帳に綴った断片は残ります。</p><button id="resume" class="primary">勤務に戻る</button><button class="textBtn" id="quit">勤務を中断して表紙へ</button></div></dialog>
 <dialog id="settings" aria-labelledby="setTitle"><button class="close" aria-label="閉じる">×</button><div class="panel"><h2 id="setTitle">設定</h2><div class="ornament">✧<b></b>✧</div><label class="volRow">音楽の音量<input type="range" id="volBgm" min="0" max="100" step="1"></label><label class="volRow">効果音の音量<input type="range" id="volSe" min="0" max="100" step="1"></label><p class="setNote">音量はこの端末に保存されます。</p><button class="textBtn" id="setClose">閉じる</button></div></dialog>
@@ -497,6 +497,7 @@ const LETTERS=[
  {id:33,ch:1,to:["夜の街","花屋さんへ"],wax:"銀",state:"ふつう",text:"白い花を一束。渡す相手の名前は、もう言えません。",note:"名前を言えなくなった日、花屋は白い花だけを店先に並べるようになりました。"},
  {id:34,ch:1,to:["月の宮","待合室の係へ"],wax:"黒",state:"ふつう",text:"迎えの人は来ないと、あの子に伝えてください。",note:"迎えは、来ませんでした。それでもあの子は今も待合室の椅子に、まっすぐ座って待っています。"},
  {id:49,ch:1,to:["夜の街","写真屋さんへ"],wax:"銀",state:"ふつう",rare:1,text:"焼き増しは、笑っている方でお願いします。泣いている方は、私が持っていきます。",note:"笑っている方の写真は、今も玄関に飾られています。泣いている方は、引き出しの奥に。"},
+ {id:53,ch:1,to:["夜の街","時計屋さんへ"],wax:"紫",state:"ふつう",pair:54,text:"止まった時計を直してください。あの日の時間から、進みたいのです。",note:"「あの日」で止まった時計は、持ち主の部屋でずっと、その時刻を指していました。"},
  {id:41,ch:1,to:["夜の街","楽器屋さんへ"],wax:"紫",state:"ふつう",text:"ピアノは売ります。でも、一番小さい椅子だけは、残してください。",note:"小さい椅子は、発表会のたびに一番前に置かれました。今も楽器屋の窓辺に、一脚だけ残っています。"},
  {id:42,ch:1,to:["月の宮","忘れ物係へ"],wax:"赤",state:"ふつう",text:"傘立てに残った花束は、捨てないでください。来年も、同じ日に取りに行きます。",note:"花束は毎年、同じ日に新しくなります。持ち主は、一度も名乗りません。"},
  {id:9,ch:2,to:["夜の街","橋の管理人へ"],wax:"黒",state:"破れた",text:"川に落ちた赤いポストを探しています。",note:"赤いポストは今も川底にあります。その投函口には、水の底から届く手紙だけが入ります。"},
@@ -510,6 +511,7 @@ const LETTERS=[
  {id:35,ch:2,to:["夜の街","傘屋さんへ"],wax:"紫",state:"破れた",text:"あの人の傘、まだ直りませんか。持ち主は、もう取りに来ないのに。",note:"傘は直らないまま、傘屋の隅にあります。雨の日だけ、持ち主の代わりに少し傾けて置かれています。"},
  {id:36,ch:2,to:["月の宮","集配係へ"],wax:"赤",state:"ふつう",text:"宛名のない手紙です。中身は、さようならだけ。",note:"宛名のない「さようなら」は、誰にでも届きます。だから月の宮では、一番大切に保管されます。"},
  {id:50,ch:2,to:["月の宮","迷子係へ"],wax:"黒",state:"濡れた",rare:1,text:"迷子のお知らせです。探しているのは、六歳の女の子。……私です。",note:"迷子のお知らせは、月の宮で一番長く保管されています。見つけたのは、届けたあなたです。"},
+ {id:55,ch:2,to:["夜の街","傘屋さんへ"],wax:"黒",state:"ふつう",pair:56,text:"直った傘、取りに来ました。……私じゃありません。あの人の、娘です。",note:"傘屋は黙って頷きました。八年待った傘の、迎えがやっと来たのです。"},
  {id:43,ch:2,to:["夜の街","本屋さんへ"],wax:"黒",state:"濡れた",text:"予約の本、取りに行けなくなりました。どうか、次の誰かに譲ってください。",note:"その本は今も、本屋の棚で予約札を付けたままです。店主が、時々そっと埃を払っています。"},
  {id:44,ch:2,to:["夜の街","金物屋さんへ"],wax:"銀",state:"ふつう",text:"猫の首輪の鈴を、静かなものに替えてください。音がすると、まだ探してしまうので。",note:"鈴の音がしない家は、とても静かです。静かすぎて、時々耳をすましてしまいます。"},
  {id:17,ch:3,to:["月の宮","新しい局員へ"],wax:"紫",state:"ふつう",text:"当直室の鏡には、地上の家族が映ります。",note:"当直室の鏡は、地上の家族を映します。局員は決して声をかけません。決まりだから。"},
@@ -523,6 +525,8 @@ const LETTERS=[
  {id:37,ch:3,to:["夜の街","写真屋さんへ"],wax:"銀",state:"ふつう",text:"写っていない席にも、椅子をひとつ置いてください。",note:"写っていない席の椅子は、今も写真屋の一番いい場所にあります。誰も、どかしません。"},
  {id:38,ch:3,to:["月の宮","夜番の方へ"],wax:"紫",state:"濡れた",text:"泣いた日の手紙は、消印をそっと押してください。",note:"泣いた日の手紙の消印は、そっと押されます。涙の跡が、星の形に残るように。"},
  {id:51,ch:3,to:["夜の街","時計屋さんへ"],wax:"赤",state:"ふつう",rare:1,text:"時計を一つ、止めてください。あの子が帰る日の、朝六時で。",note:"止められた時計は、朝六時を指したままです。その時刻、鏡の前では何かが起きました。"},
+ {id:54,ch:3,to:["夜の街","時計のお客さんへ"],wax:"銀",state:"ふつう",pair:53,reply:1,text:"直しました。ただ針は少しだけ、ゆっくり進みます。置いていかないように。",note:"時計屋は、その客の顔を知りません。でも直した時計は、持ち主より長生きしました。"},
+ {id:57,ch:3,to:["月の宮","鏡の番人へ"],wax:"赤",state:"ふつう",pair:58,text:"鏡の向こうの子に、聞いてください。先に笑うのは、やめてくれませんか。怖いんです。",note:"この手紙は、震える字で書かれていました。赤い封蝋は「いちばん大事」の印。宮は、必ず届けます。"},
  {id:45,ch:3,to:["月の宮","劇場の受付へ"],wax:"紫",state:"破れた",text:"楽屋への花は、もう要りません。今夜から、舞台には立ちませんので。",note:"楽屋の鏡には、今も名前が残っています。花の代わりに、誰かが時々、明かりだけ灯します。"},
  {id:46,ch:3,to:["夜の街","仕立屋さんへ"],wax:"黒",state:"ふつう",text:"喪服の仕立直しは、急がなくて大丈夫です。着る日が、まだ決まらないので。",note:"仕立屋は喪服を一番奥に仕舞いました。急ぎの知らせが来ないことを、祈りながら。"},
  {id:25,ch:4,to:["夜の街","お姉ちゃんへ"],wax:"紫",state:"ふつう",text:"うん。もう片方は、私の名札に。",note:"赤い紐のもう片方は、名札に結ばれていました。姉妹は、ずっと繋がったままでした。"},
@@ -537,7 +541,9 @@ const LETTERS=[
  {id:40,ch:4,to:["月の宮","局長へ"],wax:"赤",state:"ふつう",text:"最後の手紙は、私が私に書きました。",note:"最後の手紙の宛先は、六歳の自分。文面は一言だけ——「ありがとう、待っていてくれて」。"},
  {id:47,ch:4,to:["月の宮","記録係へ"],wax:"赤",state:"ふつう",text:"戸籍の名前を、一文字だけ直してください。本当の名前で、眠りたいのです。",note:"直された名前は、月の宮の記録にだけ残ります。地上の誰も、気づきません。"},
  {id:48,ch:4,to:["夜の街","帽子屋さんへ"],wax:"銀",state:"濡れた",text:"主人の帽子の型直しは、要らなくなりました。被る人がいないので、そのまま飾ってください。",note:"帽子は帽子屋の棚で、今も主人の帰りを待っています。型崩れひとつ、ありません。"},
- {id:52,ch:4,to:["月の宮","局長へ"],wax:"紫",state:"ふつう",rare:1,text:"最後のお願いです。姉妹を、同じ鏡に映してください。",note:"その願いは、まだ叶っていません。でも局長は、この手紙を一番上の棚に置きました。"}
+ {id:52,ch:4,to:["月の宮","局長へ"],wax:"紫",state:"ふつう",rare:1,text:"最後のお願いです。姉妹を、同じ鏡に映してください。",note:"その願いは、まだ叶っていません。でも局長は、この手紙を一番上の棚に置きました。"},
+ {id:56,ch:4,to:["夜の街","傘のお客さんへ"],wax:"紫",state:"ふつう",pair:55,reply:1,text:"お預かりしていた傘は、今日お返しできました。八年分の雨宿り、ありがとうございました。",note:"傘屋の隅の席は、今日から空っぽです。店主は少しだけ、寂しそうでした。"},
+ {id:58,ch:4,to:["月の宮","お姉ちゃんへ"],wax:"銀",state:"ふつう",pair:57,reply:1,text:"ごめんね。先に笑うのは、待っている合図だったの。あなたが笑う前に、私はいつも、ここで笑っていたの。",note:"鏡の両側で、先に笑う役目は終わりました。今は二人、同じ時刻に笑います。"}
 ];
 const RULES={
  seconds:90, base:20, bonus:4, bonusSteps:5, miss:20, dog:10, swipe:38,
@@ -658,6 +664,13 @@ function openLetter(l,i,chTitle){
  $("#lviewTo").textContent=l.to.join("　");
  $("#lvText").textContent=l.text;
  $("#lvNote").textContent=l.note||"";
+ const pb=$("#lvPairBtn"),ph=$("#lvPairHint");
+ if(l.pair){
+  const got=found.has(l.pair);
+  pb.hidden=!got;ph.hidden=got;
+  if(got){pb.onclick=()=>{const pl=LETTERS.find(x=>x.id===l.pair);const pi=LETTERS.filter(x=>x.ch===pl.ch).indexOf(pl);openLetter(pl,pi,CHAPTERS[pl.ch-1])}}
+  else ph.textContent=l.reply?"この手紙は、ある手紙への返事です。その手紙は、まだ手紙手帳に届いていません。":"この手紙への返事は、まだ届いていません。";
+ }else{pb.hidden=true;ph.hidden=true}
  $("#lvWax").textContent=l.wax+"の封蝋";
  $("#lvState").textContent="状態："+l.state;
  const d=$("#lview");if(!d.open)d.showModal();
