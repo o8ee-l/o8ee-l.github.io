@@ -147,11 +147,15 @@ i,b{display:block;font-style:normal}
 #letter .postmark{top:1.9em;right:2.4em;font-size:.6em;opacity:.7}
 #address{font-size:1.55em;letter-spacing:.075em;line-height:1.5;max-width:100%;overflow-wrap:anywhere}
 #address small{display:block;font-size:1.04em;color:#4a1f3d;font-weight:bold;letter-spacing:.12em}
+#address small::before{content:"✧ "}#address small::after{content:" ✧"}
 #recipient{display:block;font-size:.66em;color:#6d4460;letter-spacing:.08em;margin-top:.15em}
 #fragment{font-size:1.01em;line-height:1.7;display:grid;align-items:center;width:100%;min-height:4.15em;padding:.3em .1em;border-block:1px solid #a2718459;text-wrap:balance}
 .specs{display:flex;gap:1.04em;align-items:center;font-size:.98em;font-weight:bold;letter-spacing:.04em}
 .specs .wax{position:relative;top:auto;left:auto;transform:rotate(-9deg);font-size:.49em}
-#condition{border:1px solid;padding:.25em .5em;transform:rotate(-4deg);font-size:.87em}
+#condition{width:2.1em;height:2.1em;border:1px solid;border-radius:50%;display:grid;place-items:center;transform:rotate(-8deg);font-size:.87em;padding:0}
+#condition:empty{display:none}
+#seal.emph{box-shadow:0 0 0 3px #c2334f88,0 0 14px #c2334f66}
+#condition.emph{box-shadow:0 0 0 3px #c2334f66}
 #condition.damaged{color:#a52349;border:3px double}
 #notice{height:2.5em;display:grid;align-items:center;font-size:.96em;line-height:1.25;color:#ead5ed}
 #notice.good{color:#ffe7b4}
@@ -307,7 +311,7 @@ dialog::backdrop{background:#090510cc;backdrop-filter:blur(6px)}
     <div class="topline" id="serial"></div><i class="postmark" aria-hidden="true"></i>
     <h2 id="address"><small id="area"></small><span id="recipient"></span></h2>
     <p id="fragment"></p>
-    <div id="hand" aria-hidden="true"><i></i></div><div class="specs"><i class="wax" id="seal" aria-hidden="true"><span>✦</span></i><span id="sealName"></span><span id="condition"></span></div><i id="stamp" aria-hidden="true"></i>
+    <div id="hand" aria-hidden="true"><i></i></div><div class="specs"><i class="wax" id="seal" aria-hidden="true"><span>✦</span></i><span id="condition"></span></div><i id="stamp" aria-hidden="true"></i>
    </article>
   </div>
   <div id="notice" role="status"></div>
@@ -631,7 +635,7 @@ function deal(){
  }
  const l=run.letter=run.queue.shift();
  $("#serial").textContent=l.gold?"✦ 特別便 ✦":("第 "+String(run.total+1).padStart(3,"0")+" 通");
- $("#area").textContent="宛先　"+l.to[0];
+ $("#area").textContent=l.to[0];
  $("#recipient").textContent=l.to[1];
  const fragment=$("#fragment");
  fragment.textContent=l.text;
@@ -644,8 +648,7 @@ function deal(){
   lines.append(l.text.slice(0,cut),document.createElement("br"),l.text.slice(cut));
  }
  $("#seal").dataset.color=l.wax;
- $("#sealName").textContent=l.wax+"の封蝋";
- $("#condition").textContent=l.state;
+ $("#condition").textContent=l.state==="ふつう"?"":l.state==="破れた"?"破":"濡";
  $("#condition").classList.toggle("damaged",l.state!=="ふつう");
  card.className="arrive";applyArt();card.style.transform="";card.style.opacity="";
  card.classList.toggle("gold",!!l.gold);
@@ -699,7 +702,7 @@ function submit(index){
   if(run.letter.gold){run.gold="missed";tip("金の招待状を誤配してしまった…　正しくは「月の宮」へ","bad")}
   else{const why=run.letter.state!=="ふつう"?run.letter.state+"手紙":run.letter.wax==="赤"?"赤の封蝋":"この宛先";
   tip("誤配　−"+RULES.miss+"点　"+why+"は「"+answer+"」へ","bad")}
-  missPart=run.letter.state!=="ふつう"?$("#condition"):run.letter.wax==="赤"?$("#sealName"):$("#area");
+  missPart=run.letter.state!=="ふつう"?$("#condition"):run.letter.wax==="赤"?$("#seal"):$("#area");
  }
  drawStats();
  const fly=()=>{
@@ -1006,7 +1009,7 @@ function pop(){
  const dog=document.getElementById("dogPeek"),img=dog.querySelector("img");
  let side=-1,visible=false,tapped=false,timer=null;
  function hide(){visible=false;dog.style.transform=side<0?"translateX(-115%)":"translateX(115%)";dog.style.pointerEvents="none"}
- function schedule(){setTimeout(show,7000+Math.random()*7000)}
+ function schedule(){setTimeout(show,26000+Math.random()*18000)}
  function show(){
   if(typeof mode==="undefined"||mode!=="game"){schedule();return}
   side=Math.random()<.5?-1:1;tapped=false;visible=true;
