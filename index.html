@@ -275,6 +275,13 @@
     aspect-ratio:3/4; object-fit:cover; transition:transform .25s ease, border-color .25s ease;
   }
   .gallery img.wide { grid-column:1 / -1; aspect-ratio:16/9; }
+  .ggames { display:grid; grid-template-columns:repeat(2, 1fr); gap:14px; }
+  @media (min-width:900px) { .ggames { grid-template-columns:repeat(4, 1fr); } }
+  .gcard { display:block; text-decoration:none; color:inherit; }
+  .gcard img { width:100%; display:block; border-radius:10px; border:1px solid var(--line); aspect-ratio:3/4; object-fit:cover; transition:transform .25s ease, border-color .25s ease; }
+  .gcard:hover img { transform:scale(1.02); border-color:var(--lav); }
+  .gtitle { display:block; margin-top:8px; font-size:.95em; }
+  .gsub { display:block; margin-top:3px; font-size:.76em; line-height:1.6; opacity:.75; }
   .gallery img.cat { object-fit:contain; background:#fff; }
   .crt-tv { display:block; width:84px; margin:2px 0 10px auto; }
   .contact a {
@@ -1791,10 +1798,8 @@ body[data-tab="profile"] .side-brand-profile{opacity:1;visibility:visible}
 
     <section id="gallery-game">
       <h2>ゲーム<span class="en">GAME</span></h2>
-      <p class="manga-title">『月蝕郵便局』<span class="sub">月が欠ける夜だけ開く郵便局で、届いた手紙を仕分ける90秒のブラウザゲーム。全58通の手紙を集めると、少しずつ物語がほどけていきます。</span></p>
-      <a href="https://o8ee-l.github.io/gesshoku-post/" target="_blank" rel="noopener"><img src="img/game-gesshoku.jpg" alt="月蝕郵便局 タイトル画面" style="width:min(340px,100%);display:block;margin:0 auto;border-radius:10px;border:1px solid var(--line)"></a>
-      <div class="links" style="margin-top:12px">
-        <a href="https://o8ee-l.github.io/gesshoku-post/" target="_blank" rel="noopener">月蝕郵便局で遊ぶ</a>
+      <div class="ggames">
+        <a class="gcard" href="https://o8ee-l.github.io/gesshoku-post/" target="_blank" rel="noopener"><img src="img/game-gesshoku.jpg" alt="月蝕郵便局 タイトル画面"><span class="gtitle">『月蝕郵便局』</span><span class="gsub">月が欠ける夜だけ開く郵便局で、届いた手紙を仕分ける90秒のブラウザゲーム。全58通の手紙を集めると、少しずつ物語がほどけていきます。</span></a>
       </div>
     </section>
   </div>
