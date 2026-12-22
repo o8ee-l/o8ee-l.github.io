@@ -135,6 +135,11 @@ i,b{display:block;font-style:normal}
 .pace{height:3px;background:#473554}
 #progress{height:100%;background:linear-gradient(90deg,#b289dc,#ff9ab6);transform-origin:left}
 .guide{font-size:.9em;line-height:1.7;letter-spacing:.04em;color:#f1dced}
+.guide{display:flex;justify-content:center;align-items:center;gap:1.4em;padding:.15em 0}
+.gpair{display:flex;align-items:center;gap:.4em}
+.gpair img{height:26px;width:auto;display:block}
+.gpair img.gseal{height:24px}
+.gpair i{font-style:normal;color:#ff879c;font-size:1em}
 #desk{position:relative;width:92%;height:min(38vh,21.5em);min-height:190px;max-width:440px;isolation:isolate}
 #desk:before,#desk:after{content:"";position:absolute;top:1%;right:1.5%;bottom:1%;left:1.5%;transform:rotate(-4deg);background:#b5a2bf;border-radius:4px;box-shadow:0 4px 16px #130a1b;z-index:-2}
 #desk:after{transform:rotate(2deg);background:#dac8d3;z-index:-1}
@@ -305,7 +310,7 @@ dialog::backdrop{background:#090510cc;backdrop-filter:blur(6px)}
   <div class="deskHead"><span>月蝕郵便局</span></div>
   <div class="stats"><div>残り時間<b id="time">1:30</b></div><div>得点<b id="score">0</b></div><div>コンボ<b id="combo">0</b></div></div>
   <div class="pace"><i id="progress"></i></div>
-  <p class="guide">破れ・水濡れ → 修復室（↓）<br>赤い封蝋 → 月の宮（→）　ほか → 宛先の箱</p>
+  <div class="guide" aria-label="仕分けの目安"><span class="gpair"><img src="assets/letter_torn.png" alt="破れた手紙"><i>↓</i><img src="assets/box_b.png" alt="修復室"></span><span class="gpair"><img class="gseal" src="assets/seal_red.png" alt="赤い封蝋"><i>→</i><img src="assets/box_c.png" alt="月の宮"></span></div>
   <div id="desk">
    <article id="letter" aria-label="仕分ける手紙">
     <div class="topline" id="serial"></div><i class="postmark" aria-hidden="true"></i>
