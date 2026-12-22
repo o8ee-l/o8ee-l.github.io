@@ -310,7 +310,7 @@ dialog::backdrop{background:#090510cc;backdrop-filter:blur(6px)}
   <div class="deskHead"><span>月蝕郵便局</span></div>
   <div class="stats"><div>残り時間<b id="time">1:30</b></div><div>得点<b id="score">0</b></div><div>コンボ<b id="combo">0</b></div></div>
   <div class="pace"><i id="progress"></i></div>
-  <div class="guide" aria-label="仕分けの目安"><span class="gpair"><img src="assets/letter_torn.png" alt="破れた手紙"><i>↓</i><img src="assets/box_b.png" alt="修復室"></span><span class="gpair"><img class="gseal" src="assets/seal_red.png" alt="赤い封蝋"><i>→</i><img src="assets/box_c.png" alt="月の宮"></span></div>
+  <div class="guide" aria-label="仕分けの目安"><span class="gpair"><img src="assets/letter_torn_v2.png" alt="破れた手紙"><i>↓</i><img src="assets/box_b.png" alt="修復室"></span><span class="gpair"><img class="gseal" src="assets/seal_red.png" alt="赤い封蝋"><i>→</i><img src="assets/box_c.png" alt="月の宮"></span></div>
   <div id="desk">
    <article id="letter" aria-label="仕分ける手紙">
     <div class="topline" id="serial"></div><i class="postmark" aria-hidden="true"></i>
@@ -341,7 +341,7 @@ dialog::backdrop{background:#090510cc;backdrop-filter:blur(6px)}
   <h2 id="howTitle">遊び方</h2><div class="ornament">✧<b></b>✧</div>
   <p>月が戻るまでの<strong id="duration"></strong>、届いた手紙を仕分けます。上から順に確認してください。</p>
   <div class="howtoRows">
-   <div class="hrow"><span class="hletter"><img src="assets/letter_torn.png" alt="破れた手紙"></span><span class="harrow">↓</span><span class="hbox"><img src="assets/box_b.png" alt=""><small>修復室</small></span></div>
+   <div class="hrow"><span class="hletter"><img src="assets/letter_torn_v2.png" alt="破れた手紙"></span><span class="harrow">↓</span><span class="hbox"><img src="assets/box_b.png" alt=""><small>修復室</small></span></div>
    <div class="hrow"><span class="hletter"><img src="assets/letter_normal.png" alt="ふつうの手紙"><img class="hseal" src="assets/seal_red.png" alt="赤い封蝋"></span><span class="harrow">→</span><span class="hbox"><img src="assets/box_c.png" alt=""><small>月の宮</small></span></div>
    <div class="hrow"><span class="hletter"><img src="assets/letter_normal.png" alt="ふつうの手紙"><img class="hseal" src="assets/seal_purple.png" alt="紫の封蝋"><span class="hchip">宛先：夜の街</span></span><span class="harrow">←</span><span class="hbox"><img src="assets/box_a.png" alt=""><small>夜の街</small></span></div>
    <div class="hrow"><span class="hletter"><img src="assets/letter_gold_v2.png" alt="金の招待状"><img class="hseal" src="assets/seal_gold.png" alt="金の封蝋"></span><span class="harrow">→</span><span class="hbox"><img src="assets/box_c.png" alt=""><small>月の宮</small></span></div>
@@ -513,7 +513,7 @@ const MOONS=[
 ];
 // ── 素材対応表。各キーは LETTERS に書く値と一致させる。 ──
 const ASSETS={
- state:{"ふつう":"assets/letter_normal.png","破れた":"assets/letter_torn.png","濡れた":"assets/letter_wet.png"},
+ state:{"ふつう":"assets/letter_normal.png","破れた":"assets/letter_torn_v2.png","濡れた":"assets/letter_wet_v2.png"},
  wax:{"紫":"assets/seal_purple.png","黒":"assets/seal_black.png","赤":"assets/seal_red.png","銀":"assets/seal_silver.png","金":"assets/seal_gold.png"},
  boxes:{"夜の街":"assets/box_a.png","修復室":"assets/box_b.png","月の宮":"assets/box_c.png"},
  background:"assets/background_post_office.png",
