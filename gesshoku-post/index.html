@@ -17,6 +17,7 @@
 <style>
 *{box-sizing:border-box}
 :root{color-scheme:dark;--ink:#26162e;--pearl:#fff1ea;--mauve:#ccb2e0;--rose:#ff879c;--rule:#a08ab774;--serif:"Yu Mincho","Hiragino Mincho ProN","Noto Serif CJK JP","Songti SC",serif;--sans:"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,"Noto Sans CJK JP",sans-serif}
+html,body{overscroll-behavior:none}
 body{margin:0;background:#0d0916;color:var(--pearl);font-family:var(--serif);-webkit-tap-highlight-color:transparent}
 button{font:inherit;cursor:pointer;color:inherit;border:none;background:none;padding:0;touch-action:manipulation}
 button:focus-visible{outline:2px solid #ffd3de;outline-offset:3px}
@@ -191,7 +192,7 @@ dialog::backdrop{background:#090510cc;backdrop-filter:blur(6px)}
 #log p{border-top:1px solid #9779a549;padding:10px 0;line-height:1.8}
 #log p small{display:block;color:#c499c4;margin-bottom:2px}
 #log p.locked{color:#927a9f;font-size:13px}
-#bookInfo,#pauseInfo,#saveNote{text-align:center;font-size:13px;color:#d7bddf}
+#bookInfo,#pauseInfo,#saveNote,#tweetNote{text-align:center;font-size:13px;color:#d7bddf}
 #pausePanel .textBtn{display:block;margin:12px auto 0;font-size:14px}
 #result{position:absolute;top:0;right:0;bottom:0;left:0;overflow:auto;padding:calc(var(--edge) + 16px) 0;display:flex;flex-direction:column;align-items:center;background:linear-gradient(#100a1c7a,#0b0813);text-align:center;gap:14px}
 #report{position:relative;flex:none;width:min(87vw,calc((100vh - 213px) * .8),472px);min-width:min(84vw,280px);aspect-ratio:4/5;margin-top:auto;box-shadow:0 8px 30px #07050b}
@@ -199,7 +200,7 @@ dialog::backdrop{background:#090510cc;backdrop-filter:blur(6px)}
 #sheet>*{position:absolute;white-space:pre}
 #result .primary{width:min(80%,330px);font-size:17px;flex:none}
 #result .nav{font-size:14px;gap:1.6em;margin-bottom:auto;flex-wrap:wrap}
-#saveNote{margin:0 20px;max-width:450px;font-size:12px}
+#saveNote,#tweetNote{margin:0 20px;max-width:450px;font-size:12px}
 #preview img{display:block;width:100%;height:auto;aspect-ratio:4/5;-webkit-touch-callout:default;user-select:auto;-webkit-user-select:auto}
 #preview .panel{padding:12px}#preview{width:min(92%,calc((100vh - 160px) * .8),475px)}
 #preview p{text-align:center;margin:12px 0}
@@ -252,13 +253,25 @@ dialog::backdrop{background:#090510cc;backdrop-filter:blur(6px)}
 .bins{position:relative;z-index:2}
 #tonightList p{border-top:1px solid #9779a549;padding:10px 0;line-height:1.8;text-align:left}
 #tonightList p small{display:block;color:#c499c4;margin-bottom:2px}
-#bgmBtn{position:fixed;top:10px;right:10px;z-index:40;width:42px;height:42px;border-radius:50%;border:1px solid #bfa2ce88;background:#160e24cc;color:#e9d7f2;font-size:19px;line-height:1;cursor:pointer}
+#sysBtns{position:fixed;top:10px;right:10px;z-index:40;display:flex;gap:8px}
+#sysBtns>button{width:42px;height:42px;border-radius:50%;border:1px solid #bfa2ce88;background:#160e24cc;color:#e9d7f2;font-size:19px;line-height:1;cursor:pointer;padding:0}
 #bgmBtn.off{opacity:.45}
+#game{touch-action:none}
+.volRow{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:18px 2px;font-size:15px}
+.volRow input{flex:1;accent-color:#b678c9;min-width:0}
+.setNote{text-align:center;font-size:12px;color:#d7bddf}
+.howto{position:relative;margin:14px 0 4px}
+.howto img{width:100%;display:block;border:1px solid #caa7c8;border-radius:10px}
+.howto .pin{position:absolute;width:24px;height:24px;margin:-12px 0 0 -12px;border-radius:50%;background:#e45273;color:#fff;font:700 14px/24px var(--sans);text-align:center;font-style:normal;box-shadow:0 0 0 2px #fff3}
+.howtoCap{font-size:13px;text-align:center;color:#e9d7f2;margin:6px 0 0;line-height:1.7}
+#letter.gold{background:radial-gradient(ellipse at 52% 42%,#fff6d8,#f3d98b 55%,#d9ab4a 85%,#b8862f);box-shadow:0 0 26px #ffd96880,0 4px 19px #1a0e2277}
+.wax[data-color="金"]{--light:#ffe98a;--mid:#d9a83f;--dark:#7a5410}
 #dogPeek{position:fixed;left:0;top:54%;height:98px;z-index:1;pointer-events:none;transform:translateX(-115%);transition:transform .45s cubic-bezier(.34,1.56,.64,1);will-change:transform}
 #dogPeek img{height:100%;display:block}
 </style>
 </head>
 <body>
+<div id="sysBtns"><button id="bgmBtn" aria-label="音楽のオン・オフ">♪</button><button id="setBtn" aria-label="設定を開く">⚙</button><button id="pause" aria-label="勤務を一時停止" hidden></button></div>
 <main id="app">
  <div id="sky" aria-hidden="true"><div id="stars"></div><div id="city"></div><div id="mist"></div></div>
  <div id="curtain"></div><div id="chains" aria-hidden="true"></div>
@@ -277,10 +290,10 @@ dialog::backdrop{background:#090510cc;backdrop-filter:blur(6px)}
   <div class="nav"><button id="help"><i class="help-icon">?</i>遊び方</button><button class="openBook"><i class="book-icon"></i>手紙帳 <small id="count"></small></button></div>
  </section>
  <section class="screen" id="game" hidden>
-  <div class="deskHead"><span>月蝕郵便局</span><button id="pause" aria-label="勤務を一時停止"></button></div>
+  <div class="deskHead"><span>月蝕郵便局</span></div>
   <div class="stats"><div>残り時間<b id="time">1:30</b></div><div>得点<b id="score">0</b></div><div>コンボ<b id="combo">0</b></div></div>
   <div class="pace"><i id="progress"></i></div>
-  <p class="guide">破れ・水濡れは修復室へ<br>ふつうで赤なら月の宮へ、ほかは宛先どおり</p>
+  <p class="guide">破れ・水濡れ → 修復室（↓）<br>赤い封蝋 → 月の宮（→）　ほか → 宛先の箱</p>
   <div id="desk">
    <article id="letter" aria-label="仕分ける手紙">
     <div class="topline" id="serial"></div><i class="postmark" aria-hidden="true"></i>
@@ -300,6 +313,8 @@ dialog::backdrop{background:#090510cc;backdrop-filter:blur(6px)}
   <div id="report"><div id="sheet"></div></div>
   <p id="saveNote" role="status"></p>
   <button id="save" class="primary">報告書を画像で保存</button>
+  <button id="tweet" class="primary">Xでつぶやく</button>
+  <p id="tweetNote">Xの投稿画面が開きます。画像は先に保存して、投稿に添付してください。</p>
   <div class="nav"><button id="tonightBtn">今夜届いた手紙を読む</button><button class="openBook">手紙帳</button><button id="retry">次の夜へ</button><button id="homeBtn">表紙へ</button></div>
  </section>
 </main>
@@ -308,11 +323,15 @@ dialog::backdrop{background:#090510cc;backdrop-filter:blur(6px)}
  <div class="panel">
   <h2 id="howTitle">遊び方</h2><div class="ornament">✧<b></b>✧</div>
   <p>月が戻るまでの<strong id="duration"></strong>、届いた手紙を仕分けます。上から順に確認してください。</p>
+  <figure class="howto"><img src="assets/howto.png" alt="ゲーム画面の見方"><i class="pin" data-pin="area" style="left:50%;top:45.5%">1</i><i class="pin" data-pin="seal" style="left:31%;top:64.2%">2</i><i class="pin" data-pin="state" style="left:69.3%;top:64.2%">3</i><i class="pin" data-pin="bin" style="left:50%;top:87.6%">4</i></figure>
+  <p class="howtoCap">① 宛先　② 封蝋の色　③ 手紙の状態　④ 仕分け箱<br>見る順番は「③ 状態 → ② 封蝋 → ① 宛先」です。</p>
   <ol>
    <li><strong>破れ・水濡れ</strong>なら、下の修復室へ。</li>
    <li>ふつうで<strong>赤の封蝋</strong>なら、必ず右の月の宮へ。</li>
    <li>残りは<strong>宛先</strong>を見て、左の夜の街か右の月の宮へ。</li>
   </ol>
+  <p><strong>例：</strong>宛先が「夜の街」の手紙でも、封蝋が赤なら行き先は月の宮です。状態と封蝋が、宛先より先に決まります。</p>
+  <p>まれに<strong>金色の招待状</strong>が届きます。舞踏会への大切な手紙なので、必ず月の宮へ。届けるとボーナス点が入ります。</p>
   <p>手紙を左右か下にスワイプ。箱までドラッグしても、箱を直接押しても、矢印キーでも仕分けられます。</p>
   <p id="pointsHelp"></p>
   <p>正しく仕分けた手紙は手紙帳へ。各章を集め終えると、次の勤務で新しい章が開きます。</p>
@@ -322,6 +341,7 @@ dialog::backdrop{background:#090510cc;backdrop-filter:blur(6px)}
 <dialog id="book" aria-labelledby="bookTitle"><button class="close" aria-label="閉じる">×</button><div class="panel"><h2 id="bookTitle">手紙帳</h2><div class="ornament">✧<b></b>✧</div><p id="bookInfo"></p><div id="log"></div><button class="textBtn" id="bookClose">帳面を閉じる</button></div></dialog>
 <dialog id="tonight" aria-labelledby="tonightTitle"><button class="close" aria-label="閉じる">×</button><div class="panel"><h2 id="tonightTitle">今夜届いた手紙</h2><div class="ornament">✧<b></b>✧</div><div id="tonightList"></div><button class="textBtn" id="tonightClose">閉じる</button></div></dialog>
 <dialog id="pausePanel" aria-labelledby="pauseTitle"><div class="panel"><h2 id="pauseTitle">勤務を一時停止中</h2><div class="ornament">✧<b></b>✧</div><p id="pauseInfo">手紙帳に綴った断片は残ります。</p><button id="resume" class="primary">勤務に戻る</button><button class="textBtn" id="quit">勤務を中断して表紙へ</button></div></dialog>
+<dialog id="settings" aria-labelledby="setTitle"><button class="close" aria-label="閉じる">×</button><div class="panel"><h2 id="setTitle">設定</h2><div class="ornament">✧<b></b>✧</div><label class="volRow">音楽の音量<input type="range" id="volBgm" min="0" max="100" step="1"></label><label class="volRow">効果音の音量<input type="range" id="volSe" min="0" max="100" step="1"></label><p class="setNote">音量はこの端末に保存されます。</p><button class="textBtn" id="setClose">閉じる</button></div></dialog>
 <dialog id="preview" aria-label="保存用の報告書"><div class="panel"><img width="1080" height="1350" alt="勤務報告書の保存用画像" id="picture"><p>画像を長押し、または右クリックして保存できます。</p><button id="chooseFrame" hidden>保存用の枠画像を選び直す</button><input type="file" id="frameFile" accept="image/png" hidden><button id="closePreview" class="textBtn">閉じる</button></div></dialog>
 <script>
 "use strict";
@@ -506,6 +526,7 @@ function preload(){
 }
 // ── 判定・計算 ─────────────────────────────────────────
 function correctBox(letter){
+ if(letter.gold)return "月の宮";
  if(letter.state!=="ふつう")return "修復室";
  if(letter.wax==="赤")return "月の宮";
  return letter.to[0];
@@ -559,9 +580,11 @@ updateCount();
 $("#duration").textContent=RULES.seconds+"秒";
 $("#pointsHelp").textContent="正解で"+RULES.base+"点。連続正解ごとにさらに"+RULES.bonus+"点ずつ加算（最大"+points(RULES.bonusSteps+1)+"点）。ミスでコンボが途切れ、"+RULES.miss+"点の減点です。風船犬が顔を出したら、タップで"+RULES.dog+"点。";
 let mode="home",run,drag=null,frameId,turnId,tipId;
+let guideLeft=3;try{if(localStorage.getItem("gesshokuGuided"))guideLeft=0}catch(e){}
 const card=$("#letter"),bins=$$(".bin");
 function screen(id){
  for(const s of ["home","game","result"])$("#"+s).hidden=s!==id;
+ $("#pause").hidden=id!=="game";
  $("#app").classList.toggle("working",id!=="home");
  mode=id;
 }
@@ -574,8 +597,10 @@ function startGame(){
  const old=shuffled(pool.filter(l=>found.has(l.id)));
  run={score:0,combo:0,best:0,errors:0,total:0,newCount:0,newIds:[],chapter,pool,queue:[...fresh,...old],
   counts:[0,0,0],moon:pick(MOONS),deadline:performance.now()+RULES.seconds*1000,locked:false};
+ const goldLetter={id:"gold-invitation",gold:true,to:["月の宮","宮廷舞踏会"],text:"月蝕の夜に開かれる舞踏会への、たったひとつの招待状。",wax:"金",state:"ふつう"};
+ run.queue.splice(Math.min(run.queue.length-1,4+Math.floor(Math.random()*8)),0,goldLetter);run.gold="queued";
  screen("game");drawStats();deal();
- tip("手紙をスワイプ、または箱を選択");
+ if(!guideLeft)tip("手紙をスワイプ、または箱を選択");
  tick();
 }
 function deal(){
@@ -584,7 +609,7 @@ function deal(){
   if(run.queue.length>1&&run.queue[0].id===run.letter.id)run.queue.push(run.queue.shift());
  }
  const l=run.letter=run.queue.shift();
- $("#serial").textContent="第 "+String(run.total+1).padStart(3,"0")+" 通";
+ $("#serial").textContent=l.gold?"✦ 特別便 ✦":("第 "+String(run.total+1).padStart(3,"0")+" 通");
  $("#area").textContent="宛先　"+l.to[0];
  $("#recipient").textContent=l.to[1];
  const fragment=$("#fragment");
@@ -602,9 +627,11 @@ function deal(){
  $("#condition").textContent=l.state;
  $("#condition").classList.toggle("damaged",l.state!=="ふつう");
  card.className="arrive";applyArt();card.style.transform="";card.style.opacity="";
+ card.classList.toggle("gold",!!l.gold);
  $("#stamp").classList.remove("on");
  $$(".emph").forEach(n=>n.classList.remove("emph"));
  run.locked=false;
+ if(guideLeft>0){$("#notice").textContent=l.gold?"ヒント：金の招待状は舞踏会への大切な手紙。必ず月の宮へ":l.state!=="ふつう"?("ヒント：この手紙は「"+l.state+"」。状態の悪い手紙は修復室へ"):l.wax==="赤"?"ヒント：赤い封蝋の手紙は、宛先がどこでも月の宮へ":("ヒント：宛先は「"+l.to[0]+"」。ふつうの手紙は宛先の箱へ");$("#notice").className=""}
 }
 function drawStats(){
  $("#score").textContent=run.score.toLocaleString("ja-JP");
@@ -632,20 +659,23 @@ function submit(index){
  if(!remainingMs(run.deadline)){finish();return}
  run.locked=true;
  const answer=correctBox(run.letter),ok=BOXES[index]===answer;
- run.total++;run.combo=nextCombo(run.combo,ok);
+ run.total++;if(guideLeft>0&&--guideLeft===0){try{localStorage.setItem("gesshokuGuided","1")}catch(e){}}
+ run.combo=nextCombo(run.combo,ok);
  run.best=Math.max(run.best,run.combo);
  const add=points(run.combo);
  run.score+=add;
  let missPart=null;
  if(ok){
   run.counts[index]++;
-  const fresh=keep(run.letter);
+  const fresh=run.letter.gold?false:keep(run.letter);
   if(fresh){run.newCount++;run.newIds.push(run.letter.id)}
-  tip("正解　＋"+add+" 点"+(fresh?"　✧ 手紙帳に記録":""),"good");
+  if(run.letter.gold){run.score+=100;run.gold="delivered";tip("金の招待状を月の宮へ届けた　＋"+(add+100)+" 点","good")}
+  else tip("正解　＋"+add+" 点"+(fresh?"　✧ 手紙帳に記録":""),"good");
  }else{
   run.errors++;run.score=Math.max(0,run.score-RULES.miss);
-  const why=run.letter.state!=="ふつう"?run.letter.state+"手紙":run.letter.wax==="赤"?"赤の封蝋":"この宛先";
-  tip("誤配　−"+RULES.miss+"点　"+why+"は「"+answer+"」へ","bad");
+  if(run.letter.gold){run.gold="missed";tip("金の招待状を誤配してしまった…　正しくは「月の宮」へ","bad")}
+  else{const why=run.letter.state!=="ふつう"?run.letter.state+"手紙":run.letter.wax==="赤"?"赤の封蝋":"この宛先";
+  tip("誤配　−"+RULES.miss+"点　"+why+"は「"+answer+"」へ","bad")}
   missPart=run.letter.state!=="ふつう"?$("#condition"):run.letter.wax==="赤"?$("#sealName"):$("#area");
  }
  drawStats();
@@ -697,6 +727,8 @@ function finish(){
  const tb=$("#tonightBtn");
  tb.textContent=run.newCount?"今夜届いた手紙を読む（"+run.newCount+"通）":"手紙帳を開く";
  tb.onclick=run.newCount?openTonight:openBook;
+ window.__last={score:run.score,best:run.best,errors:run.errors,rank:rankFor(run.score),moon:run.moon[0]};
+ if(run.gold==="delivered")$("#saveNote").textContent="✦ 金の招待状を届けました　"+$("#saveNote").textContent;
  renderReport();
 }
 function openTonight(){
@@ -890,7 +922,7 @@ window.addEventListener("resize",()=>{
 });
 preload();
 </script>
-<button id="bgmBtn" aria-label="音楽のオン・オフ">♪</button>
+
 <div id="dogPeek"><img src="assets/balloon_dog.png" alt="風船犬"></div>
 <script>
 // 消印の小さな音（合成音、消音ボタンと連動）
@@ -902,7 +934,7 @@ function pop(){
   if(__actx.state==="suspended")__actx.resume();
   const t=__actx.currentTime,o=__actx.createOscillator(),g=__actx.createGain();
   o.type="sine";o.frequency.setValueAtTime(540,t);o.frequency.exponentialRampToValueAtTime(170,t+.09);
-  g.gain.setValueAtTime(.1,t);g.gain.exponentialRampToValueAtTime(.001,t+.12);
+  g.gain.setValueAtTime(.2*(window.__seVol??.5),t);g.gain.exponentialRampToValueAtTime(.001,t+.12);
   o.connect(g);g.connect(__actx.destination);o.start(t);o.stop(t+.13);
  }catch(e){}
 }
@@ -911,7 +943,8 @@ function pop(){
 // BGM：最初のタップで再生開始、右上のボタンでオン・オフ
 (()=>{
  const bgm=new Audio("assets/bgm.mp3");
- bgm.loop=true;bgm.volume=.45;bgm.preload="auto";
+ bgm.loop=true;bgm.preload="auto";window.__bgmEl=bgm;
+ try{const s=JSON.parse(localStorage.getItem("gesshokuVol")||"{}");bgm.volume=(s.bgm??45)/100;window.__seVol=(s.se??50)/100}catch(e){bgm.volume=.45}
  const btn=document.getElementById("bgmBtn");
  let started=false,muted=false;
  document.addEventListener("pointerdown",()=>{
@@ -953,6 +986,33 @@ function pop(){
   clearTimeout(timer);setTimeout(()=>{hide();schedule()},380);
  });
  hide();schedule();
+})();
+</script>
+<script>
+// 設定（音量）とX投稿
+(()=>{
+ const q=s=>document.querySelector(s);
+ let vol={bgm:45,se:50};
+ try{Object.assign(vol,JSON.parse(localStorage.getItem("gesshokuVol")||"{}"))}catch(e){}
+ const vb=q("#volBgm"),vs=q("#volSe");
+ vb.value=vol.bgm;vs.value=vol.se;
+ const apply=()=>{
+  vol={bgm:+vb.value,se:+vs.value};
+  try{localStorage.setItem("gesshokuVol",JSON.stringify(vol))}catch(e){}
+  if(window.__bgmEl)window.__bgmEl.volume=vol.bgm/100;
+  window.__seVol=vol.se/100;
+ };
+ vb.addEventListener("input",apply);vs.addEventListener("input",apply);apply();
+ q("#setBtn").addEventListener("click",()=>{
+  if(typeof pauseGame==="function")pauseGame();
+  q("#settings").showModal();
+ });
+ q("#setClose").addEventListener("click",()=>q("#settings").close());
+ q("#tweet").addEventListener("click",()=>{
+  const r=window.__last;if(!r)return;
+  const text="月蝕郵便局の勤務報告 🌙\n得点 "+r.score+"点（"+r.rank+"）\n最大コンボ "+r.best+" ／ 誤配 "+r.errors+"\n今夜の月蝕は「"+r.moon+"」でした。\n#月蝕郵便局";
+  window.open("https://twitter.com/intent/tweet?text="+encodeURIComponent(text)+"&url="+encodeURIComponent("https://o8ee-l.github.io/gesshoku-post/"),"_blank");
+ });
 })();
 </script>
 </body>
