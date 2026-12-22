@@ -377,6 +377,7 @@ dialog::backdrop{background:#090510cc;backdrop-filter:blur(6px)}
    <li>残りは<strong>宛先</strong>を見て、左の夜の街か右の月の宮へ。</li>
   </ol>
   <p><strong>例：</strong>宛先が「夜の街」の手紙でも、封蝋が赤なら行き先は月の宮です。状態と封蝋が、宛先より先に決まります。</p>
+  <p>——なぜ赤だけ、宛先より先なのか。赤い封蝋は、月の宮が差出人にだけ渡す<strong>優先便の印</strong>です。宮の紋章の蝋で封をされた手紙は、どこ宛てでも、まず月の宮へ集める。それがこの郵便局の、古い決まりです。</p>
   <p>まれに<strong>金色の招待状</strong>が届きます。舞踏会への大切な手紙なので、必ず月の宮へ。届けるとボーナス点が入ります。</p>
   <p>手紙を左右か下にスワイプ。箱までドラッグしても、箱を直接押しても、矢印キーでも仕分けられます。</p>
   <p id="pointsHelp"></p>
@@ -664,6 +665,7 @@ function screen(id){
  mode=id;
 }
 function startGame(){
+ seenManual=true;try{localStorage.setItem("gesshokuSeenManual","1")}catch(e){}
  if($("#manual").open)$("#manual").close();
  const firstMissing=CHAPTERS.findIndex((_,i)=>LETTERS.some(l=>l.ch===i+1&&!found.has(l.id)));
  const chapter=firstMissing<0?CHAPTERS.length:firstMissing+1;
@@ -863,7 +865,9 @@ document.addEventListener("keydown",e=>{
 });
 window.addEventListener("pagehide",pauseGame);
 document.addEventListener("visibilitychange",()=>{if(document.hidden)pauseGame()});
-$("#start").onclick=$("#begin").onclick=$("#retry").onclick=startGame;
+let seenManual=false;try{seenManual=!!localStorage.getItem("gesshokuSeenManual")}catch(e){}
+$("#start").onclick=()=>{if(seenManual){startGame()}else{$("#manual").showModal()}};
+$("#begin").onclick=$("#retry").onclick=startGame;
 $("#help").onclick=()=>$("#manual").showModal();
 $$(".openBook").forEach(b=>b.onclick=openBook);
 $$(".close,#bookClose,#closePreview,#tonightClose").forEach(b=>b.onclick=()=>b.closest("dialog").close());
