@@ -201,6 +201,19 @@ dialog::backdrop{background:#090510cc;backdrop-filter:blur(6px)}
 #log p{border-top:1px solid #9779a549;padding:10px 0;line-height:1.8}
 #log p small{display:block;color:#c499c4;margin-bottom:2px}
 #log p.locked{color:#927a9f;font-size:13px}
+#log button.lrow{display:block;width:100%;text-align:left;background:none;border:none;border-top:1px solid #9779a549;padding:10px 22px 10px 0;position:relative;color:inherit;font:inherit;line-height:1.8;cursor:pointer}
+#log button.lrow small{display:block;color:#c499c4;margin-bottom:2px}
+#log button.lrow::after{content:"›";position:absolute;right:4px;top:50%;transform:translateY(-50%);color:#e2aabc;font-size:20px}
+#log button.lrow:active{background:#9779a52e}
+#lview .limg{position:relative;width:min(220px,70%);margin:2px auto 10px}
+#lview .limg img.env{width:100%;display:block;filter:drop-shadow(0 8px 16px #0009)}
+#lview .limg img.lseal{position:absolute;right:6%;top:8%;width:22%;filter:drop-shadow(0 3px 6px #000a)}
+#lview .lmeta{text-align:center;font-size:12px;color:#c499c4;letter-spacing:.08em}
+#lview .lto{text-align:center;font-size:14px;color:#e8d7f2;margin-top:2px}
+#lview .ltext{font-size:17px;line-height:2;text-align:center;margin:14px 4px 4px;color:#fdf6ff}
+#lview .lnote{font-size:13.5px;line-height:2;color:#e6cfe9;margin:4px 6px 8px}
+#lview .lchips{display:flex;gap:8px;justify-content:center;margin-top:10px}
+#lview .lchips span{font-size:11.5px;color:#d7bddf;border:1px solid #9779a566;border-radius:999px;padding:3px 10px}
 #bookInfo,#pauseInfo,#saveNote,#tweetNote{text-align:center;font-size:13px;color:#d7bddf}
 #pausePanel .textBtn{display:block;margin:12px auto 0;font-size:14px}
 #result{position:absolute;top:0;right:0;bottom:0;left:0;overflow:auto;padding:calc(var(--edge) + 16px) 0;display:flex;flex-direction:column;align-items:center;background:linear-gradient(#100a1c7a,#0b0813);text-align:center;gap:14px}
@@ -361,6 +374,7 @@ dialog::backdrop{background:#090510cc;backdrop-filter:blur(6px)}
 </dialog>
 <dialog id="book" aria-labelledby="bookTitle"><button class="close" aria-label="閉じる">×</button><div class="panel"><h2 id="bookTitle">手紙帳</h2><div class="ornament">✧<b></b>✧</div><p id="bookInfo"></p><div id="log"></div><button class="textBtn" id="bookClose">帳面を閉じる</button></div></dialog>
 <dialog id="tonight" aria-labelledby="tonightTitle"><button class="close" aria-label="閉じる">×</button><div class="panel"><h2 id="tonightTitle">今夜届いた手紙</h2><div class="ornament">✧<b></b>✧</div><div id="tonightList"></div><button class="textBtn" id="tonightClose">閉じる</button></div></dialog>
+<dialog id="lview" aria-labelledby="lviewTo"><button class="close" aria-label="閉じる">×</button><div class="panel"><div class="limg"><img class="env" id="lvEnv" alt=""><img class="lseal" id="lvSeal" alt=""></div><p class="lmeta" id="lvMeta"></p><p class="lto" id="lviewTo"></p><p class="ltext" id="lvText"></p><div class="ornament">✧<b></b>✧</div><p class="lnote" id="lvNote"></p><div class="lchips"><span id="lvWax"></span><span id="lvState"></span></div><button class="textBtn" id="lvBack">手紙手帳に戻る</button></div></dialog>
 <dialog id="pausePanel" aria-labelledby="pauseTitle"><div class="panel"><h2 id="pauseTitle">勤務を一時停止中</h2><div class="ornament">✧<b></b>✧</div><p id="pauseInfo">手紙帳に綴った断片は残ります。</p><button id="resume" class="primary">勤務に戻る</button><button class="textBtn" id="quit">勤務を中断して表紙へ</button></div></dialog>
 <dialog id="settings" aria-labelledby="setTitle"><button class="close" aria-label="閉じる">×</button><div class="panel"><h2 id="setTitle">設定</h2><div class="ornament">✧<b></b>✧</div><label class="volRow">音楽の音量<input type="range" id="volBgm" min="0" max="100" step="1"></label><label class="volRow">効果音の音量<input type="range" id="volSe" min="0" max="100" step="1"></label><p class="setNote">音量はこの端末に保存されます。</p><button class="textBtn" id="setClose">閉じる</button></div></dialog>
 <dialog id="preview" aria-label="保存用の報告書"><div class="panel"><img width="1080" height="1350" alt="勤務報告書の保存用画像" id="picture"><p>画像を長押し、または右クリックして保存できます。</p><button id="chooseFrame" hidden>保存用の枠画像を選び直す</button><input type="file" id="frameFile" accept="image/png" hidden><button id="closePreview" class="textBtn">閉じる</button></div></dialog>
@@ -455,46 +469,46 @@ decorate();
 // 章を増やす場合は CHAPTERS 末尾に章名を追加。番号は 1 から始まる。
 const CHAPTERS=["二つのミルク","水の底のポスト","月の裏の当直室","朝の消印"];
 const LETTERS=[
- {id:1,ch:1,to:["夜の街","時計屋さんへ"],wax:"紫",state:"ふつう",text:"柱時計が、十三回鳴るようになりました。"},
- {id:2,ch:1,to:["夜の街","牛乳屋さんへ"],wax:"赤",state:"ふつう",text:"明日から、瓶は一本でいいそうです。"},
- {id:3,ch:1,to:["月の宮","記録係へ"],wax:"黒",state:"濡れた",text:"双子の片方の名前だけ、滲んでいます。"},
- {id:4,ch:1,to:["月の宮","夜番の方へ"],wax:"紫",state:"ふつう",text:"あの子、暗いところが苦手なんです。"},
- {id:5,ch:1,to:["夜の街","仕立屋さんへ"],wax:"黒",state:"ふつう",text:"黒い服を一着。リボンは二人分。"},
- {id:6,ch:1,to:["夜の街","お母さんへ"],wax:"赤",state:"破れた",text:"鏡に向かって、あの子の真似をしました。"},
- {id:7,ch:1,to:["月の宮","鏡の番人へ"],wax:"黒",state:"ふつう",text:"右の頬に、えくぼができる方が姉です。"},
- {id:8,ch:1,to:["夜の街","お姉ちゃんへ"],wax:"紫",state:"ふつう",text:"今朝、私の右の頬が、へこんだよ。"},
- {id:33,ch:1,to:["夜の街","花屋さんへ"],wax:"銀",state:"ふつう",text:"白い花を一束。渡す相手の名前は、もう言えません。"},
- {id:34,ch:1,to:["月の宮","待合室の係へ"],wax:"黒",state:"ふつう",text:"迎えの人は来ないと、あの子に伝えてください。"},
- {id:9,ch:2,to:["夜の街","橋の管理人へ"],wax:"黒",state:"破れた",text:"川に落ちた赤いポストを探しています。"},
- {id:10,ch:2,to:["夜の街","古道具屋さんへ"],wax:"紫",state:"ふつう",text:"鍵穴に、小さな魚が棲んでいました。"},
- {id:11,ch:2,to:["月の宮","集配係へ"],wax:"黒",state:"ふつう",text:"水底から、八年分の手紙を引き揚げた。"},
- {id:12,ch:2,to:["夜の街","お母さんへ"],wax:"赤",state:"ふつう",text:"どの封筒にも、あなたの字で私の名前。"},
- {id:13,ch:2,to:["夜の街","小さな妹へ"],wax:"銀",state:"ふつう",text:"七歳のお誕生日に。靴の大きさを教えて。"},
- {id:14,ch:2,to:["夜の街","小さな妹へ"],wax:"赤",state:"濡れた",text:"八歳のお誕生日に。姉はもう泳げます。"},
- {id:15,ch:2,to:["月の宮","迷子係へ"],wax:"紫",state:"ふつう",text:"あの日、川から帰ったのは、どちら？"},
- {id:16,ch:2,to:["夜の街","お姉ちゃんへ"],wax:"紫",state:"破れた",text:"おかしいな。私、靴を履いてない。"},
- {id:35,ch:2,to:["夜の街","傘屋さんへ"],wax:"紫",state:"破れた",text:"あの人の傘、まだ直りませんか。持ち主は、もう取りに来ないのに。"},
- {id:36,ch:2,to:["月の宮","集配係へ"],wax:"赤",state:"ふつう",text:"宛名のない手紙です。中身は、さようならだけ。"},
- {id:17,ch:3,to:["月の宮","新しい局員へ"],wax:"紫",state:"ふつう",text:"当直室の鏡には、地上の家族が映ります。"},
- {id:18,ch:3,to:["夜の街","時計屋さんへ"],wax:"銀",state:"ふつう",text:"十三回目の鐘が、こちらの始業の合図。"},
- {id:19,ch:3,to:["夜の街","お姉ちゃんへ"],wax:"赤",state:"ふつう",text:"私が真似していたのは、今のあなた。"},
- {id:20,ch:3,to:["月の宮","修復師へ"],wax:"紫",state:"濡れた",text:"母の手紙を、誕生日の順に乾かして。"},
- {id:21,ch:3,to:["夜の街","小さな妹へ"],wax:"銀",state:"ふつう",text:"九歳のお誕生日に。姉が手紙を習ったよ。"},
- {id:22,ch:3,to:["月の宮","赤い封蝋の係へ"],wax:"赤",state:"破れた",text:"初めての手紙です。妹まで届きますか。"},
- {id:23,ch:3,to:["夜の街","小さな妹へ"],wax:"赤",state:"ふつう",text:"あの日つかんだ赤い紐、覚えてる？"},
- {id:24,ch:3,to:["月の宮","妹の局員へ"],wax:"銀",state:"ふつう",text:"今も片方、私の髪に結んでる。"},
- {id:37,ch:3,to:["夜の街","写真屋さんへ"],wax:"銀",state:"ふつう",text:"写っていない席にも、椅子をひとつ置いてください。"},
- {id:38,ch:3,to:["月の宮","夜番の方へ"],wax:"紫",state:"濡れた",text:"泣いた日の手紙は、消印をそっと押してください。"},
- {id:25,ch:4,to:["夜の街","お姉ちゃんへ"],wax:"紫",state:"ふつう",text:"うん。もう片方は、私の名札に。"},
- {id:26,ch:4,to:["月の宮","局長へ"],wax:"銀",state:"ふつう",text:"一通だけ、地上へ返事を出せませんか。"},
- {id:27,ch:4,to:["月の宮","妹の局員へ"],wax:"赤",state:"破れた",text:"夜明けの便に、空きが一つあります。"},
- {id:28,ch:4,to:["夜の街","お母さんへ"],wax:"紫",state:"濡れた",text:"靴の大きさは、六歳のときのままです。"},
- {id:29,ch:4,to:["夜の街","お姉ちゃんへ"],wax:"銀",state:"ふつう",text:"だから靴の代わりに、お願いがあるの。"},
- {id:30,ch:4,to:["夜の街","お姉ちゃんへ"],wax:"赤",state:"ふつう",text:"一度でいいから、鏡の前で笑って。"},
- {id:31,ch:4,to:["月の宮","当直室へ"],wax:"紫",state:"ふつう",text:"朝六時。鏡の両側に、えくぼがひとつずつ。"},
- {id:32,ch:4,to:["夜の街","牛乳屋さんへ"],wax:"銀",state:"ふつう",text:"今朝だけ、瓶を二本。ひとつは鏡の前に。"},
- {id:39,ch:4,to:["夜の街","駅員さんへ"],wax:"黒",state:"ふつう",text:"帰りの切符は、もう要りません。"},
- {id:40,ch:4,to:["月の宮","局長へ"],wax:"赤",state:"ふつう",text:"最後の手紙は、私が私に書きました。"}
+ {id:1,ch:1,to:["夜の街","時計屋さんへ"],wax:"紫",state:"ふつう",text:"柱時計が、十三回鳴るようになりました。",note:"十三回目の鐘は、直してはいけない故障でした。向こうの世界では、それが朝の合図だから。"},
+ {id:2,ch:1,to:["夜の街","牛乳屋さんへ"],wax:"赤",state:"ふつう",text:"明日から、瓶は一本でいいそうです。",note:"双子が一人になった朝、牛乳屋は黙って瓶を一本に減らしました。誰も、理由を聞きませんでした。"},
+ {id:3,ch:1,to:["月の宮","記録係へ"],wax:"黒",state:"濡れた",text:"双子の片方の名前だけ、滲んでいます。",note:"滲んだ名前は、川の水のせいではありません。書いた人の手が、震えていたからです。"},
+ {id:4,ch:1,to:["月の宮","夜番の方へ"],wax:"紫",state:"ふつう",text:"あの子、暗いところが苦手なんです。",note:"暗いところが苦手な子のために、月の宮の当直室は一晩中、明かりを消しません。"},
+ {id:5,ch:1,to:["夜の街","仕立屋さんへ"],wax:"黒",state:"ふつう",text:"黒い服を一着。リボンは二人分。",note:"リボンは二人分。一着の黒い服に、姉の分と、もう一人分が縫い込まれました。"},
+ {id:6,ch:1,to:["夜の街","お母さんへ"],wax:"赤",state:"破れた",text:"鏡に向かって、あの子の真似をしました。",note:"鏡の向こうの真似は、やがて本物より上手になりました。先に笑うのは、いつも鏡の方でした。"},
+ {id:7,ch:1,to:["月の宮","鏡の番人へ"],wax:"黒",state:"ふつう",text:"右の頬に、えくぼができる方が姉です。",note:"右の頬のえくぼが、姉の印。妹は鏡を見るたび、まず右の頬を探しました。"},
+ {id:8,ch:1,to:["夜の街","お姉ちゃんへ"],wax:"紫",state:"ふつう",text:"今朝、私の右の頬が、へこんだよ。",note:"六歳で止まったはずの頬に、えくぼができました。育つことは、こちら側だけのものではなかったのです。"},
+ {id:33,ch:1,to:["夜の街","花屋さんへ"],wax:"銀",state:"ふつう",text:"白い花を一束。渡す相手の名前は、もう言えません。",note:"名前を言えなくなった日、花屋は白い花だけを店先に並べるようになりました。"},
+ {id:34,ch:1,to:["月の宮","待合室の係へ"],wax:"黒",state:"ふつう",text:"迎えの人は来ないと、あの子に伝えてください。",note:"迎えは、来ませんでした。それでもあの子は今も待合室の椅子に、まっすぐ座って待っています。"},
+ {id:9,ch:2,to:["夜の街","橋の管理人へ"],wax:"黒",state:"破れた",text:"川に落ちた赤いポストを探しています。",note:"赤いポストは今も川底にあります。その投函口には、水の底から届く手紙だけが入ります。"},
+ {id:10,ch:2,to:["夜の街","古道具屋さんへ"],wax:"紫",state:"ふつう",text:"鍵穴に、小さな魚が棲んでいました。",note:"鍵穴の魚は八年間、誰かの帰りを待っていました。今ではもう、鍵はかかりません。"},
+ {id:11,ch:2,to:["月の宮","集配係へ"],wax:"黒",state:"ふつう",text:"水底から、八年分の手紙を引き揚げた。",note:"引き揚げた手紙は八年分。その中に、宛名と差出人が逆になった姉妹の手紙が混ざっていました。"},
+ {id:12,ch:2,to:["夜の街","お母さんへ"],wax:"赤",state:"ふつう",text:"どの封筒にも、あなたの字で私の名前。",note:"どの封筒にも、同じ字で娘の名前。母は八年間、返事の来ない手紙を書き続けました。"},
+ {id:13,ch:2,to:["夜の街","小さな妹へ"],wax:"銀",state:"ふつう",text:"七歳のお誕生日に。靴の大きさを教えて。",note:"七歳の誕生日。靴の大きさを聞く手紙は、もう届かないはずの場所へ宛てられていました。"},
+ {id:14,ch:2,to:["夜の街","小さな妹へ"],wax:"赤",state:"濡れた",text:"八歳のお誕生日に。姉はもう泳げます。",note:"八歳の誕生日。姉は泳げるようになりました。あの日、川で掴み損ねた手を、ずっと悔やみながら。"},
+ {id:15,ch:2,to:["月の宮","迷子係へ"],wax:"紫",state:"ふつう",text:"あの日、川から帰ったのは、どちら？",note:"川から帰ったのは一人だけ。それでも母は毎年、二人分の席を用意しました。"},
+ {id:16,ch:2,to:["夜の街","お姉ちゃんへ"],wax:"紫",state:"破れた",text:"おかしいな。私、靴を履いてない。",note:"靴を履いていない足は、冷たくありませんでした。月の裏側では、もう寒くないのです。"},
+ {id:35,ch:2,to:["夜の街","傘屋さんへ"],wax:"紫",state:"破れた",text:"あの人の傘、まだ直りませんか。持ち主は、もう取りに来ないのに。",note:"傘は直らないまま、傘屋の隅にあります。雨の日だけ、持ち主の代わりに少し傾けて置かれています。"},
+ {id:36,ch:2,to:["月の宮","集配係へ"],wax:"赤",state:"ふつう",text:"宛名のない手紙です。中身は、さようならだけ。",note:"宛名のない「さようなら」は、誰にでも届きます。だから月の宮では、一番大切に保管されます。"},
+ {id:17,ch:3,to:["月の宮","新しい局員へ"],wax:"紫",state:"ふつう",text:"当直室の鏡には、地上の家族が映ります。",note:"当直室の鏡は、地上の家族を映します。局員は決して声をかけません。決まりだから。"},
+ {id:18,ch:3,to:["夜の街","時計屋さんへ"],wax:"銀",state:"ふつう",text:"十三回目の鐘が、こちらの始業の合図。",note:"十三回目の鐘が鳴ると、月の裏で一人の局員が目を覚まします。地上では、誰も気づきません。"},
+ {id:19,ch:3,to:["夜の街","お姉ちゃんへ"],wax:"赤",state:"ふつう",text:"私が真似していたのは、今のあなた。",note:"真似していた相手は、未来の姉でした。鏡の中の時間は、少しだけ先を歩いています。"},
+ {id:20,ch:3,to:["月の宮","修復師へ"],wax:"紫",state:"濡れた",text:"母の手紙を、誕生日の順に乾かして。",note:"母の手紙は、誕生日の順に乾かされました。一通ずつ、八年分の春が戻ってきます。"},
+ {id:21,ch:3,to:["夜の街","小さな妹へ"],wax:"銀",state:"ふつう",text:"九歳のお誕生日に。姉が手紙を習ったよ。",note:"九歳の誕生日。手紙の字は少しだけ大人になりました。教えてくれたのは、鏡の中の先生です。"},
+ {id:22,ch:3,to:["月の宮","赤い封蝋の係へ"],wax:"赤",state:"破れた",text:"初めての手紙です。妹まで届きますか。",note:"初めての手紙は、月の宮から地上へ。赤い封蝋は「いちばん大事」の印です。"},
+ {id:23,ch:3,to:["夜の街","小さな妹へ"],wax:"赤",state:"ふつう",text:"あの日つかんだ赤い紐、覚えてる？",note:"あの日つかんだ赤い紐は、川の流れの中でほどけました。でも、結び目だけは残りました。"},
+ {id:24,ch:3,to:["月の宮","妹の局員へ"],wax:"銀",state:"ふつう",text:"今も片方、私の髪に結んでる。",note:"赤い紐の片方は、今も妹の髪に結ばれています。もう片方は——。"},
+ {id:37,ch:3,to:["夜の街","写真屋さんへ"],wax:"銀",state:"ふつう",text:"写っていない席にも、椅子をひとつ置いてください。",note:"写っていない席の椅子は、今も写真屋の一番いい場所にあります。誰も、どかしません。"},
+ {id:38,ch:3,to:["月の宮","夜番の方へ"],wax:"紫",state:"濡れた",text:"泣いた日の手紙は、消印をそっと押してください。",note:"泣いた日の手紙の消印は、そっと押されます。涙の跡が、星の形に残るように。"},
+ {id:25,ch:4,to:["夜の街","お姉ちゃんへ"],wax:"紫",state:"ふつう",text:"うん。もう片方は、私の名札に。",note:"赤い紐のもう片方は、名札に結ばれていました。姉妹は、ずっと繋がったままでした。"},
+ {id:26,ch:4,to:["月の宮","局長へ"],wax:"銀",state:"ふつう",text:"一通だけ、地上へ返事を出せませんか。",note:"地上への返事は、決まりで禁じられています。それでも局長は、この手紙を破りませんでした。"},
+ {id:27,ch:4,to:["月の宮","妹の局員へ"],wax:"赤",state:"破れた",text:"夜明けの便に、空きが一つあります。",note:"夜明けの便の空きは一つ。誰が乗るのかは、まだ決まっていません。"},
+ {id:28,ch:4,to:["夜の街","お母さんへ"],wax:"紫",state:"濡れた",text:"靴の大きさは、六歳のときのままです。",note:"靴の大きさは六歳のまま。でも心は、姉と同じだけ育ちました。"},
+ {id:29,ch:4,to:["夜の街","お姉ちゃんへ"],wax:"銀",state:"ふつう",text:"だから靴の代わりに、お願いがあるの。",note:"靴の代わりにお願いしたのは、たった一つのことでした。"},
+ {id:30,ch:4,to:["夜の街","お姉ちゃんへ"],wax:"赤",state:"ふつう",text:"一度でいいから、鏡の前で笑って。",note:"鏡の前で笑う練習を、姉は今も続けています。右の頬のえくぼが本物になる、その日まで。"},
+ {id:31,ch:4,to:["月の宮","当直室へ"],wax:"紫",state:"ふつう",text:"朝六時。鏡の両側に、えくぼがひとつずつ。",note:"朝六時。鏡の両側に、えくぼがひとつずつ。姉妹は同じ朝に、同じ顔で笑いました。"},
+ {id:32,ch:4,to:["夜の街","牛乳屋さんへ"],wax:"銀",state:"ふつう",text:"今朝だけ、瓶を二本。ひとつは鏡の前に。",note:"今朝の牛乳は二本。一本は鏡の前に。冷たいまま、夕方まで置かれていました。"},
+ {id:39,ch:4,to:["夜の街","駅員さんへ"],wax:"黒",state:"ふつう",text:"帰りの切符は、もう要りません。",note:"帰りの切符は、もう要りません。ここが、もう一つの家になったから。"},
+ {id:40,ch:4,to:["月の宮","局長へ"],wax:"赤",state:"ふつう",text:"最後の手紙は、私が私に書きました。",note:"最後の手紙の宛先は、六歳の自分。文面は一言だけ——「ありがとう、待っていてくれて」。"}
 ];
 const RULES={
  seconds:90, base:20, bonus:4, bonusSteps:5, miss:20, dog:10, swipe:38,
@@ -597,15 +611,30 @@ function openBook(){
   const group=LETTERS.filter(l=>l.ch===index+1),have=group.filter(l=>found.has(l.id)).length;
   el(log,"h3").textContent="第"+(index+1)+"章　"+(have?title:"？？？")+"　"+have+"/"+group.length;
   group.forEach((l,i)=>{
-   const p=el(log,"p");
    if(found.has(l.id)){
-    el(p,"small").textContent=(i+1)+"　"+l.to.join("　");
-    p.append(l.text);
-   }else{p.className="locked";p.textContent=(i+1)+"　未配達"}
+    const b=document.createElement("button");b.className="lrow";b.type="button";
+    el(b,"small").textContent=(i+1)+"　"+l.to.join("　");
+    b.append(l.text);
+    b.addEventListener("click",()=>openLetter(l,i,title));
+    log.append(b);
+   }else{const p=el(log,"p");p.className="locked";p.textContent=(i+1)+"　未配達"}
   });
  });
  $("#book").showModal();$("#book").scrollTop=0;
 }
+function openLetter(l,i,chTitle){
+ $("#lvEnv").src=ASSETS.state[l.state];
+ $("#lvSeal").src=ASSETS.wax[l.wax];
+ $("#lvMeta").textContent="第"+l.ch+"章　"+chTitle+"　／　"+(i+1)+"通目";
+ $("#lviewTo").textContent=l.to.join("　");
+ $("#lvText").textContent=l.text;
+ $("#lvNote").textContent=l.note||"";
+ $("#lvWax").textContent=l.wax+"の封蝋";
+ $("#lvState").textContent="状態："+l.state;
+ const d=$("#lview");if(!d.open)d.showModal();
+}
+$("#lvBack").addEventListener("click",()=>$("#lview").close());
+$("#lview .close").addEventListener("click",()=>$("#lview").close());
 updateCount();
 $("#duration").textContent=RULES.seconds+"秒";
 $("#pointsHelp").textContent="正解で"+RULES.base+"点。連続正解ごとにさらに"+RULES.bonus+"点ずつ加算（最大"+points(RULES.bonusSteps+1)+"点）。ミスでコンボが途切れ、"+RULES.miss+"点の減点です。風船犬が顔を出したら、タップで"+RULES.dog+"点。";
