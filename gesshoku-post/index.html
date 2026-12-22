@@ -295,6 +295,7 @@ dialog::backdrop{background:#090510cc;backdrop-filter:blur(6px)}
 .hbox small{display:block;margin-top:2px;font-size:13px;color:#e9d7f2}
 .bin.guideGlow{animation:guidePulse .9s ease-in-out infinite;border-color:#ffd968;box-shadow:0 0 16px #ffd96899}
 @keyframes guidePulse{50%{transform:scale(1.06)}}
+#letter.rare{box-shadow:0 0 30px #c99fff8c,0 0 10px #e6ccff66,0 4px 19px #1a0e2277}
 #letter.gold:not(.custom){background:radial-gradient(ellipse at 52% 42%,#fff6d8,#f3d98b 55%,#d9ab4a 85%,#b8862f);box-shadow:0 0 26px #ffd96880,0 4px 19px #1a0e2277}
 .wax[data-color="金"]{--light:#ffe98a;--mid:#d9a83f;--dark:#7a5410}
 #home{position:relative}
@@ -380,6 +381,7 @@ dialog::backdrop{background:#090510cc;backdrop-filter:blur(6px)}
   <p><strong>例：</strong>宛先が「夜の街」の手紙でも、封蝋が赤なら行き先は月の宮です。状態と封蝋が、宛先より先に決まります。</p>
   <p>——なぜ赤だけ、宛先より先なのか。赤い封蝋は、月の宮が差出人にだけ渡す<strong>優先便の印</strong>です。宮の紋章の蝋で封をされた手紙は、どこ宛てでも、まず月の宮へ集める。それがこの郵便局の、古い決まりです。</p>
   <p>まれに<strong>金色の招待状</strong>が届きます。舞踏会への大切な手紙なので、必ず月の宮へ。届けるとボーナス点が入ります。</p>
+  <p>そして、滅多に届かない<strong>希少便</strong>もあります。どの章に眠っているのかは、誰にも分かりません。</p>
   <p>手紙を左右か下にスワイプ。箱までドラッグしても、箱を直接押しても、矢印キーでも仕分けられます。</p>
   <p id="pointsHelp"></p>
   <p>正しく仕分けた手紙は手紙帳へ。各章を集め終えると、次の勤務で新しい章が開きます。</p>
@@ -494,6 +496,7 @@ const LETTERS=[
  {id:8,ch:1,to:["夜の街","お姉ちゃんへ"],wax:"紫",state:"ふつう",text:"今朝、私の右の頬が、へこんだよ。",note:"六歳で止まったはずの頬に、えくぼができました。育つことは、こちら側だけのものではなかったのです。"},
  {id:33,ch:1,to:["夜の街","花屋さんへ"],wax:"銀",state:"ふつう",text:"白い花を一束。渡す相手の名前は、もう言えません。",note:"名前を言えなくなった日、花屋は白い花だけを店先に並べるようになりました。"},
  {id:34,ch:1,to:["月の宮","待合室の係へ"],wax:"黒",state:"ふつう",text:"迎えの人は来ないと、あの子に伝えてください。",note:"迎えは、来ませんでした。それでもあの子は今も待合室の椅子に、まっすぐ座って待っています。"},
+ {id:49,ch:1,to:["夜の街","写真屋さんへ"],wax:"銀",state:"ふつう",rare:1,text:"焼き増しは、笑っている方でお願いします。泣いている方は、私が持っていきます。",note:"笑っている方の写真は、今も玄関に飾られています。泣いている方は、引き出しの奥に。"},
  {id:41,ch:1,to:["夜の街","楽器屋さんへ"],wax:"紫",state:"ふつう",text:"ピアノは売ります。でも、一番小さい椅子だけは、残してください。",note:"小さい椅子は、発表会のたびに一番前に置かれました。今も楽器屋の窓辺に、一脚だけ残っています。"},
  {id:42,ch:1,to:["月の宮","忘れ物係へ"],wax:"赤",state:"ふつう",text:"傘立てに残った花束は、捨てないでください。来年も、同じ日に取りに行きます。",note:"花束は毎年、同じ日に新しくなります。持ち主は、一度も名乗りません。"},
  {id:9,ch:2,to:["夜の街","橋の管理人へ"],wax:"黒",state:"破れた",text:"川に落ちた赤いポストを探しています。",note:"赤いポストは今も川底にあります。その投函口には、水の底から届く手紙だけが入ります。"},
@@ -506,6 +509,7 @@ const LETTERS=[
  {id:16,ch:2,to:["夜の街","お姉ちゃんへ"],wax:"紫",state:"破れた",text:"おかしいな。私、靴を履いてない。",note:"靴を履いていない足は、冷たくありませんでした。月の裏側では、もう寒くないのです。"},
  {id:35,ch:2,to:["夜の街","傘屋さんへ"],wax:"紫",state:"破れた",text:"あの人の傘、まだ直りませんか。持ち主は、もう取りに来ないのに。",note:"傘は直らないまま、傘屋の隅にあります。雨の日だけ、持ち主の代わりに少し傾けて置かれています。"},
  {id:36,ch:2,to:["月の宮","集配係へ"],wax:"赤",state:"ふつう",text:"宛名のない手紙です。中身は、さようならだけ。",note:"宛名のない「さようなら」は、誰にでも届きます。だから月の宮では、一番大切に保管されます。"},
+ {id:50,ch:2,to:["月の宮","迷子係へ"],wax:"黒",state:"濡れた",rare:1,text:"迷子のお知らせです。探しているのは、六歳の女の子。……私です。",note:"迷子のお知らせは、月の宮で一番長く保管されています。見つけたのは、届けたあなたです。"},
  {id:43,ch:2,to:["夜の街","本屋さんへ"],wax:"黒",state:"濡れた",text:"予約の本、取りに行けなくなりました。どうか、次の誰かに譲ってください。",note:"その本は今も、本屋の棚で予約札を付けたままです。店主が、時々そっと埃を払っています。"},
  {id:44,ch:2,to:["夜の街","金物屋さんへ"],wax:"銀",state:"ふつう",text:"猫の首輪の鈴を、静かなものに替えてください。音がすると、まだ探してしまうので。",note:"鈴の音がしない家は、とても静かです。静かすぎて、時々耳をすましてしまいます。"},
  {id:17,ch:3,to:["月の宮","新しい局員へ"],wax:"紫",state:"ふつう",text:"当直室の鏡には、地上の家族が映ります。",note:"当直室の鏡は、地上の家族を映します。局員は決して声をかけません。決まりだから。"},
@@ -518,6 +522,7 @@ const LETTERS=[
  {id:24,ch:3,to:["月の宮","妹の局員へ"],wax:"銀",state:"ふつう",text:"今も片方、私の髪に結んでる。",note:"赤い紐の片方は、今も妹の髪に結ばれています。もう片方は——。"},
  {id:37,ch:3,to:["夜の街","写真屋さんへ"],wax:"銀",state:"ふつう",text:"写っていない席にも、椅子をひとつ置いてください。",note:"写っていない席の椅子は、今も写真屋の一番いい場所にあります。誰も、どかしません。"},
  {id:38,ch:3,to:["月の宮","夜番の方へ"],wax:"紫",state:"濡れた",text:"泣いた日の手紙は、消印をそっと押してください。",note:"泣いた日の手紙の消印は、そっと押されます。涙の跡が、星の形に残るように。"},
+ {id:51,ch:3,to:["夜の街","時計屋さんへ"],wax:"赤",state:"ふつう",rare:1,text:"時計を一つ、止めてください。あの子が帰る日の、朝六時で。",note:"止められた時計は、朝六時を指したままです。その時刻、鏡の前では何かが起きました。"},
  {id:45,ch:3,to:["月の宮","劇場の受付へ"],wax:"紫",state:"破れた",text:"楽屋への花は、もう要りません。今夜から、舞台には立ちませんので。",note:"楽屋の鏡には、今も名前が残っています。花の代わりに、誰かが時々、明かりだけ灯します。"},
  {id:46,ch:3,to:["夜の街","仕立屋さんへ"],wax:"黒",state:"ふつう",text:"喪服の仕立直しは、急がなくて大丈夫です。着る日が、まだ決まらないので。",note:"仕立屋は喪服を一番奥に仕舞いました。急ぎの知らせが来ないことを、祈りながら。"},
  {id:25,ch:4,to:["夜の街","お姉ちゃんへ"],wax:"紫",state:"ふつう",text:"うん。もう片方は、私の名札に。",note:"赤い紐のもう片方は、名札に結ばれていました。姉妹は、ずっと繋がったままでした。"},
@@ -531,7 +536,8 @@ const LETTERS=[
  {id:39,ch:4,to:["夜の街","駅員さんへ"],wax:"黒",state:"ふつう",text:"帰りの切符は、もう要りません。",note:"帰りの切符は、もう要りません。ここが、もう一つの家になったから。"},
  {id:40,ch:4,to:["月の宮","局長へ"],wax:"赤",state:"ふつう",text:"最後の手紙は、私が私に書きました。",note:"最後の手紙の宛先は、六歳の自分。文面は一言だけ——「ありがとう、待っていてくれて」。"},
  {id:47,ch:4,to:["月の宮","記録係へ"],wax:"赤",state:"ふつう",text:"戸籍の名前を、一文字だけ直してください。本当の名前で、眠りたいのです。",note:"直された名前は、月の宮の記録にだけ残ります。地上の誰も、気づきません。"},
- {id:48,ch:4,to:["夜の街","帽子屋さんへ"],wax:"銀",state:"濡れた",text:"主人の帽子の型直しは、要らなくなりました。被る人がいないので、そのまま飾ってください。",note:"帽子は帽子屋の棚で、今も主人の帰りを待っています。型崩れひとつ、ありません。"}
+ {id:48,ch:4,to:["夜の街","帽子屋さんへ"],wax:"銀",state:"濡れた",text:"主人の帽子の型直しは、要らなくなりました。被る人がいないので、そのまま飾ってください。",note:"帽子は帽子屋の棚で、今も主人の帰りを待っています。型崩れひとつ、ありません。"},
+ {id:52,ch:4,to:["月の宮","局長へ"],wax:"紫",state:"ふつう",rare:1,text:"最後のお願いです。姉妹を、同じ鏡に映してください。",note:"その願いは、まだ叶っていません。でも局長は、この手紙を一番上の棚に置きました。"}
 ];
 const RULES={
  seconds:90, base:20, bonus:4, bonusSteps:5, miss:20, dog:10, swipe:38,
@@ -636,7 +642,7 @@ function openBook(){
   group.forEach((l,i)=>{
    if(found.has(l.id)){
     const b=document.createElement("button");b.className="lrow";b.type="button";
-    el(b,"small").textContent=(i+1)+"　"+l.to.join("　");
+    el(b,"small").textContent=(i+1)+"　"+l.to.join("　")+(l.rare?"　✦希少便":"");
     b.append(l.text);
     b.addEventListener("click",()=>openLetter(l,i,title));
     log.append(b);
@@ -676,15 +682,17 @@ function screen(id){
 function startGame(){
  seenManual=true;try{localStorage.setItem("gesshokuSeenManual","1")}catch(e){}
  if($("#manual").open)$("#manual").close();
- const firstMissing=CHAPTERS.findIndex((_,i)=>LETTERS.some(l=>l.ch===i+1&&!found.has(l.id)));
+ const firstMissing=CHAPTERS.findIndex((_,i)=>LETTERS.some(l=>l.ch===i+1&&!l.rare&&!found.has(l.id)));
  const chapter=firstMissing<0?CHAPTERS.length:firstMissing+1;
- const pool=LETTERS.filter(l=>l.ch<=chapter);
+ const pool=LETTERS.filter(l=>l.ch<=chapter&&!l.rare);
  const fresh=pool.filter(l=>!found.has(l.id));
  const old=shuffled(pool.filter(l=>found.has(l.id)));
  run={score:0,combo:0,best:0,errors:0,total:0,newCount:0,newIds:[],chapter,pool,queue:[...fresh,...old],
   counts:[0,0,0],moon:pick(MOONS),deadline:performance.now()+RULES.seconds*1000,locked:false};
  const goldLetter={id:"gold-invitation",gold:true,to:["月の宮","宮廷舞踏会"],text:"月蝕の夜に開かれる舞踏会への、たったひとつの招待状。",wax:"金",state:"ふつう"};
  run.queue.splice(Math.min(run.queue.length-1,4+Math.floor(Math.random()*8)),0,goldLetter);run.gold="queued";
+ const rarePool=LETTERS.filter(l=>l.rare&&l.ch<=chapter&&!found.has(l.id));
+ if(rarePool.length&&Math.random()<0.4){const rl=pick(rarePool);run.queue.splice(Math.min(run.queue.length,5+Math.floor(Math.random()*11)),0,rl)}
  screen("game");drawStats();deal();
  if(!guideLeft)tip("手紙をスワイプ、または箱を選択");
  tick();
@@ -695,7 +703,7 @@ function deal(){
   if(run.queue.length>1&&run.queue[0].id===run.letter.id)run.queue.push(run.queue.shift());
  }
  const l=run.letter=run.queue.shift();
- $("#serial").textContent=l.gold?"✦ 特別便 ✦":("第 "+String(run.total+1).padStart(3,"0")+" 通");
+ $("#serial").textContent=l.gold?"✦ 特別便 ✦":l.rare?"✦ 希少便 ✦":("第 "+String(run.total+1).padStart(3,"0")+" 通");
  $("#area").textContent=l.to[0];
  $("#recipient").textContent=l.to[1];
  const fragment=$("#fragment");
@@ -713,6 +721,7 @@ function deal(){
  $("#condition").classList.toggle("damaged",l.state!=="ふつう");
  card.className="arrive";applyArt();card.style.transform="";card.style.opacity="";
  card.classList.toggle("gold",!!l.gold);
+ card.classList.toggle("rare",!!l.rare);
  $("#stamp").classList.remove("on");
  $$(".emph").forEach(n=>n.classList.remove("emph"));
  run.locked=false;
