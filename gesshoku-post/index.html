@@ -296,6 +296,17 @@ dialog::backdrop{background:#090510cc;backdrop-filter:blur(6px)}
 @keyframes guidePulse{50%{transform:scale(1.06)}}
 #letter.gold:not(.custom){background:radial-gradient(ellipse at 52% 42%,#fff6d8,#f3d98b 55%,#d9ab4a 85%,#b8862f);box-shadow:0 0 26px #ffd96880,0 4px 19px #1a0e2277}
 .wax[data-color="金"]{--light:#ffe98a;--mid:#d9a83f;--dark:#7a5410}
+#home{position:relative}
+#creditBtn{position:absolute;right:12px;bottom:12px;width:34px;height:34px;border-radius:50%;border:1px solid #c9a7e255;background:#1c0f2acc;color:#d7bddf;font-size:16px;font-style:italic;font-family:Georgia,serif;cursor:pointer;z-index:5}
+#creditBtn:active{transform:scale(.92)}
+#credits[open] .panel{animation:dorun .55s cubic-bezier(.3,1.4,.4,1)}
+@keyframes dorun{0%{transform:translateY(-30px) rotate(-2.2deg) scale(.94);opacity:0}55%{transform:translateY(5px) rotate(.7deg) scale(1.012);opacity:1}78%{transform:translateY(-2px) rotate(-.3deg)}100%{transform:none}}
+#credits h3{font-size:.92em;letter-spacing:.14em;margin:18px 0 8px;color:#e2aabc;text-align:left}
+#credits .cbody{text-align:left;font-size:13.5px;line-height:2;color:#efdff5}
+#credits .cbody li{margin:2px 0}
+#credits ul{padding-left:1.2em;margin:0}
+#credits .profile p{margin:3px 0;line-height:1.9}
+#credits .profile a{color:#e2aabc}
 #dogPeek{position:fixed;left:0;top:54%;height:98px;z-index:1;pointer-events:none;transform:translateX(-115%);transition:transform .45s cubic-bezier(.34,1.56,.64,1);will-change:transform}
 #dogPeek img{height:100%;display:block}
 </style>
@@ -317,6 +328,7 @@ dialog::backdrop{background:#090510cc;backdrop-filter:blur(6px)}
   <div class="ornament">✧<b></b>✧</div>
   <p class="tagline">月が欠ける夜、届かなかった想いを。</p>
   <button class="primary" id="start"><i class="env-icon"></i>勤務を始める</button>
+  <button id="creditBtn" aria-label="クレジットと注意">i</button>
   <div class="nav"><button id="help"><i class="help-icon">?</i>遊び方</button><button class="openBook"><i class="book-icon"></i>手紙帳 <small id="count"></small></button></div>
  </section>
  <section class="screen" id="game" hidden>
@@ -375,6 +387,7 @@ dialog::backdrop{background:#090510cc;backdrop-filter:blur(6px)}
 <dialog id="book" aria-labelledby="bookTitle"><button class="close" aria-label="閉じる">×</button><div class="panel"><h2 id="bookTitle">手紙帳</h2><div class="ornament">✧<b></b>✧</div><p id="bookInfo"></p><div id="log"></div><button class="textBtn" id="bookClose">帳面を閉じる</button></div></dialog>
 <dialog id="tonight" aria-labelledby="tonightTitle"><button class="close" aria-label="閉じる">×</button><div class="panel"><h2 id="tonightTitle">今夜届いた手紙</h2><div class="ornament">✧<b></b>✧</div><div id="tonightList"></div><button class="textBtn" id="tonightClose">閉じる</button></div></dialog>
 <dialog id="lview" aria-labelledby="lviewTo"><button class="close" aria-label="閉じる">×</button><div class="panel"><div class="limg"><img class="env" id="lvEnv" alt=""><img class="lseal" id="lvSeal" alt=""></div><p class="lmeta" id="lvMeta"></p><p class="lto" id="lviewTo"></p><p class="ltext" id="lvText"></p><div class="ornament">✧<b></b>✧</div><p class="lnote" id="lvNote"></p><div class="lchips"><span id="lvWax"></span><span id="lvState"></span></div><button class="textBtn" id="lvBack">手紙手帳に戻る</button></div></dialog>
+<dialog id="credits" aria-labelledby="creditsTitle"><button class="close" aria-label="閉じる">×</button><div class="panel"><h2 id="creditsTitle">クレジットと注意</h2><div class="ornament">✧<b></b>✧</div><h3>クレジット</h3><div class="cbody"><ul><li>制作・文章：蜂生える</li><li>素材イラスト：或</li><li>音楽：「Moonlit Waltz」蜂生える</li></ul></div><h3>制作者</h3><div class="cbody profile"><p>蜂生 える ｜ L Hachio 🎨</p><p>【Art/Video/Music】+AI+加筆編集🖌</p><p>niji・journey / PixAI〔EAP〕/ Renoise〔CPP〕</p><p><a href="https://o8ee-l.github.io/" target="_blank" rel="noopener">有償依頼・利用はリンクから🔗</a></p><p>ファンマ 🔌 ｜ サブ垢 <a href="https://x.com/fecoix" target="_blank" rel="noopener">@fecoix</a> ｜ #HoneyLoom</p><p>X：<a href="https://x.com/o8ee_L" target="_blank" rel="noopener">@o8ee_L</a></p></div><h3>注意</h3><div class="cbody"><ul><li>このゲームはフィクションです。登場する手紙や人物は、すべて創作です。</li><li>音が出るゲームです。周りの環境と音量にご注意ください。</li><li>集めた手紙の記録は、このブラウザの中に保存されます。ブラウザのデータを消去すると、記録も消えます。</li><li>本作の文章・画像・音楽の無断転載、再配布、AI学習への無断利用を禁じます。</li></ul></div><button class="textBtn" id="creditsClose">閉じる</button></div></dialog>
 <dialog id="pausePanel" aria-labelledby="pauseTitle"><div class="panel"><h2 id="pauseTitle">勤務を一時停止中</h2><div class="ornament">✧<b></b>✧</div><p id="pauseInfo">手紙帳に綴った断片は残ります。</p><button id="resume" class="primary">勤務に戻る</button><button class="textBtn" id="quit">勤務を中断して表紙へ</button></div></dialog>
 <dialog id="settings" aria-labelledby="setTitle"><button class="close" aria-label="閉じる">×</button><div class="panel"><h2 id="setTitle">設定</h2><div class="ornament">✧<b></b>✧</div><label class="volRow">音楽の音量<input type="range" id="volBgm" min="0" max="100" step="1"></label><label class="volRow">効果音の音量<input type="range" id="volSe" min="0" max="100" step="1"></label><p class="setNote">音量はこの端末に保存されます。</p><button class="textBtn" id="setClose">閉じる</button></div></dialog>
 <dialog id="preview" aria-label="保存用の報告書"><div class="panel"><img width="1080" height="1350" alt="勤務報告書の保存用画像" id="picture"><p>画像を長押し、または右クリックして保存できます。</p><button id="chooseFrame" hidden>保存用の枠画像を選び直す</button><input type="file" id="frameFile" accept="image/png" hidden><button id="closePreview" class="textBtn">閉じる</button></div></dialog>
@@ -634,6 +647,9 @@ function openLetter(l,i,chTitle){
  const d=$("#lview");if(!d.open)d.showModal();
 }
 $("#lvBack").addEventListener("click",()=>$("#lview").close());
+$("#creditBtn").addEventListener("click",()=>{const d=$("#credits");if(!d.open)d.showModal()});
+$("#creditsClose").addEventListener("click",()=>$("#credits").close());
+$("#credits .close").addEventListener("click",()=>$("#credits").close());
 $("#lview .close").addEventListener("click",()=>$("#lview").close());
 updateCount();
 $("#duration").textContent=RULES.seconds+"秒";
