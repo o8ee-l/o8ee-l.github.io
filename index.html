@@ -855,7 +855,8 @@ audio{border-radius:2px}
 .btg-keepout-track{display:flex;width:max-content;animation:koScroll 30s linear infinite}
 .btg-keepout-track span{white-space:nowrap;line-height:28px}
 .btg-routes,.btg-index{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.btg-index{margin-bottom:36px}
+.btg-index{margin-bottom:36px;grid-template-columns:repeat(5,minmax(0,1fr))}
+@media (max-width:820px){.btg-index{grid-template-columns:repeat(2,minmax(0,1fr))}.btg-index .btg-route:last-child{grid-column:1/-1}}
 .btg-route{height:86px;border:1px solid var(--line);border-radius:2px;padding:14px 16px;display:grid;grid-template-columns:minmax(0,1fr) 20px;grid-template-rows:auto 1fr auto;column-gap:8px;background:rgba(36,28,44,.34);color:#EEE8F2;font-family:var(--btg-jp);text-align:left;cursor:pointer;position:relative;transition:border-color .18s ease}
 .btg-route .btg-no{font-family:var(--btg-serif);font-size:12px;letter-spacing:.16em;color:#AAA0B4}
 .btg-route .btg-arrow{grid-row:1/4;grid-column:2;align-self:center;font-family:var(--btg-serif);font-size:20px;color:#AAA0B4;text-align:right;transition:transform .18s ease,color .18s ease}
