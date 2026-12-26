@@ -134,7 +134,7 @@ function emblem(k){
  return `<svg viewBox="0 0 48 48" class="emblem" aria-hidden="true">${badges[k]}<path class="shine" d="M40 0q0 7 6 8-6 1-6 8-1-7-6-8 5-1 6-8ZM6 30q0 6 5 7-5 0-5 7-1-7-6-7 5-1 6-7Z"/></svg>`;
 }
 const sections={
- home:['ホーム','Home'], gallery:['作品ギャラリー','Gallery'], free:['フリー素材','Free items'], request:['ご依頼','Commission'], tools:['ツール・ゲーム','Tools & Games'], more:['その他','Menu'], biz:['企業の方へ','Business'], profile:['プロフィール','Profile'], links:['リンク','Links']
+ home:['ホーム','Home'], gallery:['作品ギャラリー','Gallery'], free:['規約','Terms'], request:['ご依頼','Commission'], tools:['ツール・ゲーム','Tools & Games'], more:['その他','Menu'], biz:['企業の方へ','Business'], profile:['プロフィール','Profile'], links:['リンク','Links']
 };
 const series=[
  ['イラスト','Illustration',[1,2,3,4,5,6,7,8,9,10,15,17].map(n=>'gallery-'+String(n).padStart(2,'0')),''],
@@ -242,7 +242,7 @@ function business(){
 }
 const portrait=()=>`<div class="portrait">${pic('profile-icon','蜂生える')}<span>蜂生える<small>L Hachio</small></span></div>`;
 function profile(){
- return `${portrait()}<div class="tags">AI ART ＋ 加筆　／　AI MUSIC ＋ アレンジ<br>AI VIDEO ＋ 編集</div>
+ return `${portrait()}<div class="tags">AI ART ＋ 加筆<br>AI MUSIC ＋ アレンジ<br>AI VIDEO ＋ 編集</div>
  <div class="copy">${bio[0]}</div>${fold('創作について',bio[1],'heart')}${fold('自己紹介',bio[2])}${fold('好きなもの',bio[3])}${fold('みなさまへ',bio[4])}${go('links')}${go('gallery')}`;
 }
 function socials(){
@@ -265,7 +265,7 @@ function render(){
  ${views[page]()}<footer>✦　© 蜂生える @o8ee_l　✦</footer>`;
  if(page==='home')tune(0);
  const current=['home','gallery','free','request'].includes(page)?page:'more';
- dock.innerHTML=['home','gallery','free','request','more'].map((k,i)=>`<button data-go="${k}" ${k===current?'aria-current="page"':''}>${icon(k)}${['ホーム','作品','素材','依頼','その他'][i]}</button>`).join('');
+ dock.innerHTML=['home','gallery','free','request','more'].map((k,i)=>`<button data-go="${k}" ${k===current?'aria-current="page"':''}>${icon(k)}${['ホーム','作品','規約','依頼','その他'][i]}</button>`).join('');
  app.focus({preventScroll:true});
  window.scrollTo(0,0);
 }
@@ -348,3 +348,46 @@ function sky(){
 }
 sky();
 render();
+
+// Background music: 「よくぼうそのもの」(audio/music-1.mp3)
+const bgm=new Audio('https://o8ee-l.github.io/audio/music-1.mp3');
+bgm.loop=true;
+bgm.volume=0.15;
+bgm.preload='auto';
+let bgmOn=true,bgmUnlocked=false;
+const bgmBtn=document.createElement('button');
+bgmBtn.id='bgmBtn';
+bgmBtn.type='button';
+bgmBtn.innerHTML='<span aria-hidden="true">♪</span>';
+document.body.appendChild(bgmBtn);
+function bgmUI(){
+ bgmBtn.classList.toggle('off',!bgmOn);
+ bgmBtn.setAttribute('aria-pressed',String(bgmOn));
+ bgmBtn.setAttribute('aria-label',bgmOn?'音楽を消す':'音楽を流す');
+}
+function bgmTry(){
+ if(!bgmOn)return;
+ const p=bgm.play();
+ if(p&&p.catch)p.catch(()=>{});
+}
+function bgmUnlock(){
+ if(bgmUnlocked)return;
+ bgmUnlocked=true;
+ bgmTry();
+}
+bgmBtn.addEventListener('click',e=>{
+ e.stopPropagation();
+ bgmOn=!bgmOn;
+ if(bgmOn){bgmUnlocked=true;bgmTry();}
+ else bgm.pause();
+ bgmUI();
+});
+bgmUI();
+{
+ const p=bgm.play();
+ if(p&&p.catch)p.catch(()=>{
+  window.addEventListener('pointerdown',bgmUnlock,{once:true});
+  window.addEventListener('keydown',bgmUnlock,{once:true});
+ });
+ else bgmUnlocked=true;
+}

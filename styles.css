@@ -261,3 +261,7 @@ html{scroll-padding-bottom:calc(82px + var(--safe))}
  .landing .brand{padding-top:max(10px,calc(clamp(17px,3.3svh,42px) - var(--safe)))}
  @media(max-width:799px) and (max-height:830px){.landing .brand{padding-top:12px}}
 }
+#bgmBtn{position:fixed;right:12px;bottom:calc(84px + var(--safe));z-index:6;width:42px;height:42px;border-radius:50%;border:1px solid #594666;background:#16111df2;color:#e5c9ff;font-size:1.05rem;line-height:1;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 12px #0a061099;cursor:pointer;padding:0}
+#bgmBtn span{position:relative}
+#bgmBtn.off{color:#8d819c}
+#bgmBtn.off span:after{content:"";position:absolute;left:-4px;right:-4px;top:50%;height:2px;margin-top:-1px;background:#ffabc7;transform:rotate(-38deg)}
