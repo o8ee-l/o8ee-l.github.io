@@ -3,98 +3,157 @@ const $ = s => document.querySelector(s);
 const app = $('#app'), modal = $('#modal'), dock = $('#dock');
 const {rules, order, plans, biz, bio, links} = archive;
 const images = {
-  "crt-tv-front": "img/crt-tv-front.png",
-  "deco-dog-rainbow": "img/deco-dog-rainbow.png",
-  "gallery-01": "img/gallery-01.jpg",
-  "gallery-02": "img/gallery-02.jpg",
-  "gallery-03": "img/gallery-03.jpg",
-  "gallery-04": "img/gallery-04.jpg",
-  "gallery-05": "img/gallery-05.jpg",
-  "gallery-06": "img/gallery-06.jpg",
-  "gallery-07": "img/gallery-07.jpg",
-  "gallery-08": "img/gallery-08.jpg",
-  "gallery-09": "img/gallery-09.jpg",
-  "gallery-10": "img/gallery-10.jpg",
-  "gallery-11": "img/gallery-11.jpg",
-  "gallery-12": "img/gallery-12.jpg",
-  "gallery-13": "img/gallery-13.jpg",
-  "gallery-14": "img/gallery-14.jpg",
-  "gallery-15": "img/gallery-15.jpg",
-  "gallery-16": "img/gallery-16.jpg",
-  "gallery-17": "img/gallery-17.jpg",
-  "game-gesshoku": "img/game-gesshoku.jpg",
-  "profile-icon": "img/profile-icon.png",
-  "sample-back-1": "img/sample-back-1.jpg",
-  "sample-back-2": "img/sample-back-2.jpg",
-  "sample-back-3": "img/sample-back-3.jpg",
-  "sample-back-4": "img/sample-back-4.jpg",
-  "sample-back-5": "img/sample-back-5.jpg",
-  "sample-back-6": "img/sample-back-6.jpg",
-  "sample-bg-1": "img/sample-bg-1.jpg",
-  "sample-bg-2": "img/sample-bg-2.jpg",
-  "sample-bg-3": "img/sample-bg-3.jpg",
-  "sample-bg-4": "img/sample-bg-4.jpg",
-  "sample-bg-5": "img/sample-bg-5.jpg",
-  "sample-bg-6": "img/sample-bg-6.jpg",
-  "sample-bg-7": "img/sample-bg-7.jpg",
-  "sample-mass-1": "img/sample-mass-1.jpg",
-  "sample-mass-2": "img/sample-mass-2.jpg",
-  "sample-mass-3": "img/sample-mass-3.jpg",
-  "sample-mass-4": "img/sample-mass-4.jpg",
-  "sample-mass-5": "img/sample-mass-5.jpg",
-  "sample-ring-1": "img/sample-ring-1.png",
-  "sample-ring-2": "img/sample-ring-2.png",
-  "sample-ring-3": "img/sample-ring-3.png",
-  "sample-senzoku-1": "img/sample-senzoku-1.jpg",
-  "sample-senzoku-2": "img/sample-senzoku-2.jpg",
-  "sample-sub-new": "img/sample-sub-new.jpg",
-  "sample-tachie-1": "img/sample-tachie-1.jpg",
-  "sample-tachie-2": "img/sample-tachie-2.jpg",
-  "sample-tachie-3": "img/sample-tachie-3.jpg",
-  "sample-tachie-4": "img/sample-tachie-4.jpg",
-  "sera-p-01": "img/sera-p-01.jpg",
-  "sera-p-02": "img/sera-p-02.jpg",
-  "sera-p-03": "img/sera-p-03.jpg",
-  "sera-p-04": "img/sera-p-04.jpg",
-  "sera-p-05": "img/sera-p-05.jpg",
-  "sera-p-06": "img/sera-p-06.jpg",
-  "sera-p-07": "img/sera-p-07.jpg",
-  "sera-p-08": "img/sera-p-08.jpg",
-  "sera-p-09": "img/sera-p-09.jpg",
-  "sera-p-10": "img/sera-p-10.jpg",
-  "sera-p-11": "img/sera-p-11.jpg",
-  "sera-p-12": "img/sera-p-12.jpg",
-  "sera-p-13": "img/sera-p-13.jpg",
-  "sera-p-14": "img/sera-p-14.jpg",
-  "sera-p-15": "img/sera-p-15.jpg",
-  "sera-p-16": "img/sera-p-16.jpg",
-  "sera-p-17": "img/sera-p-17.jpg",
-  "sera-p-18": "img/sera-p-18.jpg",
-  "sera-p-19": "img/sera-p-19.jpg",
-  "sera-p-20": "img/sera-p-20.jpg",
-  "tarot2-00-fool": "img/tarot2-00-fool.jpg",
-  "tarot2-01-magician": "img/tarot2-01-magician.jpg",
-  "tarot2-02-priestess": "img/tarot2-02-priestess.jpg",
-  "tarot2-03-empress": "img/tarot2-03-empress.jpg",
-  "tarot2-04-emperor": "img/tarot2-04-emperor.jpg",
-  "tarot2-05-hierophant": "img/tarot2-05-hierophant.jpg",
-  "tarot2-06-lovers": "img/tarot2-06-lovers.jpg",
-  "tarot2-07-chariot": "img/tarot2-07-chariot.jpg",
-  "tarot2-08-strength": "img/tarot2-08-strength.jpg",
-  "tarot2-09-hermit": "img/tarot2-09-hermit.jpg",
-  "tarot2-10-wheel": "img/tarot2-10-wheel.jpg",
-  "tarot2-11-justice": "img/tarot2-11-justice.jpg",
-  "tarot2-12-hanged": "img/tarot2-12-hanged.jpg",
-  "tarot2-13-death": "img/tarot2-13-death.jpg",
-  "tarot2-14-temperance": "img/tarot2-14-temperance.jpg",
-  "tarot2-15-devil": "img/tarot2-15-devil.jpg",
-  "tarot2-16-tower": "img/tarot2-16-tower.jpg",
-  "tarot2-17-star": "img/tarot2-17-star.jpg",
-  "tarot2-18-moon": "img/tarot2-18-moon.jpg",
-  "tarot2-19-sun": "img/tarot2-19-sun.jpg",
-  "tarot2-20-judgement": "img/tarot2-20-judgement.jpg",
-  "tarot2-21-world": "img/tarot2-21-world.jpg",
-  "tarot2-back": "img/tarot2-back.jpg"
+  "crt-tv-front": "img/crt-tv-front.webp",
+  "deco-dog-rainbow": "img/deco-dog-rainbow.webp",
+  "gallery-01": "img/gallery-01.webp",
+  "gallery-02": "img/gallery-02.webp",
+  "gallery-03": "img/gallery-03.webp",
+  "gallery-04": "img/gallery-04.webp",
+  "gallery-05": "img/gallery-05.webp",
+  "gallery-06": "img/gallery-06.webp",
+  "gallery-07": "img/gallery-07.webp",
+  "gallery-08": "img/gallery-08.webp",
+  "gallery-09": "img/gallery-09.webp",
+  "gallery-10": "img/gallery-10.webp",
+  "gallery-11": "img/gallery-11.webp",
+  "gallery-12": "img/gallery-12.webp",
+  "gallery-13": "img/gallery-13.webp",
+  "gallery-14": "img/gallery-14.webp",
+  "gallery-15": "img/gallery-15.webp",
+  "gallery-16": "img/gallery-16.webp",
+  "gallery-17": "img/gallery-17.webp",
+  "game-gesshoku": "img/game-gesshoku.webp",
+  "profile-icon": "img/profile-icon.webp",
+  "sample-back-1": "img/sample-back-1.webp",
+  "sample-back-2": "img/sample-back-2.webp",
+  "sample-back-3": "img/sample-back-3.webp",
+  "sample-back-4": "img/sample-back-4.webp",
+  "sample-back-5": "img/sample-back-5.webp",
+  "sample-back-6": "img/sample-back-6.webp",
+  "sample-bg-1": "img/sample-bg-1.webp",
+  "sample-bg-2": "img/sample-bg-2.webp",
+  "sample-bg-3": "img/sample-bg-3.webp",
+  "sample-bg-4": "img/sample-bg-4.webp",
+  "sample-bg-5": "img/sample-bg-5.webp",
+  "sample-bg-6": "img/sample-bg-6.webp",
+  "sample-bg-7": "img/sample-bg-7.webp",
+  "sample-mass-1": "img/sample-mass-1.webp",
+  "sample-mass-2": "img/sample-mass-2.webp",
+  "sample-mass-3": "img/sample-mass-3.webp",
+  "sample-mass-4": "img/sample-mass-4.webp",
+  "sample-mass-5": "img/sample-mass-5.webp",
+  "sample-ring-1": "img/sample-ring-1.webp",
+  "sample-ring-2": "img/sample-ring-2.webp",
+  "sample-ring-3": "img/sample-ring-3.webp",
+  "sample-senzoku-1": "img/sample-senzoku-1.webp",
+  "sample-senzoku-2": "img/sample-senzoku-2.webp",
+  "sample-sub-new": "img/sample-sub-new.webp",
+  "sample-tachie-1": "img/sample-tachie-1.webp",
+  "sample-tachie-2": "img/sample-tachie-2.webp",
+  "sample-tachie-3": "img/sample-tachie-3.webp",
+  "sample-tachie-4": "img/sample-tachie-4.webp",
+  "sera-p-01": "img/sera-p-01.webp",
+  "sera-p-02": "img/sera-p-02.webp",
+  "sera-p-03": "img/sera-p-03.webp",
+  "sera-p-04": "img/sera-p-04.webp",
+  "sera-p-05": "img/sera-p-05.webp",
+  "sera-p-06": "img/sera-p-06.webp",
+  "sera-p-07": "img/sera-p-07.webp",
+  "sera-p-08": "img/sera-p-08.webp",
+  "sera-p-09": "img/sera-p-09.webp",
+  "sera-p-10": "img/sera-p-10.webp",
+  "sera-p-11": "img/sera-p-11.webp",
+  "sera-p-12": "img/sera-p-12.webp",
+  "sera-p-13": "img/sera-p-13.webp",
+  "sera-p-14": "img/sera-p-14.webp",
+  "sera-p-15": "img/sera-p-15.webp",
+  "sera-p-16": "img/sera-p-16.webp",
+  "sera-p-17": "img/sera-p-17.webp",
+  "sera-p-18": "img/sera-p-18.webp",
+  "sera-p-19": "img/sera-p-19.webp",
+  "sera-p-20": "img/sera-p-20.webp",
+  "sera-set-01": "img/sera-set-01.webp",
+  "sera-set-02": "img/sera-set-02.webp",
+  "sera-set-03": "img/sera-set-03.webp",
+  "sera-set-04": "img/sera-set-04.webp",
+  "sera-set-05": "img/sera-set-05.webp",
+  "sera-set-06": "img/sera-set-06.webp",
+  "sera-set-07": "img/sera-set-07.webp",
+  "sera-set-08": "img/sera-set-08.webp",
+  "sera-set-09": "img/sera-set-09.webp",
+  "sera-set-10": "img/sera-set-10.webp",
+  "sera-set-11": "img/sera-set-11.webp",
+  "sera-set-12": "img/sera-set-12.webp",
+  "sera-set-13": "img/sera-set-13.webp",
+  "sera-set-14": "img/sera-set-14.webp",
+  "sera-set-15": "img/sera-set-15.webp",
+  "sera-set-16": "img/sera-set-16.webp",
+  "sera-set-17": "img/sera-set-17.webp",
+  "sera-set-18": "img/sera-set-18.webp",
+  "tarot2-00-fool": "img/tarot2-00-fool.webp",
+  "tarot2-01-magician": "img/tarot2-01-magician.webp",
+  "tarot2-02-priestess": "img/tarot2-02-priestess.webp",
+  "tarot2-03-empress": "img/tarot2-03-empress.webp",
+  "tarot2-04-emperor": "img/tarot2-04-emperor.webp",
+  "tarot2-05-hierophant": "img/tarot2-05-hierophant.webp",
+  "tarot2-06-lovers": "img/tarot2-06-lovers.webp",
+  "tarot2-07-chariot": "img/tarot2-07-chariot.webp",
+  "tarot2-08-strength": "img/tarot2-08-strength.webp",
+  "tarot2-09-hermit": "img/tarot2-09-hermit.webp",
+  "tarot2-10-wheel": "img/tarot2-10-wheel.webp",
+  "tarot2-11-justice": "img/tarot2-11-justice.webp",
+  "tarot2-12-hanged": "img/tarot2-12-hanged.webp",
+  "tarot2-13-death": "img/tarot2-13-death.webp",
+  "tarot2-14-temperance": "img/tarot2-14-temperance.webp",
+  "tarot2-15-devil": "img/tarot2-15-devil.webp",
+  "tarot2-16-tower": "img/tarot2-16-tower.webp",
+  "tarot2-17-star": "img/tarot2-17-star.webp",
+  "tarot2-18-moon": "img/tarot2-18-moon.webp",
+  "tarot2-19-sun": "img/tarot2-19-sun.webp",
+  "tarot2-20-judgement": "img/tarot2-20-judgement.webp",
+  "tarot2-21-world": "img/tarot2-21-world.webp",
+  "tarot2-back": "img/tarot2-back.webp",
+  "sin-01-pride": "img/sin-01-pride.webp",
+  "sin-02-greed": "img/sin-02-greed.webp",
+  "sin-03-envy": "img/sin-03-envy.webp",
+  "sin-04-wrath": "img/sin-04-wrath.webp",
+  "sin-05-lust": "img/sin-05-lust.webp",
+  "sin-06-gluttony": "img/sin-06-gluttony.webp",
+  "sin-07-sloth": "img/sin-07-sloth.webp",
+  "gem-01-aquamarine": "img/gem-01-aquamarine.webp",
+  "gem-02-opal": "img/gem-02-opal.webp",
+  "gem-03-diamond": "img/gem-03-diamond.webp",
+  "gem-04-emerald": "img/gem-04-emerald.webp",
+  "gem-05-sapphire": "img/gem-05-sapphire.webp",
+  "gem-06-ruby": "img/gem-06-ruby.webp",
+  "gem-07-amethyst": "img/gem-07-amethyst.webp",
+  "emotion-01-rose": "img/emotion-01-rose.webp",
+  "emotion-02-snake": "img/emotion-02-snake.webp",
+  "emotion-03-birdcage": "img/emotion-03-birdcage.webp",
+  "emotion-04-key": "img/emotion-04-key.webp",
+  "emotion-05-stainedglass": "img/emotion-05-stainedglass.webp",
+  "emotion-06-flame": "img/emotion-06-flame.webp",
+  "money-01": "img/money-01.webp",
+  "money-02": "img/money-02.webp",
+  "money-03": "img/money-03.webp",
+  "money-04": "img/money-04.webp",
+  "money-05": "img/money-05.webp",
+  "money-06": "img/money-06.webp",
+  "money-07": "img/money-07.webp",
+  "military-01": "img/military-01.webp",
+  "military-02": "img/military-02.webp",
+  "military-03": "img/military-03.webp",
+  "military-04": "img/military-04.webp",
+  "military-05": "img/military-05.webp",
+  "military-06": "img/military-06.webp",
+  "military-07": "img/military-07.webp",
+  "military-08": "img/military-08.webp",
+  "military-09": "img/military-09.webp",
+  "military-10": "img/military-10.webp",
+  "military-11": "img/military-11.webp",
+  "military-12": "img/military-12.webp",
+  "military-13": "img/military-13.webp",
+  "military-14": "img/military-14.webp"
 }; // 元画質の原画ファイルへの対応表（ウル差し替え）
 function pic(id, alt='', cls=''){
   return `<img class="${cls}" src="${images[id] || 'assets/'+id+'.webp'}" alt="${alt}">`;
@@ -141,8 +200,14 @@ const series=[
  ['ドレスシリーズ','Dress',['gallery-12','gallery-13','gallery-14'],'試作上の仮分類です。'],
  ['タロット','Tarot',archive.tarot,'大アルカナ全22枚＋裏表紙'],
  ['世良くんと多腕','Comic',archive.comic,'『世良くんは笑わない ―多腕はそれでも君を笑顔にしたい―』PixAI漫画コンテスト応募作品。全20ページ（表紙・あとがき含む）。'],
- ['世良くんと多腕','Artworks',['gallery-16','gallery-11'],'集合イラスト・表紙']
+ ['世良くんと多腕','Artworks',['gallery-16','gallery-11'],'集合イラスト・表紙'] ,
+ ['GEM COUTURE','Dress',['gem-01-aquamarine','gem-02-opal','gem-03-diamond','gem-04-emerald','gem-05-sapphire','gem-06-ruby','gem-07-amethyst'],'宝石のドレス7着をショーウィンドウに収めたシリーズ。'],
+ ['七つの大罪ドレス','Dress',['sin-01-pride','sin-02-greed','sin-03-envy','sin-04-wrath','sin-05-lust','sin-06-gluttony','sin-07-sloth'],'口とジッパーのドレス7着を中華ゴシックの背景に収めたシリーズ。各着に七つの大罪の名。'],
+ ['EMOTIONAL COUTURE','Dress',['emotion-01-rose','emotion-02-snake','emotion-03-birdcage','emotion-04-key','emotion-05-stainedglass','emotion-06-flame'],'感情をテーマにしたドレス6着。'],
+ ['お金のドレス','Dress',['money-01','money-02','money-03','money-04','money-05','money-06','money-07'],'お札と口のドレス7着。'],
+ ['ガラスの軍服','Dress',['military-01','military-02','military-03','military-04','military-05','military-06','military-07','military-08','military-09','military-10','military-11','military-12','military-13','military-14'],'液体ガラスのスカートをまとった軍服ドレス14着。ガラスの展示ケースに。']
 ];
+const DRESS_IDX=[5,6,7,8,9]; // ドレス系シリーズはギャラリーで「ドレス」1件にまとめて表示する
 let channel=0, page='home', viewer=null;
 const seq=n=>String(n).padStart(2,'0');
 function tape(){
@@ -186,7 +251,14 @@ function tune(delta){
  $('#station').innerHTML=`<span>${channel===4?'集合イラスト':name}</span><b>${series.map((_,i)=>`<i class="${channel===i?'lit':''}"></i>`).join('')}</b>`;
 }
 function gallery(){
- return `<div class="albums">${series.map(([name,genre,items],i)=>`<button class="album" data-open="s${i}">${pic(items[0])}<span><small>${genre} · ${items.length}${i===3?'P':'枚'}${i===1?'（仮）':''}</small>${i===4?'集合絵・表紙':name}</span></button>`).join('')}
+ const dressTotal=DRESS_IDX.reduce((n,i)=>n+series[i][2].length,0);
+ const albums=series.map(([name,genre,items],i)=>{
+  if(DRESS_IDX.includes(i)){
+   return i===DRESS_IDX[0]?`<button class="album" data-open="dress">${pic(items[0])}<span><small>Dress · ${dressTotal}枚・${DRESS_IDX.length}シリーズ</small>ドレス</span></button>`:'';
+  }
+  return `<button class="album" data-open="s${i}">${pic(items[0])}<span><small>${genre} · ${items.length}${i===3?'P':'枚'}${i===1?'（仮）':''}</small>${i===4?'集合絵・表紙':name}</span></button>`;
+ }).join('');
+ return `<div class="albums">${albums}
  <div class="album empty">${icon('play')}<span><small>Video</small>動画</span><em>掲載先を確認中</em></div></div>
  ${go('tools')}${go('free','作品の利用条件')}`;
 }
@@ -252,6 +324,10 @@ function socials(){
 function more(){
  return `<button class="profileLink" data-go="profile">${portrait()}プロフィール</button>${['tools','biz','links'].map(k=>go(k)).join('')}${go('free','利用規約')}${dm()}`;
 }
+function headRow(){
+ const items=[['gallery','ギャラリー','Gallery'],['tools','ツール・ゲーム','Tools & Games'],['free','利用規約','Terms']];
+ return `<nav class="headRow" aria-label="主要メニュー">${items.map(([id,jp,en])=>`<button data-go="${id}" ${page===id?'aria-current="page"':''}><span>${jp}</span><small>${en}</small></button>`).join('')}</nav>`;
+}
 const views={home,gallery,free,request,tools,biz:business,profile,more,links:socials};
 function render(){
  if(modal.open)modal.close();
@@ -261,7 +337,7 @@ function render(){
  document.title=(page==='home'?'':jp+' ｜ ')+"L's World ｜ 蜂生える";
  app.className=page==='home'?'landing':'inside '+page+'Page';
  app.innerHTML=page==='home'?home():`<header class="top"><button data-go="home">L's World</button><button data-go="more" aria-label="メニュー">${icon('menu')}</button></header>
- <div class="heading"><small>${en}</small><h1>${jp}</h1></div>
+ ${['gallery','tools','free'].includes(page)?headRow():`<div class="heading"><small>${en}</small><h1>${jp}</h1></div>`}
  ${views[page]()}<footer>✦　© 蜂生える @o8ee_l　✦</footer>`;
  if(page==='home')tune(0);
  const current=['home','gallery','free','request'].includes(page)?page:'more';
@@ -280,6 +356,16 @@ function openItem(id){
   show('風船犬のご案内',`<div class="guide">${pic('deco-dog-rainbow')}<p>テレビの画面をタップすると、作品全体が見られるよ。左右のボタンかスワイプでチャンネルを変えてみてね。</p></div>${go('profile','蜂生えるについて')}${go('links')}`);
   return;
  }
+ if(id==='dress'){
+  show('ドレス',`<div class="albums dressAlbums">${DRESS_IDX.map(i=>{const [name,genre,items]=series[i];return `<button class="album" data-open="s${i}">${pic(items[0])}<span><small>${genre} · ${items.length}枚</small>${name}</span></button>`}).join('')}</div><p class="hint">ドレスのシリーズを1か所にまとめました。シリーズを開くと作品が見られます。</p>`,'art');
+  return;
+ }
+ if(id==='sera-set'){
+  viewer={pics:Array.from({length:18},(_,k)=>'sera-set-'+seq(k+1)),index:0};
+  show('世良くんと多腕 設定集',viewerBox()+`<p class="hint">『世良くんは笑わない』の設定資料集。全18ページ。</p>${go('gallery','シリーズ一覧へ')}`,'art');
+  slide(0);
+  return;
+ }
  const i=id==='channel'?channel:Number(id.slice(1));
  if(id[0]==='p'){
   const {title,pics,body}=plans[i];
@@ -288,7 +374,7 @@ function openItem(id){
  }else{
   const [name,,pics,detail]=series[i];
   viewer={pics,index:0};
-  show(name,viewerBox()+`<p class="hint">${detail}</p>${go('gallery','シリーズ一覧へ')}`,'art');
+  show(name,viewerBox()+`<p class="hint">${detail}</p>${pics===archive.comic?`<button class="row" data-open="sera-set">${icon('gallery')}設定集（全18ページ）<i>✦</i></button>`:''}${go('gallery','シリーズ一覧へ')}`,'art');
  }
  if(viewer.pics.length)slide(0);
 }
