@@ -32,6 +32,7 @@ const images = {
   "sample-back-6": "img/sample-back-6.webp",
   "sample-bg-1": "img/sample-bg-1.webp",
   "sample-bg-2": "img/sample-bg-2.webp",
+  "sample-header-1": "img/sample-header-1.webp",
   "sample-bg-3": "img/sample-bg-3.webp",
   "sample-bg-4": "img/sample-bg-4.webp",
   "sample-bg-5": "img/sample-bg-5.webp",
@@ -275,20 +276,21 @@ function free(){
  ${[3,1,2,0,4,5,6].map(rule).join('')}${dm()}`;
 }
 const prices=[
- ['アイコン / 配信背景','1,500円','1枚・1人'],
+ ['一枚絵','1,500円','1枚・1人'],
  ['立ち絵','4,000円','1体・透過PNG'],
  ['量産依頼','お見積り','内容により応相談'],
  ['サブスク','3,000円〜','月3回〜'],
  ['専属ちゃんコース','1,000円〜','月2枚〜・全体7名まで'],
  ['背景','1,000円','1枚・人物なし'],
+ ['ヘッダー','1,500円','1枚・人物なし1,000円'],
  ['アイコンリング','1,000円','1種・商用利用可'],
  ['MUSIC','準備中','ご相談はDMへ']
 ];
 function request(){
  return `<div class="bar"><span>料金の目安</span><button data-jump="flow">手順・お問い合わせ</button></div>
- <div class="prices">${[0,1,5,6,2,3,4,7].map(i=>{
+ <div class="prices">${[0,1,5,6,7,2,3,4,8].map(i=>{
  const [name,price,note]=prices[i];
- return `<button data-open="p${i}" class="pricecard">${i===7?icon('sound'):pic(plans[i].pics[0])}<span>${name}<b>${price}</b><em>${note}</em></span></button>`;
+ return `<button data-open="p${i}" class="pricecard">${i===8?icon('sound'):pic(plans[i].pics[0])}<span>${name}<b>${price}</b><em>${note}</em></span></button>`;
  }).join('')}</div>
  <p class="hint">各プランの条件が優先です。サブスクの10,000円プランは2027年から月10回まで。専属ちゃんは商用・配信・グッズ化が原則NGで、修正はありません。</p>
  ${title('ご依頼の条件')}
