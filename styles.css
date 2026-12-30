@@ -281,3 +281,4 @@ html{scroll-padding-bottom:calc(82px + var(--safe))}
 .headRow button[aria-current]{border-color:#e6c9ff;filter:brightness(1.15)}
 .headRow button[aria-current]:before,.headRow button[aria-current]:after{color:#e6c9ff;text-shadow:0 0 7px #db9fff}
 .headRow button[aria-current] span{color:#e5c9ff}
+.prof-genre{font-size:.78rem;letter-spacing:-.01em}

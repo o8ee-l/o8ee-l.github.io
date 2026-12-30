@@ -316,7 +316,7 @@ function business(){
 }
 const portrait=()=>`<div class="portrait">${pic('profile-icon','蜂生える')}<span>蜂生える<small>L Hachio</small></span></div>`;
 function profile(){
- return `${portrait()}<div class="tags">AI ART ＋ 加筆<br>AI MUSIC ＋ アレンジ<br>AI VIDEO ＋ 編集</div>
+ return `${portrait()}<div class="tags prof-genre">〖 Art / Comic / Video / Music / Game / Tool Development 〗<br>　AI＋加筆 ✧ 編集 ✧ 監修 ✧ QA ✒ᝰꪑ</div>
  <div class="copy">${bio[0]}</div>${fold('創作について',bio[1],'heart')}${fold('自己紹介',bio[2])}${fold('好きなもの',bio[3])}${fold('みなさまへ',bio[4])}${go('links')}${go('gallery')}`;
 }
 function socials(){
